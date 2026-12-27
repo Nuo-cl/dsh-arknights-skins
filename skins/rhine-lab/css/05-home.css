@@ -49,7 +49,7 @@ $S @@hero.badge { display: none; }
 
 /* Workspace + preset: centred, the canonical select with EN micro labels. */
 $S @@hero.workspaceRow { justify-content: center; gap: 12px; margin-top: 22px; padding: 0; animation: rl-rise .4s var(--rl-ease) .75s both; }
-$S @@hero.workspaceRow > [class~="an3WzG_heroOptions"] { position: absolute; right: 16px; margin: 0; }
+$S @@hero.workspaceRow > [class~="rl:ui-conversation/ConversationRoot.heroOptions"] { position: absolute; right: 16px; margin: 0; }
 @keyframes rl-rise { from { opacity: 0; transform: translateY(6px) } }
 $S :is(@@hero.workspace, @@preset.seat) {
   position: relative; isolation: isolate; overflow: clip; height: 28px; gap: 8px; padding: 0 9px 0 0; border: 0; border-radius: 0;
@@ -64,18 +64,18 @@ $S :is(@@hero.workspace, @@preset.seat)::after {
 $S :is(@@hero.workspace, @@preset.seat):is(:hover, [aria-expanded="true"]) { background: transparent; color: var(--rl-paper-2); }
 $S :is(@@hero.workspace, @@preset.seat):is(:hover, [aria-expanded="true"])::after { transform: none; }
 $S :is(@@hero.workspace, @@preset.seat) svg { width: 13px; height: 13px; color: inherit; }
-$S [class~="WOwLGG_workspaceLabel"]::before, $S [class~="m2hUqa_seatLabel"]::before {
+$S [class~="rl:ui-conversation/HeroShell.workspaceLabel"]::before, $S [class~="rl:ui-agent-preset/AgentPresetSeat.seatLabel"]::before {
   margin-right: 8px; font: 700 8px/1 var(--rl-f-ui); letter-spacing: .12em; color: var(--rl-ink-3); transition: color var(--rl-t) var(--rl-ease);
 }
-$S [class~="WOwLGG_workspaceLabel"]::before { content: 'WORKSPACE'; }
-$S [class~="m2hUqa_seatLabel"]::before { content: 'PRESET'; }
-$S :is(@@hero.workspace, @@preset.seat):is(:hover, [aria-expanded="true"]) :is([class~="WOwLGG_workspaceLabel"], [class~="m2hUqa_seatLabel"])::before { color: var(--rl-ink-4); }
+$S [class~="rl:ui-conversation/HeroShell.workspaceLabel"]::before { content: 'WORKSPACE'; }
+$S [class~="rl:ui-agent-preset/AgentPresetSeat.seatLabel"]::before { content: 'PRESET'; }
+$S :is(@@hero.workspace, @@preset.seat):is(:hover, [aria-expanded="true"]) :is([class~="rl:ui-conversation/HeroShell.workspaceLabel"], [class~="rl:ui-agent-preset/AgentPresetSeat.seatLabel"])::before { color: var(--rl-ink-4); }
 
 /* This stack has an explicit width. Query the column, not the window, so a split view works too. */
-$S [class~="an3WzG_composerHero"] { container: rl-home / inline-size; }
+$S [class~="rl:ui-conversation/ConversationRoot.composerHero"] { container: rl-home / inline-size; }
 @container rl-home (max-width: 480px) {
   $S @@hero.workspaceRow { gap: 8px; padding-inline: var(--dsh-composer-side-clearance, 16px); }
-  $S @@hero.workspaceRow :is([class~="WOwLGG_workspaceLabel"], [class~="m2hUqa_seatLabel"])::before { display: none; }
+  $S @@hero.workspaceRow :is([class~="rl:ui-conversation/HeroShell.workspaceLabel"], [class~="rl:ui-agent-preset/AgentPresetSeat.seatLabel"])::before { display: none; }
   $S @@hero.workspace { min-width: 0; max-width: 50%; }
   $S @@preset.seat { min-width: 0; }
 }

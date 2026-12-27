@@ -1,31 +1,31 @@
 /* DSH 0.3 additions. Preserve native focus, progress, warning and error states. */
-$S [class~="LOmM4q_inheritedHistoryCaption"],
-$S [class~="LOmM4q_retryDetailLabel"] { color: var(--rl-ink-3); font: 600 11px/1.6 var(--rl-f-body); }
-$S [class~="LOmM4q_inheritedHistoryLine"] { background: var(--rl-ink-4); }
-$S [class~="LOmM4q_retryRow"], $S [class~="hKdVjq_detailsInspect"] { border-radius: 0; }
-$S [class~="LOmM4q_retryDetails"] { border-left: 2px solid var(--rl-orange); padding-left: 10px; }
-$S [class~="Zf6DNq_remember"] { gap: 8px; color: var(--rl-ink-2); font-size: 12px; }
-$S [class~="_1k1NUG_itemName"] { font-weight: 600; }
-$S [class~="_1k1NUG_itemDesc"] { font-size: 12px; }
-$S [class~="jrmgQW_rowCard"], $S [class~="jrmgQW_addCard"],
-$S [class~="m2i3Fa_card"], $S [class~="olCj9W_recommendation"] {
+$S [class~="rl:ui-chat/MessageItem.inheritedHistoryCaption"],
+$S [class~="rl:ui-chat/MessageItem.retryDetailLabel"] { color: var(--rl-ink-3); font: 600 11px/1.6 var(--rl-f-body); }
+$S [class~="rl:ui-chat/MessageItem.inheritedHistoryLine"] { background: var(--rl-ink-4); }
+$S [class~="rl:ui-chat/MessageItem.retryRow"], $S [class~="rl:ui-tool/ToolRow.detailsInspect"] { border-radius: 0; }
+$S [class~="rl:ui-chat/MessageItem.retryDetails"] { border-left: 2px solid var(--rl-orange); padding-left: 10px; }
+$S [class~="rl:ui-approval/ApprovalPanel.remember"] { gap: 8px; color: var(--rl-ink-2); font-size: 12px; }
+$S [class~="rl:ui-agent-preset/PresetPicker.itemName"] { font-weight: 600; }
+$S [class~="rl:ui-agent-preset/PresetPicker.itemDesc"] { font-size: 12px; }
+$S [class~="rl:ui-settings-models/ModelsSection.rowCard"], $S [class~="rl:ui-settings-models/ModelsSection.addCard"],
+$S [class~="rl:ui-plugin-market/DiscoverSection.card"], $S [class~="rl:ui-schedule/TaskManagerPage.recommendation"] {
   border-radius: 0; border: 1px solid var(--rl-ink-5); background: var(--rl-sheet); color: var(--rl-ink);
 }
-$S [class~="jrmgQW_rowCardOpen"], $S [class~="m2i3Fa_cardOpen"] { border-color: var(--rl-ink); }
+$S [class~="rl:ui-settings-models/ModelsSection.rowCardOpen"], $S [class~="rl:ui-plugin-market/DiscoverSection.cardOpen"] { border-color: var(--rl-ink); }
 /* Each recommendation is a full button. Keep all three lines within its hit area. */
-$S @@btn[class~="olCj9W_recommendation"] { height: auto; padding: 12px; gap: 12px; font-weight: 400; }
-$S @@btn[class~="olCj9W_recommendation"]:is(:hover, :focus-visible):not(:disabled) {
+$S @@btn[class~="rl:ui-schedule/TaskManagerPage.recommendation"] { height: auto; padding: 12px; gap: 12px; font-weight: 400; }
+$S @@btn[class~="rl:ui-schedule/TaskManagerPage.recommendation"]:is(:hover, :focus-visible):not(:disabled) {
   border-color: var(--rl-ink); color: var(--rl-paper-2);
 }
-$S @@btn[class~="olCj9W_recommendation"]:focus-visible:not(:disabled)::before { transform: scaleX(1); }
-$S @@btn[class~="olCj9W_recommendation"]:is(:hover, :focus-visible):not(:disabled)
-  :is([class~="olCj9W_recommendationDescription"], [class~="olCj9W_recommendationWhen"]) { color: inherit; }
-$S [class~="olCj9W_recommendation"]:is(:hover, :focus-visible), $S [class~="m2i3Fa_card"]:hover { border-color: var(--rl-ink); box-shadow: inset 3px 0 var(--rl-lime); }
-$S [class~="olCj9W_recommendationTitle"], $S [class~="m2i3Fa_sectionTitle"] { font-weight: 700; }
-$S [class~="olCj9W_recommendationWhen"] { font-family: var(--rl-f-code); }
-$S [class~="V7pFBG_failure"], $S [data-plugin-panel] [class$="_failure"]:has(> [role="alert"]) { border-radius: 0; border-inline-start: 4px solid var(--rl-orange); }
-$S [class~="V7pFBG_updateOutput"] { background: var(--rl-paper-0); color: var(--rl-ink); font: 12px/1.6 var(--rl-f-code); border-radius: 0; }
-$S [class~="V7pFBG_updateVersions"] { font-family: var(--rl-f-code); }
+$S @@btn[class~="rl:ui-schedule/TaskManagerPage.recommendation"]:focus-visible:not(:disabled)::before { transform: scaleX(1); }
+$S @@btn[class~="rl:ui-schedule/TaskManagerPage.recommendation"]:is(:hover, :focus-visible):not(:disabled)
+  :is([class~="rl:ui-schedule/TaskManagerPage.recommendationDescription"], [class~="rl:ui-schedule/TaskManagerPage.recommendationWhen"]) { color: inherit; }
+$S [class~="rl:ui-schedule/TaskManagerPage.recommendation"]:is(:hover, :focus-visible), $S [class~="rl:ui-plugin-market/DiscoverSection.card"]:hover { border-color: var(--rl-ink); box-shadow: inset 3px 0 var(--rl-lime); }
+$S [class~="rl:ui-schedule/TaskManagerPage.recommendationTitle"], $S [class~="rl:ui-plugin-market/DiscoverSection.sectionTitle"] { font-weight: 700; }
+$S [class~="rl:ui-schedule/TaskManagerPage.recommendationWhen"] { font-family: var(--rl-f-code); }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.failure"], $S [data-plugin-panel] [class$="_failure"]:has(> [role="alert"]) { border-radius: 0; border-inline-start: 4px solid var(--rl-orange); }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.updateOutput"] { background: var(--rl-paper-0); color: var(--rl-ink); font: 12px/1.6 var(--rl-f-code); border-radius: 0; }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.updateVersions"] { font-family: var(--rl-f-code); }
 
 @media (max-width: 767px) {
   html:not([data-windows-titlebar]):not([data-platform="darwin"]) $S @@settings.panel {
@@ -44,8 +44,8 @@ $S [class~="V7pFBG_updateVersions"] { font-family: var(--rl-f-code); }
   $S .rl-srule { left: 0; right: 0; }
   $S @@settings.row { flex-wrap: wrap; }
   $S @@settings.row > :first-child { max-width: 100%; }
-  $S [class~="_7qxJPq_row"] { flex-wrap: wrap; }
-  $S [class~="_7qxJPq_rowText"] { min-width: 120px; max-width: 100%; }
-  $S [class~="_7qxJPq_row"]::after, $S @@settings.row::after { display: none; }
-  $S @@settings.row > :not(:first-child), $S [class~="_7qxJPq_control"] { margin-left: auto; }
+  $S [class~="rl:ui-theme/FontSizeRow.row"] { flex-wrap: wrap; }
+  $S [class~="rl:ui-theme/FontSizeRow.rowText"] { min-width: 120px; max-width: 100%; }
+  $S [class~="rl:ui-theme/FontSizeRow.row"]::after, $S @@settings.row::after { display: none; }
+  $S @@settings.row > :not(:first-child), $S [class~="rl:ui-theme/FontSizeRow.control"] { margin-left: auto; }
 }

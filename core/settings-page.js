@@ -19,13 +19,12 @@ const ZH = {
   still: '减弱动效',
   stillDesc: '默认跟随系统；开启后背景静止、转场改为直接切换',
   check: '选择器自检',
-  checkDesc: 'DSH 更新后类名可能变化，缺失项会列在这里',
+  checkDesc: '界面类名按当前 DSH 构建实时解析，找不到的项会列在这里',
   checkMiss: '缺失',
   checkUnseen: '尚未出现',
   checkAll: '已检查项无缺失',
-  checkPending: '未加载或路径变更的模块',
-  checkRenamed: 'DSH 更新改了类名，已自动适配的样式模块',
-  checkStale: '找不到的样式模块（相关外观可能失效）',
+  checkPending: '当前页面尚未加载的样式模块',
+  checkStale: '当前 DSH 构建里找不到的部件（相关外观可能失效）',
   note: [
     '本插件是基于《明日方舟》的非官方同人作品，与鹰角网络无关，同人素材仅供非商业使用。明日方舟及各阵营的名称、标志与设定归鹰角网络所有。',
     ...SKINS.map((s) => s.credit?.zh),
@@ -50,13 +49,12 @@ const EN = {
   still: 'Reduce motion',
   stillDesc: 'Follows the system by default; on = still background, direct transitions',
   check: 'Selector self-check',
-  checkDesc: 'DSH updates can rename classes; missing hooks are listed here',
+  checkDesc: 'Interface classes are resolved against the running DSH build; missing hooks are listed here',
   checkMiss: 'Missing',
   checkUnseen: 'Not seen yet',
   checkAll: 'No misses in checked items',
-  checkPending: 'Unloaded modules or changed paths',
-  checkRenamed: 'Stylesheet modules renamed by a DSH update and remapped automatically',
-  checkStale: 'Stylesheet modules not found (their styling may be off)',
+  checkPending: 'Stylesheet modules not loaded on this page yet',
+  checkStale: 'Parts not found in this DSH build (their styling may be off)',
   note: [
     'Unofficial fan work derived from Arknights, not affiliated with Hypergryph; Fan material is for non-commercial use only. The names, marks and lore of Arknights and its factions belong to Hypergryph.',
     ...SKINS.map((s) => s.credit?.en),
@@ -67,9 +65,15 @@ const EN = {
 function useSelfCheck() {
   const [snap, setSnap] = useState(() => selfCheck.summary())
   useEffect(() => {
+    const sync = () => setSnap(selfCheck.summary())
     selfCheck.run()
-    setSnap(selfCheck.summary())
-    return selfCheck.subscribe(() => setSnap(selfCheck.summary()))
+    const off = selfCheck.subscribe(sync)
+    const stop = selfCheck.watch()
+    sync()
+    return () => {
+      stop()
+      off()
+    }
   }, [])
   return snap
 }
@@ -132,11 +136,10 @@ function SettingsPage({ t, api }) {
     h(Row, { n: ++n, title: t('still'), desc: t('stillDesc') }, h(Switch, { on: s.still, label: t('still'), onToggle: () => api.set({ still: !s.still }) })),
     h(
       Row,
-      { n: ++n, title: t('check'), desc: t('checkDesc'), block: check.miss.length > 0 || check.unseen.length > 0 || check.stale.length > 0 || check.pending.length > 0 || check.renamed.length > 0 },
+      { n: ++n, title: t('check'), desc: t('checkDesc'), block: check.miss.length > 0 || check.unseen.length > 0 || check.stale.length > 0 || check.pending.length > 0 },
       h('span', { className: 'rlk-count', 'data-bad': check.miss.length + check.stale.length > 0 }, `${check.ok.length} / ${Object.keys(SELECTORS).length}`, (check.miss.length + check.stale.length) ? ` · ${t('checkMiss')} ${check.miss.length + check.stale.length}` : ` · ${t('checkAll')}`),
       check.miss.length ? h('code', { className: 'rlk-list bad' }, check.miss.join('  ')) : null,
       check.stale.length ? h('code', { className: 'rlk-list bad' }, `${t('checkStale')}: ${check.stale.join('  ')}`) : null,
-      check.renamed.length ? h('code', { className: 'rlk-list' }, `${t('checkRenamed')}: ${check.renamed.join('  ')}`) : null,
       check.pending.length ? h('details', { className: 'rlk-more' }, h('summary', null, t('checkPending') + ' · ' + check.pending.length), h('code', { className: 'rlk-list' }, check.pending.join('  '))) : null,
       check.unseen.length ? h('details', { className: 'rlk-more' }, h('summary', null, `${t('checkUnseen')} · ${check.unseen.length}`), h('code', { className: 'rlk-list' }, check.unseen.join('  '))) : null,
     ),

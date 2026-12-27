@@ -120,22 +120,33 @@ feature('pages', () => {
     schedule()
   })
   let observed = null
+  let parentMo = null
+  let shellMo = null
   /* Re-attach if DSH swapped the column; the observer covers everything else. */
   const hook = () => {
     const c = $1('shell.centerCol')
-    if (!c || c === observed) return
+    if (c === observed && (c ? c.isConnected : shellMo)) return
     mo.disconnect()
+    parentMo?.disconnect()
+    shellMo?.disconnect()
     observed = c
+    if (!c) {
+      shellMo = new MutationObserver(() => $1('shell.centerCol') && hook())
+      shellMo.observe(document.body, { childList: true, subtree: true })
+      return
+    }
     mo.observe(c, { subtree: true, childList: true })
+    parentMo = new MutationObserver(() => (!observed?.isConnected || $1('shell.centerCol') !== observed) && hook())
+    if (c.parentElement) parentMo.observe(c.parentElement, { childList: true })
     schedule()
   }
   hook()
-  const heartbeat = setInterval(hook, 2000)
   return () => {
     mo.disconnect()
     moTasks.disconnect()
+    parentMo?.disconnect()
+    shellMo?.disconnect()
     ro.disconnect()
-    clearInterval(heartbeat)
     if (queued) cancelAnimationFrame(queued)
     clearInterval(clock)
     document.querySelectorAll('.rl-empty-art').forEach((n) => n.remove())

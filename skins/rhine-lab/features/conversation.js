@@ -239,15 +239,26 @@ feature('conversation', () => {
     const c = getComputedStyle(bg).color
     if (c !== shownColor) loop.post({ type: 'color', color: (shownColor = c) })
   }
-  const themeMo = new MutationObserver(syncColor)
-  themeMo.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme', 'data-dsh-skin'] })
+  /* Color changes outside body's two theme attributes (Dark Reader <head><style> churn, <html> class,
+     stylesheet re-install) or a detach during syncColor must still reach the canvas. Coalesce observer
+     bursts to one check per frame; kick() also checks on every pass since syncColor dedups by value. */
+  let colorFrame = 0
+  const scheduleColorSync = () => {
+    if (!colorFrame) colorFrame = requestAnimationFrame(() => { colorFrame = 0; syncColor() })
+  }
+  const themeMo = new MutationObserver(scheduleColorSync)
+  themeMo.observe(document.body, { attributes: true, attributeFilter: ['data-ds-dark-theme', 'data-dsh-skin', 'class', 'style'] })
+  themeMo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] })
+  themeMo.observe(document.head, { childList: true, subtree: true, characterData: true })
+  /* Pure CSSOM edits (sheet.insertRule / rule.style) fire no DOM mutations. */
+  const colorTimer = setInterval(() => { if (!document.hidden) syncColor() }, 1000)
   const setLap = (ms) => loop.post({ type: 'lap', ms })
   const parkMark = () => loop.post({ type: 'park' })
   let shown = null
   const kick = () => {
     const on = bg.isConnected && !bg.classList.contains('off')
     if (on !== shown) loop.post({ type: 'show', on: (shown = on) })
-    if (on && !shownColor) syncColor()
+    syncColor()
   }
 
   /* Queries stay inside the conversation column (`col`): a full-document miss walks every node of a long
@@ -314,6 +325,7 @@ feature('conversation', () => {
   let stopFit
   function update() {
     queued = 0
+    observe()
     const col = frameEl()
     const side = $1('shell.sidebarCol') || document
     const root = $1('conv.root', col)
@@ -372,19 +384,28 @@ feature('conversation', () => {
   })
   const frameEl = () => $1('shell.centerCol') || document.body
   let observed = null
-  /* Returns true when it had to re-attach (DSH replaced the column). */
+  let parentMo = null
+  let shellMo = null
   function observe() {
-    const target = frameEl()
-    if (target === observed && observed.isConnected) return false
+    const target = $1('shell.centerCol')
+    if (target === observed && (target ? target.isConnected : shellMo)) return
     mo.disconnect()
     moSide.disconnect()
+    parentMo?.disconnect()
+    shellMo?.disconnect()
     observed = target
+    if (!target) {
+      shellMo = new MutationObserver(() => $1('shell.centerCol') && schedule())
+      shellMo.observe(document.body, { childList: true, subtree: true })
+      return
+    }
     mo.observe(target, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-label', 'aria-selected', 'class'] })
     /* The sidebar selection (and its rows' file numbers) drive the header too. */
     const side = $1('shell.sidebarCol')
     if (side) moSide.observe(side, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'data-rl-fno'] })
+    parentMo = new MutationObserver(() => (!observed?.isConnected || $1('shell.centerCol') !== observed) && schedule())
+    if (target.parentElement) parentMo.observe(target.parentElement, { childList: true })
     sideDirty = true
-    return true
   }
   errors = -1
   observe()
@@ -395,16 +416,17 @@ feature('conversation', () => {
     if (state === 'idle') setLap(store.get().lap)
     loop.post({ type: 'still', on: isStill() })
   })
-  /* Re-attach if DSH swapped the column; the observer covers everything else. */
-  const heartbeat = setInterval(() => observe() && schedule(), 2000)
 
   return () => {
     offStore()
     cancelAnimationFrame(queued)
+    cancelAnimationFrame(colorFrame)
+    clearInterval(colorTimer)
     stopFit?.()
     mo.disconnect()
     moSide.disconnect()
-    clearInterval(heartbeat)
+    parentMo?.disconnect()
+    shellMo?.disconnect()
     ro.disconnect()
     themeMo.disconnect()
     loop.stop()

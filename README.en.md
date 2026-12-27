@@ -67,24 +67,24 @@ The whole interface is redrawn in the visual language of the Rhine Lab film: war
 
 This skin applies to the entire DSH interface. Enable one global theme at a time to avoid conflicting colors and layouts. By default, the intro replaces the DSH loading screen and may overlap with other startup animations. Press Esc to skip it or turn it off in Settings → Theme Skins → Boot sequence.
 
-Targets DSH 0.3 starting at 0.3.0-rc.2, plus 0.4.0-alpha.1. Web testing on Windows covers 0.3.0-rc.2 through rc.5 and 0.4.0-alpha.1. Other 0.4 previews need separate validation. Desktop-specific features require separate verification. Use only the command for your profile. For desktop, launch the app once to initialize it and quit it completely before installing.
+Targets DSH 0.3 starting at 0.3.0-rc.2 and DSH 0.4 starting at 0.4.0-alpha.1. Interface classes are resolved at runtime against the running DSH build, so a DSH hash change needs no plugin update. Web was verified on Windows with 0.4.0-alpha.3; desktop-specific features require separate verification. Use only the command for your profile. For desktop, launch the app once to initialize it and quit it completely before installing.
 
 Back up any existing installation and use the same source when updating.
 
 ### Install or update from npm
 
 ```sh
-dsh plugin --profile desktop add dsh-arknights-skins@0.3.5
-dsh plugin --profile web add dsh-arknights-skins@0.3.5
+dsh plugin --profile desktop add dsh-arknights-skins@0.4.0
+dsh plugin --profile web add dsh-arknights-skins@0.4.0
 ```
 
 ### Install from a local archive
 
-Download [`dsh-arknights-skins-0.3.5.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.3.5/dsh-arknights-skins-0.3.5.tgz). To build the archive from source, run `npm pack` in the repository root with Node.js 20 or later. Run the matching command from the download directory.
+Download [`dsh-arknights-skins-0.4.0.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.4.0/dsh-arknights-skins-0.4.0.tgz). To build the archive from source, run `npm pack` in the repository root with Node.js 20 or later. Run the matching command from the download directory.
 
 ```sh
-dsh plugin --profile desktop add ./dsh-arknights-skins-0.3.5.tgz
-dsh plugin --profile web add ./dsh-arknights-skins-0.3.5.tgz
+dsh plugin --profile desktop add ./dsh-arknights-skins-0.4.0.tgz
+dsh plugin --profile web add ./dsh-arknights-skins-0.4.0.tgz
 ```
 
 ### After installation
@@ -112,15 +112,15 @@ The intro uses the fixed name `OPERATOR`. Skin and motion preferences are kept i
 
 ## After a DSH update
 
-The skin finds each part of the interface through DSH's internal class names, which can change when DSH updates.
+The skin finds each part of the interface through DSH's internal class names. Every DSH build changes the hash inside those names, so the source names only the stylesheet file and part; the runtime resolves them to the classes on the current page.
 
-- **Automatic remapping:** the resolver checks the owning package, stylesheet path and parts. Tied matches remain unresolved.
-- **Self-check:** **Settings → Theme Skins → Selector self-check** lists the elements it still can't find. If anything is missing, those parts may look off.
+- **Automatic adaptation:** whenever DSH loads or replaces a stylesheet, the resolver looks up the classes of the running build again. A hash change alone needs no plugin update; if two different stylesheets with the same name conflict, that target stays unresolved and appears in the self-check.
+- **Self-check:** **Settings → Theme Skins → Selector self-check** lists elements it still can't find, parts missing from this build, and stylesheet modules not loaded yet. If anything is missing, those parts may look off.
 - **Reporting:** when that happens, please open an [issue](https://github.com/Nuo-cl/dsh-arknights-skins/issues) with your DSH version and a screenshot of the self-check.
 
 ### Source maintenance
 
-Run `npm test` and `npm run build`. To refresh hashes, open the relevant views in DSH, run `copy(__rhineStyles())` in DevTools, and save the result as `styles.json`. Preview with `node scripts/rehash.mjs styles.json`. Back up the sources before adding `--write`, then repeat the preview, tests and build. Plain class lists are diagnostic only. Review missing modules or removed parts before writing. Use `__rhineSelfCheck(true)` to reset cached hits and inspect the current view.
+Run `npm test` and `npm run build`. Skin sources never contain a DSH build hash: `core/selectors.mjs` and `skins/<id>/css` name semantic targets as `rl:Sheet.part`, `core/resolve.js` reads the real classes from the DSH stylesheets loaded in the page, and `scripts/build.mjs` rejects hard-coded hashes. When a DSH structural change removes a part, use **Settings → Theme Skins → Selector self-check** or `__rhineSelfCheck(true)`; offline, run `npm run check -- <DSH packages directory>` to list semantic targets that are pending (module absent), stale (part absent) or ambiguous (multiple candidate tokens), then adjust.
 
 ## Motion and performance
 

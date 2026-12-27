@@ -28,7 +28,7 @@ $S @@composer.anchor::before {
 }
 $S @@composer.card:focus-within @@composer.anchor::before { background-image: linear-gradient(var(--rl-lime), var(--rl-lime)); }
 /* With no workspace the entire input card opens a picker and cannot accept text. */
-$S @@composer.card[class~="GRgSLq_cardWorkspaceTrigger"] @@composer.anchor::before {
+$S @@composer.card[class~="rl:ui-conversation/InputBar.cardWorkspaceTrigger"] @@composer.anchor::before {
   content: 'SELECT \00B7  WORKSPACE'; background-image: linear-gradient(var(--rl-orange), var(--rl-orange));
 }
 /* data-rl-run: running session or active stop, queue or steer action (features/conversation.js). */
@@ -100,16 +100,16 @@ $S :is(@@permission.trigger, @@model.trigger):is(:hover, [aria-expanded="true"])
 $S :is(@@permission.trigger, @@model.trigger) svg { color: inherit; }
 /* Match the host's label cutoff on the input row, including when a panel is open. */
 @container (width > 460px) {
-  $S [class~="_86kJGG_triggerIcon"] { display: none; }
+  $S [class~="rl:ui-permission-presets/PermissionSelect.triggerIcon"] { display: none; }
 }
-$S [class~="_86kJGG_triggerLabel"]::after, $S [class~="_9r0rkG_triggerLabel"][data-rl-en]::after {
+$S [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after, $S [class~="rl:ui-model-selection/ModelSelect.triggerLabel"][data-rl-en]::after {
   margin-left: 7px; font: 700 8px/1 var(--rl-f-ui); letter-spacing: .12em; color: var(--rl-ink-3); transition: color var(--rl-t) var(--rl-ease);
 }
-$S @@permission.trigger:is(:hover, [aria-expanded="true"]) [class~="_86kJGG_triggerLabel"]::after { color: var(--rl-ink-4); }
-$S @@permission.trigger[aria-label$="仅可查看"] [class~="_86kJGG_triggerLabel"]::after, $S @@permission.trigger[aria-label$="Read only"] [class~="_86kJGG_triggerLabel"]::after { content: 'READ'; }
-$S @@permission.trigger[aria-label$="工作区内修改"] [class~="_86kJGG_triggerLabel"]::after, $S @@permission.trigger[aria-label$="Workspace write"] [class~="_86kJGG_triggerLabel"]::after { content: 'WRITE'; }
-$S @@permission.trigger[aria-label$="完全权限"] [class~="_86kJGG_triggerLabel"]::after, $S @@permission.trigger[aria-label$="Full access"] [class~="_86kJGG_triggerLabel"]::after { content: 'FULL'; color: var(--rl-orange-ink); }
-$S @@permission.trigger[aria-label*="自动"] [class~="_86kJGG_triggerLabel"]::after, $S @@permission.trigger[aria-label*="Auto"] [class~="_86kJGG_triggerLabel"]::after { content: 'AUTO'; }
+$S @@permission.trigger:is(:hover, [aria-expanded="true"]) [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after { color: var(--rl-ink-4); }
+$S @@permission.trigger[aria-label$="仅可查看"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after, $S @@permission.trigger[aria-label$="Read only"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after { content: 'READ'; }
+$S @@permission.trigger[aria-label$="工作区内修改"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after, $S @@permission.trigger[aria-label$="Workspace write"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after { content: 'WRITE'; }
+$S @@permission.trigger[aria-label$="完全权限"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after, $S @@permission.trigger[aria-label$="Full access"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after { content: 'FULL'; color: var(--rl-orange-ink); }
+$S @@permission.trigger[aria-label*="自动"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after, $S @@permission.trigger[aria-label*="Auto"] [class~="rl:ui-permission-presets/PermissionSelect.triggerLabel"]::after { content: 'AUTO'; }
 /* Send / stop / queue: a black 28px square; while it works a lime point blinks on its corner. */
 $S @@composer.primary {
   position: relative; width: 28px; height: 28px; border: 0; border-radius: 0; background: var(--rl-ink); color: var(--rl-paper-2);
@@ -135,22 +135,22 @@ $S [data-composer-stat="activity"] @@stats.pill::before, $S [data-composer-stat=
 $S [data-composer-stat="activity"] @@stats.pill::before { content: 'ACT'; }
 $S [data-composer-stat="usage"] @@stats.pill::before { content: 'USE'; }
 $S @@context.trigger::before { content: 'CTX'; }
-$S [class~="hNGZaa_sep"] { color: var(--rl-ink-4); }
-$S [class~="hNGZaa_pill"] svg { display: none; }
+$S [class~="rl:ui-chat/StatsPills.sep"] { color: var(--rl-ink-4); }
+$S [class~="rl:ui-chat/StatsPills.pill"] svg { display: none; }
 
 /* ── Usage (header) and context (composer) readouts ── the menus' glass case and drop-in; figures in the UI
    face; the context bar and its swatches in ink shades (system ink-4, tools ink-2, messages ink). */
-$S :is([class~="xXe6ja_panel"], [class~="A6Bq1a_panel"]) {
+$S :is([class~="rl:ui-chat/stat-dialog.panel"], [class~="rl:ui-conversation/ContextMeter.panel"]) {
   border-radius: 0; background: var(--rl-glass-fill); backdrop-filter: var(--rl-glass-blur);
   box-shadow: var(--rl-glass-rim), var(--rl-glass-shadow); animation: rl-drop-in .2s var(--rl-snap) backwards;
 }
-$S :is([class~="xXe6ja_details"], [class~="A6Bq1a_rows"]) { animation: rl-deal-in .2s var(--rl-ease) 70ms backwards; }
-$S [class~="xXe6ja_titleRule"] { height: 1px; border: 0; background: var(--rl-ink); }
-$S :is([class~="xXe6ja_titleValue"], [class~="xXe6ja_details"] dd, [class~="A6Bq1a_percent"], [class~="A6Bq1a_figures"], [class~="A6Bq1a_rows"] dd) {
+$S :is([class~="rl:ui-chat/stat-dialog.details"], [class~="rl:ui-conversation/ContextMeter.rows"]) { animation: rl-deal-in .2s var(--rl-ease) 70ms backwards; }
+$S [class~="rl:ui-chat/stat-dialog.titleRule"] { height: 1px; border: 0; background: var(--rl-ink); }
+$S :is([class~="rl:ui-chat/stat-dialog.titleValue"], [class~="rl:ui-chat/stat-dialog.details"] dd, [class~="rl:ui-conversation/ContextMeter.percent"], [class~="rl:ui-conversation/ContextMeter.figures"], [class~="rl:ui-conversation/ContextMeter.rows"] dd) {
   font-family: var(--rl-f-ui); font-variant-numeric: tabular-nums;
 }
-$S [class~="A6Bq1a_bar"] { border-radius: 0; background: var(--rl-ink-5); }
-$S :is([class~="A6Bq1a_segment"], [class~="A6Bq1a_swatch"]) { border-radius: 0; }
-$S [class~="A6Bq1a_colorSystem"] { background: var(--rl-ink-4) !important; }
-$S [class~="A6Bq1a_colorTools"] { background: var(--rl-ink-2) !important; }
-$S [class~="A6Bq1a_colorMessages"] { background: var(--rl-ink) !important; }
+$S [class~="rl:ui-conversation/ContextMeter.bar"] { border-radius: 0; background: var(--rl-ink-5); }
+$S :is([class~="rl:ui-conversation/ContextMeter.segment"], [class~="rl:ui-conversation/ContextMeter.swatch"]) { border-radius: 0; }
+$S [class~="rl:ui-conversation/ContextMeter.colorSystem"] { background: var(--rl-ink-4) !important; }
+$S [class~="rl:ui-conversation/ContextMeter.colorTools"] { background: var(--rl-ink-2) !important; }
+$S [class~="rl:ui-conversation/ContextMeter.colorMessages"] { background: var(--rl-ink) !important; }

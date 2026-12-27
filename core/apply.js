@@ -20,7 +20,7 @@ function whileActive(start) {
 
 function* attach(ctx) {
   yield ambient.dispose
-  yield rehash.dispose
+  yield resolver.dispose
   yield ctx.locale.register(NS, { zh: ZH, en: EN })
   const t = ctx.locale.bind(NS)
   const theme = ctx.theme
@@ -38,9 +38,8 @@ function* attach(ctx) {
 
   /* Tokens, stylesheet and the body marker. */
   yield whileActive(() => {
-    const offFonts = installStyle('rhine-os/fonts', FONT_CSS)
-    /* Hash re-resolution (core/resolve.js): now, and again when DSH adds stylesheets. */
-    rehash.run()
+    /* Resolve semantic class targets (core/resolve.js): now, and again when DSH adds stylesheets. */
+    const initialCss = resolver.run().css
     /* Gated blocks (splitGates, core.js): each in its own sheet, media "not all" unless its condition holds. */
     const GATES = {
       booting: () => document.documentElement.classList.contains('rl-booting'),
@@ -53,8 +52,8 @@ function* attach(ctx) {
         if (tag.media !== media) tag.media = media
       }
     }
-    const installCss = () => {
-      const { main, gates } = splitGates(rehash.css())
+    const installCss = (css) => {
+      const { main, gates } = splitGates(css)
       const offMain = installStyle('rhine-os/style', main)
       const offGates = Object.entries(gates).map(([name, text]) => installStyle('rhine-os/gate-' + name, text))
       gateTags = Object.keys(gates).map((name) => document.getElementById('rhine-os/gate-' + name))
@@ -66,7 +65,7 @@ function* attach(ctx) {
         gateTags = []
       }
     }
-    let offCss = installCss()
+    let offCss = installCss(initialCss)
     const htmlMo = new MutationObserver(syncGates)
     htmlMo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
     let pending = 0
@@ -77,12 +76,11 @@ function* attach(ctx) {
       if (!touched) return
       clearTimeout(pending)
       pending = setTimeout(() => {
-        const revision = rehash.revision()
-        if (rehash.run()) {
+        const { css } = resolver.run()
+        if (css !== null) {
           offCss()
-          offCss = installCss()
+          offCss = installCss(css)
         }
-        if (revision !== rehash.revision()) selfCheck.reset()
       }, 250)
     })
     sheets.observe(document.head, { childList: true, characterData: true, subtree: true })
@@ -104,7 +102,6 @@ function* attach(ctx) {
       delete document.body.dataset.rlStill
       offTokens()
       offCss()
-      offFonts()
       delete document.body.dataset.dshSkin
     }
   })

@@ -50,16 +50,10 @@ feature('motion', () => {
   /* (e) Sent message (design: card.enter in send()): only the bubble that appears right after Enter / the send
      button wipes in, once per turn. Marked from the MutationObserver callback, i.e. before the first paint. */
   let sentAt = 0
-  listen(document, 'keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.closest?.(sel('composer.root'))) sentAt = performance.now()
-  }, true)
-  listen(document, 'click', (e) => {
-    if (e.target.closest?.(sel('composer.primary'))) sentAt = performance.now()
-  }, true)
+  let sentTimer = 0
   const USER_ITEM = '[data-chat-flow-kind="user"]'
   const sentMo = new MutationObserver((records) => {
     if (!sentAt) return
-    if (performance.now() - sentAt > 5000) return void (sentAt = 0)
     for (const r of records) {
       for (const n of r.addedNodes) {
         if (n.nodeType !== 1) continue
@@ -68,7 +62,7 @@ feature('motion', () => {
         for (const bubble of bubbles) {
           if (!bubble.closest(USER_ITEM) || isStill()) continue
           /* One per send: the optimistic copy being replaced by the stored one does not wipe in again. */
-          sentAt = 0
+          disarmSent()
           bubble.setAttribute('data-rl-enter', '')
           bubble.addEventListener('animationend', () => bubble.removeAttribute('data-rl-enter'), { once: true })
           return
@@ -76,8 +70,25 @@ feature('motion', () => {
       }
     }
   })
-  sentMo.observe(document.body, { childList: true, subtree: true })
-  off.push(() => sentMo.disconnect())
+  function disarmSent() {
+    sentAt = 0
+    clearTimeout(sentTimer)
+    sentTimer = 0
+    sentMo.disconnect()
+  }
+  function armSent() {
+    sentAt = performance.now()
+    clearTimeout(sentTimer)
+    sentTimer = setTimeout(disarmSent, 5100)
+    sentMo.observe(document.body, { childList: true, subtree: true })
+  }
+  listen(document, 'keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.target.closest?.(sel('composer.root'))) armSent()
+  }, true)
+  listen(document, 'click', (e) => {
+    if (e.target.closest?.(sel('composer.primary'))) armSent()
+  }, true)
+  off.push(disarmSent)
 
   /* (b) Session switch. The rect is taken on pointerdown; the fly starts once the header shows the new title. */
   let pending = null
@@ -270,18 +281,33 @@ feature('motion', () => {
     sweep(col, $1('hero.root') ? ['NEW', 'NEW FILE · 新会话'] : [id ? fileNo(String(id)) : 'FILE', 'FILE · ' + ($1('conv.crumbCurrent')?.textContent.trim() || '')])
   })
   let watched = null
+  let parentMo = null
+  let centerShellMo = null
   const watchPages = () => {
     const col = $1('shell.centerCol')
+    if (!col && !centerShellMo) {
+      centerShellMo = new MutationObserver(() => {
+        if (!$1('shell.centerCol')) return
+        centerShellMo.disconnect()
+        centerShellMo = null
+        watchPages()
+      })
+      centerShellMo.observe(document.body, { childList: true, subtree: true })
+    }
     if (col && col !== watched) {
       pageMo.disconnect()
+      parentMo?.disconnect()
+      centerShellMo?.disconnect()
+      centerShellMo = null
       watched = col
       pageMo.observe(col, { subtree: true, childList: true })
+      parentMo = new MutationObserver(watchPages)
+      if (col.parentElement) parentMo.observe(col.parentElement, { childList: true })
     }
     if (!page?.isConnected) page = onPage()
   }
   watchPages()
-  const pageBeat = setInterval(watchPages, 1000)
-  off.push(() => (pageMo.disconnect(), clearInterval(pageBeat)))
+  off.push(() => (pageMo.disconnect(), parentMo?.disconnect(), centerShellMo?.disconnect()))
 
   const shown = async (max) => {
     for (const t0 = performance.now(); performance.now() - t0 < max; await nextFrame()) {
@@ -338,20 +364,29 @@ feature('motion', () => {
     }, 900)
   }
   const sbMo = new MutationObserver(sbSwap)
-  const hookSidebar = () => {
+  let sbParentMo = null
+  let sbShellMo = null
+  function hookSidebar() {
     const r = $1('sidebar.root')
-    if (r === sbRoot) return
+    if (r === sbRoot && (r ? r.isConnected : sbShellMo)) return
     sbMo.disconnect()
+    sbParentMo?.disconnect()
+    sbShellMo?.disconnect()
+    sbShellMo = null
     sbRoot = r
     sbCollapsed = null
-    if (r) {
-      sbMo.observe(r, { attributes: true, attributeFilter: ['class'] })
-      sbSwap()
+    if (!r) {
+      sbShellMo = new MutationObserver(() => $1('sidebar.root') && hookSidebar())
+      sbShellMo.observe(document.body, { childList: true, subtree: true })
+      return
     }
+    sbMo.observe(r, { attributes: true, attributeFilter: ['class'] })
+    sbParentMo = new MutationObserver(() => (!sbRoot?.isConnected || $1('sidebar.root') !== sbRoot) && hookSidebar())
+    if (r.parentElement) sbParentMo.observe(r.parentElement, { childList: true })
+    sbSwap()
   }
   hookSidebar()
-  const sbBeat = setInterval(hookSidebar, 1500)
-  off.push(() => (sbMo.disconnect(), clearInterval(sbBeat), clearTimeout(sbTimer), sbRoot && delete sbRoot.dataset.rlSwap))
+  off.push(() => (sbMo.disconnect(), sbParentMo?.disconnect(), sbShellMo?.disconnect(), clearTimeout(sbTimer), sbRoot && delete sbRoot.dataset.rlSwap))
 
   /* (i) Settings close. DSH unmounts the dialog (a portal on body) at once; a clone takes its place and plays the
      case-in backwards: the case tips back and sinks as it fades, the mask fades. Transform and opacity only.

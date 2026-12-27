@@ -19,45 +19,45 @@ $D :is(@@plugins.page, @@auto.page) {
     linear-gradient(90deg, var(--rl-grid) 1px, transparent 1px) 0 0 / 32px 32px fixed,
     var(--dsw-alias-bg-base);
 }
-$S [class~="V7pFBG_pageBar"]::before { background: var(--rl-ground); }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.pageBar"]::before { background: var(--rl-ground); }
 
 /* DSH measures both positions on one clone in the same frame. Even a 1ms reduced-motion
    transition on flex order or padding would give it the starting geometry twice. */
 $S [data-plugin-bar][data-measuring], $S [data-plugin-bar][data-measuring] * { transition-property: none; }
 
 /* ── Heads: ▬ MODULE REGISTRY · 插件 / 插件 PLUGIN REGISTRY ── */
-$S [class~="V7pFBG_pageHeading"] > @@plugins.title::before, $S @@auto.heading::before {
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.pageHeading"] > @@plugins.title::before, $S @@auto.heading::before {
   display: block; margin-bottom: 10px; padding-left: 22px; content: 'MODULE REGISTRY \00B7  插件';
   font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; color: var(--rl-ink);
   background: linear-gradient(var(--rl-ink), var(--rl-ink)) 0 50% / 14px 3px no-repeat;
 }
 $S @@auto.heading::before { content: 'SCHEDULE \00B7  自动化任务'; position: absolute; top: -24px; left: 0; }
 $S @@auto.heading { position: relative; margin-top: 44px; }
-$S [class~="olCj9W_searchField"] { border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
+$S [class~="rl:ui-schedule/TaskManagerPage.searchField"] { border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
 $S @@plugins.title, $S @@auto.heading > h1 { font: 900 30px/1.1 var(--rl-f-cn); letter-spacing: .04em; color: var(--rl-ink); white-space: nowrap; }
 $S @@plugins.title::after, $S @@auto.heading > h1::after { margin-left: 14px; font: 300 17px/1 var(--rl-f-ui); letter-spacing: .08em; }
 $S @@plugins.title::after { content: 'PLUGIN REGISTRY'; }
 $S @@auto.heading > h1::after { content: 'TASK SCHEDULE'; }
 $S [data-plugin-header-part="intro"] { margin-top: 8px; color: var(--rl-ink-3); font-size: 12.5px; }
 $S [data-plugin-header-part="intro"] @@btn.sm { height: 20px; padding: 0; }
-$S @@btn.sm[class~="V7pFBG_addButton"] { height: 30px; }
-$S :is([class~="V7pFBG_addPrimary"], [class~="olCj9W_createPrimary"]) { height: 30px; padding: 0 14px; }
-$S :is([class~="V7pFBG_addMore"], [class~="olCj9W_createMore"]) { height: 30px; width: 32px; padding: 0; justify-content: center; box-shadow: inset 1px 0 0 var(--rl-ink-2); }
+$S @@btn.sm[class~="rl:ui-plugin-manager/PluginManagerPage.addButton"] { height: 30px; }
+$S :is([class~="rl:ui-plugin-manager/PluginManagerPage.addPrimary"], [class~="rl:ui-schedule/TaskManagerPage.createPrimary"]) { height: 30px; padding: 0 14px; }
+$S :is([class~="rl:ui-plugin-manager/PluginManagerPage.addMore"], [class~="rl:ui-schedule/TaskManagerPage.createMore"]) { height: 30px; width: 32px; padding: 0; justify-content: center; box-shadow: inset 1px 0 0 var(--rl-ink-2); }
 /* Split buttons: no hover triangle (the pair reads as one control); the menu half keeps DSH's line chevron,
    pointing right at rest and turning down on hover / while its menu is open. */
-$S :is([class~="V7pFBG_addPrimary"], [class~="olCj9W_createPrimary"], [class~="V7pFBG_addMore"], [class~="olCj9W_createMore"])::after { content: none; }
-$S :is([class~="V7pFBG_addMore"], [class~="olCj9W_createMore"]) svg { width: 13px; height: 13px; transform: rotate(-90deg); transition: transform var(--rl-t) var(--rl-ease); }
-$S :is([class~="V7pFBG_addMore"], [class~="olCj9W_createMore"]):is(:hover, [aria-expanded="true"]) svg { transform: none; }
-$S [class~="V7pFBG_iconButton"] { border-radius: 0; }
+$S :is([class~="rl:ui-plugin-manager/PluginManagerPage.addPrimary"], [class~="rl:ui-schedule/TaskManagerPage.createPrimary"], [class~="rl:ui-plugin-manager/PluginManagerPage.addMore"], [class~="rl:ui-schedule/TaskManagerPage.createMore"])::after { content: none; }
+$S :is([class~="rl:ui-plugin-manager/PluginManagerPage.addMore"], [class~="rl:ui-schedule/TaskManagerPage.createMore"]) svg { width: 13px; height: 13px; transform: rotate(-90deg); transition: transform var(--rl-t) var(--rl-ease); }
+$S :is([class~="rl:ui-plugin-manager/PluginManagerPage.addMore"], [class~="rl:ui-schedule/TaskManagerPage.createMore"]):is(:hover, [aria-expanded="true"]) svg { transform: none; }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.iconButton"] { border-radius: 0; }
 
 /* ── Group heads: ▬ 内置插件配置 BUILT-IN 04 (EN and count written by the script) ── */
 $S @@plugins.groupTitle { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--rl-ink); }
 $S @@plugins.groupTitle::before { content: ''; width: 14px; height: 3px; flex: none; background: var(--rl-ink); }
 $S @@plugins.groupTitle[data-rl-en]::after { content: attr(data-rl-en) '\2002' attr(data-rl-count); font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; color: var(--rl-ink-3); white-space: pre; }
-$S [class~="V7pFBG_groupMore"] { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--rl-ink-3); }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.groupMore"] { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--rl-ink-3); }
 
 /* ── Plugin rows: white sheets; each plugin keeps its own icon in a plain square; a status line under the description ── */
-$S [class~="V7pFBG_cards"] { gap: 4px; }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.cards"] { gap: 4px; }
 $S @@plugins.card {
   border: 0; border-radius: 0; background: var(--rl-white); box-shadow: 0 0 0 .5px rgba(28,28,28,.12), 0 1px 3px rgba(28,28,28,.07);
   transition: transform var(--rl-t) var(--rl-ease);
@@ -71,8 +71,8 @@ $S @@plugins.cardIcon { border: 0; border-radius: 0; background: var(--rl-paper-
 $S @@plugins.cardIcon img { border-radius: 0; }
 /* Disabled plugins: the icon fades back. */
 $S @@plugins.card[data-plugin-status="disabled"] @@plugins.cardIcon > * { opacity: .45; filter: grayscale(1); }
-$S [class~="V7pFBG_cardTitle"] { font-size: 14px; font-weight: 600; }
-$S [class~="V7pFBG_cardDesc"] { color: var(--rl-ink-3); }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.cardTitle"] { font-size: 14px; font-weight: 600; }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.cardDesc"] { color: var(--rl-ink-3); }
 $S @@plugins.card[data-plugin-status] @@plugins.cardMain::after {
   display: block; margin-top: 7px; padding-left: 11px; font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; color: var(--rl-ink);
   background: linear-gradient(var(--rl-ink), var(--rl-ink)) 0 50% / 6px 6px no-repeat;
@@ -80,59 +80,59 @@ $S @@plugins.card[data-plugin-status] @@plugins.cardMain::after {
 $S @@plugins.card[data-plugin-status="running"] @@plugins.cardMain::after { content: 'LIVE \00B7  已启用'; }
 $S @@plugins.card[data-plugin-status="disabled"] @@plugins.cardMain::after { content: 'OFF \00B7  已停用'; color: var(--rl-ink-3); background-image: linear-gradient(var(--rl-ink-4), var(--rl-ink-4)); }
 $S @@plugins.card[data-plugin-status="failed"] @@plugins.cardMain::after { content: 'FAILED \00B7  加载失败'; color: var(--rl-orange-ink); background-image: linear-gradient(var(--rl-orange), var(--rl-orange)); }
-$S [class~="V7pFBG_statusTag"] { border-radius: 0; }
-$S [class~="V7pFBG_versionTag"] { font: 600 8.5px/1 var(--rl-f-ui); letter-spacing: .06em; color: var(--rl-ink-3); background: none; }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.statusTag"] { border-radius: 0; }
+$S [class~="rl:ui-plugin-manager/PluginManagerPage.versionTag"] { font: 600 8.5px/1 var(--rl-f-ui); letter-spacing: .06em; color: var(--rl-ink-3); background: none; }
 
 /* DSH measures two header layouts and slides an equal-width indicator. Let the longest
    label size every track, including tabs contributed after the page has mounted. */
 $S [data-plugin-header-part="tabs"] { min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-$S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] { flex: none; width: max-content; height: 32px; }
-$S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab {
+$S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] { flex: none; width: max-content; height: 32px; }
+$S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab {
   height: 32px; padding-inline: 16px; gap: 8px; white-space: nowrap; font-size: 13px; font-weight: 600;
 }
 /* The measuring copy strips ids but retains aria-controls. Keep captions on both copies
    as a set, only when the compact bar has room for the toolbar. */
 @container (width >= 700px) {
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"]:lang(zh):not(:has(> [role="tab"]:not(
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"]:lang(zh):not(:has(> [role="tab"]:not(
     [aria-controls$="-installed-panel"], [aria-controls$="-discover-panel"], [aria-controls$="-connectors-panel"]
   ))) {
     --rl-installed: 'INSTALLED';
     --rl-discover: 'DISCOVER';
     --rl-connectors: 'CONNECTORS';
   }
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab::after {
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab::after {
     font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; color: var(--rl-ink-3);
   }
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab[aria-selected="true"]::after { color: inherit; opacity: .72; }
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab[aria-controls$="-installed-panel"]::after { content: var(--rl-installed) / ''; }
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab[aria-controls$="-discover-panel"]::after { content: var(--rl-discover) / ''; }
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab[aria-controls$="-connectors-panel"]::after { content: var(--rl-connectors) / ''; }
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab[aria-selected="true"]::after { color: inherit; opacity: .72; }
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab[aria-controls$="-installed-panel"]::after { content: var(--rl-installed) / ''; }
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab[aria-controls$="-discover-panel"]::after { content: var(--rl-discover) / ''; }
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab[aria-controls$="-connectors-panel"]::after { content: var(--rl-connectors) / ''; }
 }
 @container (width < 600px) {
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab { padding-inline: 8px; }
-  $S @@btn.sm:is([class~="V7pFBG_addButton"], [class~="V7pFBG_addPrimary"]) { padding-inline: 0; }
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab { padding-inline: 8px; }
+  $S @@btn.sm:is([class~="rl:ui-plugin-manager/PluginManagerPage.addButton"], [class~="rl:ui-plugin-manager/PluginManagerPage.addPrimary"]) { padding-inline: 0; }
 }
 @container (width < 300px) {
   $S @@plugins.title::after { content: none; }
-  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="V7pFBG_pageTabList"] @@tabs.tab { padding-inline: 5px; }
+  $S :where([data-plugin-bar]:not([class*="_pageBarWorkspace"])) [class~="rl:ui-plugin-manager/PluginManagerPage.pageTabList"] @@tabs.tab { padding-inline: 5px; }
 }
 
 /* ── Automation: filter tabs as one segmented bar; rows are sheets; the selected one an ink band ── */
-$S [class~="olCj9W_filterTabs"] { gap: 0; box-shadow: inset 0 0 0 1px var(--rl-ink); }
+$S [class~="rl:ui-schedule/TaskManagerPage.filterTabs"] { gap: 0; box-shadow: inset 0 0 0 1px var(--rl-ink); }
 $S @@auto.filterTab { height: 28px; padding: 0 14px; border-radius: 0; font-size: 12.5px; color: var(--rl-ink); }
 $S @@auto.filterTab:hover { background: rgba(10,9,8,.05); }
-$S [class~="olCj9W_filterTabActive"] { background: var(--rl-ink) !important; color: var(--rl-paper-2); font-weight: 600; }
+$S [class~="rl:ui-schedule/TaskManagerPage.filterTabActive"] { background: var(--rl-ink) !important; color: var(--rl-paper-2); font-weight: 600; }
 $S @@auto.row { position: relative; isolation: isolate; border-radius: 0; padding: 12px 14px; }
 /* The row is a DSH button (md): the skin's 30px button height would clip its second line. */
-$S @@auto.row[class~="O0EOaW_md"] { height: auto; min-height: 56px; }
+$S @@auto.row[class~="rl:ui-primitives/Button.md"] { height: auto; min-height: 56px; }
 $S @@auto.row:hover { background: rgba(255,255,255,.55); }
 $S @@auto.row::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--rl-ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--rl-t) var(--rl-snap); }
 $S @@auto.selectedRow::before { transform: scaleX(1); }
 $S @@auto.selectedRow, $S @@auto.selectedRow * { color: var(--rl-paper-2); }
-$S [class~="olCj9W_rowTitle"] { font-weight: 600; }
-$S [class~="olCj9W_nextRun"] { font: 700 13px/1 var(--rl-f-ui); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-$S @@auto.selectedRow [class~="olCj9W_nextRun"] { color: var(--rl-lime); }
-$S [class~="olCj9W_empty"] { color: var(--rl-ink-3); }
+$S [class~="rl:ui-schedule/TaskManagerPage.rowTitle"] { font-weight: 600; }
+$S [class~="rl:ui-schedule/TaskManagerPage.nextRun"] { font: 700 13px/1 var(--rl-f-ui); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+$S @@auto.selectedRow [class~="rl:ui-schedule/TaskManagerPage.nextRun"] { color: var(--rl-lime); }
+$S [class~="rl:ui-schedule/TaskManagerPage.empty"] { color: var(--rl-ink-3); }
 /* Empty list: the time rule says it; DSH's title line goes. The block spans the list (the search field's
    width) and sits lower. */
 $S @@auto.empty > :is(h2, h3, p) { display: none; }
@@ -155,16 +155,16 @@ $S @@auto.endedRow[data-rl-next]::after, $S @@auto.endedRow @@auto.rowContent::b
 $S @@auto.selectedRow@@auto.endedRow[data-rl-next]::after { color: inherit; }
 
 /* Task pane (create / edit): DSH's rounded field groups become square ink-ruled sheets, like the name field. */
-$S [class~="olCj9W_instruction"] {
+$S [class~="rl:ui-schedule/TaskManagerPage.instruction"] {
   border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: inset 0 0 0 1px var(--rl-ink);
 }
-$S [class~="olCj9W_instruction"]:focus-within { box-shadow: inset 0 0 0 1px var(--rl-ink), inset 4px 0 0 var(--rl-ink); }
-$S [class~="olCj9W_ruleRows"] { border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: inset 0 0 0 1px var(--rl-ink); }
-$S [class~="olCj9W_ruleRow"] + [class~="olCj9W_ruleRow"] { border-top-color: var(--rl-ink-5); }
-$S [class~="olCj9W_ruleControl"] { border-radius: 0; }
-$S [class~="olCj9W_ruleIntervalStepper"] { border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink-4); }
-$S [class~="olCj9W_ruleLabel"] { font-weight: 500; }
-$S [class~="olCj9W_ruleValue"], $S [class~="olCj9W_ruleValueFace"] { font-variant-numeric: tabular-nums; }
+$S [class~="rl:ui-schedule/TaskManagerPage.instruction"]:focus-within { box-shadow: inset 0 0 0 1px var(--rl-ink), inset 4px 0 0 var(--rl-ink); }
+$S [class~="rl:ui-schedule/TaskManagerPage.ruleRows"] { border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: inset 0 0 0 1px var(--rl-ink); }
+$S [class~="rl:ui-schedule/TaskManagerPage.ruleRow"] + [class~="rl:ui-schedule/TaskManagerPage.ruleRow"] { border-top-color: var(--rl-ink-5); }
+$S [class~="rl:ui-schedule/TaskManagerPage.ruleControl"] { border-radius: 0; }
+$S [class~="rl:ui-schedule/TaskManagerPage.ruleIntervalStepper"] { border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink-4); }
+$S [class~="rl:ui-schedule/TaskManagerPage.ruleLabel"] { font-weight: 500; }
+$S [class~="rl:ui-schedule/TaskManagerPage.ruleValue"], $S [class~="rl:ui-schedule/TaskManagerPage.ruleValueFace"] { font-variant-numeric: tabular-nums; }
 
 /* Empty task list / empty plugin index: our drawing (features/pages.js inserts .rl-empty-art) in place of
    DSH's illustration and the index plugin's colour icon. */

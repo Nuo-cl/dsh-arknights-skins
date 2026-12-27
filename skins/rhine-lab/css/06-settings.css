@@ -144,8 +144,8 @@ $S .rl-sblock.in .rl-srule { animation: rl-draw .52s var(--rl-ease) .08s both; }
 
 /* ── General rows: index, title + desc, dotted leader, control ── */
 $S @@settings.general { gap: 20px; }
-$S @@settings.general [class~="RmVo8q_groupTitle"] { font: 700 13px/20px var(--rl-f-cn); color: var(--rl-ink); }
-$S @@settings.general [class~="RmVo8q_card"] { border: 0; border-left: 3px solid var(--rl-ink); border-radius: 0; padding: 0 14px; background: var(--rl-sheet); }
+$S @@settings.general [class~="rl:ui-settings-general/GeneralSection.groupTitle"] { font: 700 13px/20px var(--rl-f-cn); color: var(--rl-ink); }
+$S @@settings.general [class~="rl:ui-settings-general/GeneralSection.card"] { border: 0; border-left: 3px solid var(--rl-ink); border-radius: 0; padding: 0 14px; background: var(--rl-sheet); }
 $S @@settings.row {
   position: relative; display: flex; align-items: center; gap: 12px; min-height: 0; padding: 13px 0 13px 28px;
   border: 0 !important; box-shadow: none; counter-increment: rl-row; animation: rl-row-in .32s var(--rl-ease) backwards;
@@ -172,27 +172,27 @@ $S @@settings.row :is([class$="_desc"], [class$="_description"], [class$="_setti
 /* The version line has no control: no leader. */
 $S @@settings.row:not(:has(> :nth-child(2)))::after { display: none; }
 /* The shortcuts row button and the version text */
-$S @@settings.row [class~="St8tea_button"] { height: 24px; padding: 0 9px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); font-size: 12px; font-weight: 600; }
-$S @@settings.row [class~="St8tea_button"]:hover { background: var(--rl-ink); color: var(--rl-paper-2); }
+$S @@settings.row [class~="rl:ui-shortcuts/Reference.button"] { height: 24px; padding: 0 9px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); font-size: 12px; font-weight: 600; }
+$S @@settings.row [class~="rl:ui-shortcuts/Reference.button"]:hover { background: var(--rl-ink); color: var(--rl-paper-2); }
 /* Font size: the group wraps one row; the row inside carries the leader. */
-$S @@settings.row:has(> [class~="_7qxJPq_row"]) { display: block; padding-right: 0; }
-$S @@settings.row > [class~="_7qxJPq_row"]:first-child { max-width: none; }
-$S [class~="_7qxJPq_rowText"] { flex: 0 1 auto; max-width: 58%; }
-$S @@settings.row:has(> [class~="_7qxJPq_row"])::after { display: none; }
-$S [class~="_7qxJPq_row"] { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; }
-$S [class~="_7qxJPq_row"]::after { content: ''; order: 1; flex: 1; min-width: 16px; height: 3px; margin-top: -14px; opacity: .8; background: radial-gradient(circle, var(--rl-ink-4) .75px, transparent .9px) 0 50% / 5px 3px repeat-x; }
-$S [class~="_7qxJPq_control"] { order: 2; }
+$S @@settings.row:has(> [class~="rl:ui-theme/FontSizeRow.row"]) { display: block; padding-right: 0; }
+$S @@settings.row > [class~="rl:ui-theme/FontSizeRow.row"]:first-child { max-width: none; }
+$S [class~="rl:ui-theme/FontSizeRow.rowText"] { flex: 0 1 auto; max-width: 58%; }
+$S @@settings.row:has(> [class~="rl:ui-theme/FontSizeRow.row"])::after { display: none; }
+$S [class~="rl:ui-theme/FontSizeRow.row"] { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; }
+$S [class~="rl:ui-theme/FontSizeRow.row"]::after { content: ''; order: 1; flex: 1; min-width: 16px; height: 3px; margin-top: -14px; opacity: .8; background: radial-gradient(circle, var(--rl-ink-4) .75px, transparent .9px) 0 50% / 5px 3px repeat-x; }
+$S [class~="rl:ui-theme/FontSizeRow.control"] { order: 2; }
 $S @@settings.stepper { position: relative; height: 28px; padding: 0 26px 0 10px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); }
-$S [class~="_7qxJPq_value"] { font: 700 13px/16px var(--rl-f-ui); font-variant-numeric: tabular-nums; color: var(--rl-ink); }
-$S [class~="_7qxJPq_arrows"] { position: absolute; right: 3px; top: 3px; bottom: 3px; width: 18px; gap: 2px; opacity: 0; transition: opacity var(--rl-t-fast) linear; }
-$S @@settings.stepper:is(:hover, :focus-within) [class~="_7qxJPq_arrows"] { opacity: 1; }
-$S [class~="_7qxJPq_arrow"] { flex: 1; border-radius: 0; background: var(--rl-ink); color: var(--rl-paper-2); }
-$S [class~="_7qxJPq_unit"] { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--rl-ink-3); }
+$S [class~="rl:ui-theme/FontSizeRow.value"] { font: 700 13px/16px var(--rl-f-ui); font-variant-numeric: tabular-nums; color: var(--rl-ink); }
+$S [class~="rl:ui-theme/FontSizeRow.arrows"] { position: absolute; right: 3px; top: 3px; bottom: 3px; width: 18px; gap: 2px; opacity: 0; transition: opacity var(--rl-t-fast) linear; }
+$S @@settings.stepper:is(:hover, :focus-within) [class~="rl:ui-theme/FontSizeRow.arrows"] { opacity: 1; }
+$S [class~="rl:ui-theme/FontSizeRow.arrow"] { flex: 1; border-radius: 0; background: var(--rl-ink); color: var(--rl-paper-2); }
+$S [class~="rl:ui-theme/FontSizeRow.unit"] { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--rl-ink-3); }
 /* Appearance: three file cards; the selected one gets a black label band and a lime corner. */
 $S @@settings.row@@settings.cubeGroup { display: block; padding-right: 0; }
 $S @@settings.row@@settings.cubeGroup::after { display: none; }
 $S @@settings.row@@settings.cubeGroup > :first-child { max-width: none; }
-$S [class~="Iwzhua_title"] { font-size: 14px; font-weight: 500; }
+$S [class~="rl:ui-theme/AppearanceRow.title"] { font-size: 14px; font-weight: 500; }
 $S @@settings.cubeRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; width: 100%; }
 $S @@settings.themeCube {
   position: relative; isolation: isolate; height: auto; padding: 64px 9px 0; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px;
@@ -238,18 +238,18 @@ $S @@settings.themeCube[aria-pressed="true"]::after { color: var(--rl-paper-2); 
 /* ── Models: provider setup cards as PV name cards (ink band head, white body) ── */
 $S @@models.card { border: 0; border-radius: 0; background: var(--rl-white); box-shadow: 0 0 0 .5px rgba(28,28,28,.12), 0 1px 3px rgba(28,28,28,.07); padding: 0; }
 $D @@models.card { background: var(--rl-white); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 .5px rgba(0,0,0,.4); }
-$S [class~="jrmgQW_editor"] { padding: 0 14px 14px; gap: 12px; }
-$S [class~="jrmgQW_editorHeader"] { margin: 0 -14px; padding: 9px 14px; background: var(--rl-ink); color: var(--rl-paper-2); }
-$S [class~="jrmgQW_editorTitle"] { font-size: 15px; font-weight: 700; color: inherit; }
-$S [class~="jrmgQW_editorRoute"] { margin-left: auto; font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: #9D9B96; }
-$S [class~="jrmgQW_fieldLabel"] { font: 700 8.5px/1.6 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--rl-ink-3); }
-$S :is([class~="jrmgQW_keyInput"], [class~="jrmgQW_input"], [class~="jrmgQW_selectInput"]) {
+$S [class~="rl:ui-settings-models/ModelsSection.editor"] { padding: 0 14px 14px; gap: 12px; }
+$S [class~="rl:ui-settings-models/ModelsSection.editorHeader"] { margin: 0 -14px; padding: 9px 14px; background: var(--rl-ink); color: var(--rl-paper-2); }
+$S [class~="rl:ui-settings-models/ModelsSection.editorTitle"] { font-size: 15px; font-weight: 700; color: inherit; }
+$S [class~="rl:ui-settings-models/ModelsSection.editorRoute"] { margin-left: auto; font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: #9D9B96; }
+$S [class~="rl:ui-settings-models/ModelsSection.fieldLabel"] { font: 700 8.5px/1.6 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--rl-ink-3); }
+$S :is([class~="rl:ui-settings-models/ModelsSection.keyInput"], [class~="rl:ui-settings-models/ModelsSection.input"], [class~="rl:ui-settings-models/ModelsSection.selectInput"]) {
   border: 0; border-left: 6px solid var(--rl-ink); border-radius: 0; background: var(--rl-sheet); box-shadow: inset 0 0 0 1px var(--rl-ink);
 }
-$S [class~="jrmgQW_notice"] { color: var(--rl-orange-ink); }
-$S [class~="jrmgQW_secondaryButton"] { border: 0; border-radius: 0; height: 30px; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); font-weight: 600; font-size: 12.5px; }
-$S [class~="jrmgQW_primaryButton"] { border: 0; border-radius: 0; height: 30px; background: var(--rl-ink); color: var(--rl-paper-2); font-weight: 600; font-size: 12.5px; }
-$S [class~="jrmgQW_customizedSummary"] { font: 700 8.5px/1.6 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; }
+$S [class~="rl:ui-settings-models/ModelsSection.notice"] { color: var(--rl-orange-ink); }
+$S [class~="rl:ui-settings-models/ModelsSection.secondaryButton"] { border: 0; border-radius: 0; height: 30px; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); font-weight: 600; font-size: 12.5px; }
+$S [class~="rl:ui-settings-models/ModelsSection.primaryButton"] { border: 0; border-radius: 0; height: 30px; background: var(--rl-ink); color: var(--rl-paper-2); font-weight: 600; font-size: 12.5px; }
+$S [class~="rl:ui-settings-models/ModelsSection.customizedSummary"] { font: 700 8.5px/1.6 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; }
 /* "Add provider": the new-session family — full-width outline with a black cap that wipes across. */
 $S @@models.add {
   position: relative; isolation: isolate; height: 38px; justify-content: flex-start; gap: 10px; padding: 0 12px 0 48px;
@@ -263,14 +263,14 @@ $S @@models.add:hover::before { clip-path: inset(0); }
 /* ── Agent presets: cards whose head turns into an ink band when chosen; a lime corner marks it ── */
 $S @@presets.card { position: relative; border: 0; border-radius: 0; background: var(--rl-white); box-shadow: 0 0 0 .5px rgba(28,28,28,.12), 0 1px 3px rgba(28,28,28,.07); overflow: visible; }
 $D @@presets.card { background: var(--rl-white); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 .5px rgba(0,0,0,.4); }
-$S [class~="Wsg8iW_cardMain"] { border-radius: 0; }
-$S [class~="Wsg8iW_cardHead"] {
+$S [class~="rl:ui-agent-preset/AgentPresetSection.cardMain"] { border-radius: 0; }
+$S [class~="rl:ui-agent-preset/AgentPresetSection.cardHead"] {
   position: relative; isolation: isolate; margin: -14px -16px 0; padding: 9px 16px; font-weight: 700;
   background: linear-gradient(var(--rl-ink), var(--rl-ink)) 0 0 / 0 100% no-repeat; transition: background-size var(--rl-t) var(--rl-snap);
 }
-$S @@presets.cardActive [class~="Wsg8iW_cardHead"] { background-size: 100% 100%; color: var(--rl-paper-2); }
-$S @@presets.cardActive [class~="Wsg8iW_cardHead"] * { color: inherit; }
+$S @@presets.cardActive [class~="rl:ui-agent-preset/AgentPresetSection.cardHead"] { background-size: 100% 100%; color: var(--rl-paper-2); }
+$S @@presets.cardActive [class~="rl:ui-agent-preset/AgentPresetSection.cardHead"] * { color: inherit; }
 $S @@presets.cardActive::after { content: ''; position: absolute; right: -4px; top: -4px; width: 9px; height: 9px; background: var(--rl-lime); }
-$S [class~="Wsg8iW_cardId"] { font-family: var(--rl-f-code); font-size: 10.5px; }
-$S [class~="Wsg8iW_groupHead"] { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-$S [class~="Wsg8iW_groupHead"]::before { content: ''; width: 14px; height: 3px; background: var(--rl-ink); }
+$S [class~="rl:ui-agent-preset/AgentPresetSection.cardId"] { font-family: var(--rl-f-code); font-size: 10.5px; }
+$S [class~="rl:ui-agent-preset/AgentPresetSection.groupHead"] { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+$S [class~="rl:ui-agent-preset/AgentPresetSection.groupHead"]::before { content: ''; width: 14px; height: 3px; background: var(--rl-ink); }

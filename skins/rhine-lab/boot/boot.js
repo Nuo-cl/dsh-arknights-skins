@@ -128,10 +128,6 @@
     ring = $('.ring'); auth = $('.auth'); wel = $('.wel'); status = $('.status'); line = $('.bl'); cnt = $('.cnt'); warn = $('.warn'); flash = $('.flash')
     html.appendChild(host)
     ghost()
-    fitLockup()
-    if (document.fonts && document.fonts.load) {
-      Promise.all(['700 30px', '500 12px', '300 25px'].map(function (f) { return document.fonts.load(f + ' "RL Montserrat"') })).then(fitLockup, function () {})
-    }
     root.style.setProperty('--k', String(1 / SPEED))
     /* Only the ESC · SKIP label itself skips by pointer. */
     $('.skip').addEventListener('pointerdown', skip)
@@ -152,19 +148,6 @@
       helix(w - 110, -40, h + 80, 40, 320, 90, 16)
   }
 
-  /* Lines 2 and 3 are tracked out to the width of line 1, like the PV block. */
-  function fitLockup() {
-    var el = $('.lockup'), l1 = $('.l1', el), l2 = $('.l2', el), l3 = $('.l3', el)
-    l2.style.letterSpacing = '0px'; l2.style.justifyContent = 'flex-start'
-    var w1 = l1.getBoundingClientRect().width
-    var ls2 = Math.max(0, (w1 - l2.scrollWidth) / l2.textContent.replace(/\s/g, '').length)
-    l2.style.letterSpacing = ls2.toFixed(3) + 'px'; l2.style.marginRight = '-' + ls2.toFixed(3) + 'px'
-    var word = l3.firstElementChild, os = $('b', l3)
-    word.style.letterSpacing = '0px'; word.style.marginRight = '0px'
-    var gap = parseFloat(getComputedStyle(l3).fontSize) * 0.32
-    var ls3 = Math.max(0, (w1 - word.getBoundingClientRect().width - os.getBoundingClientRect().width - gap) / word.textContent.length)
-    word.style.letterSpacing = ls3.toFixed(3) + 'px'; word.style.marginRight = '-' + ls3.toFixed(3) + 'px'
-  }
 
   function reset() {
     /* win: the desktop's Windows caption strip (the shadow tree cannot see html[data-windows-titlebar]). */

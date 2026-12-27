@@ -173,7 +173,7 @@ feature('sidebar', () => {
     queued = false
     if (!col || !col.isConnected || col !== $1('shell.sidebarCol')) attach()
     if (!col) return
-    placeBox()
+    if (!sbx.isConnected) placeBox()
     sbx.classList.toggle('off', Boolean($1('sidebar.collapsed')))
     annotate()
     placeRail()
@@ -192,6 +192,8 @@ feature('sidebar', () => {
      element (a page change), which would leave the ResizeObserver on a detached node. */
   let ro = null
   let frameMo = null
+  let stateMo = null
+  let shellMo = null
   const place = () => {
     if (!col?.isConnected || col !== $1('shell.sidebarCol')) return schedule()
     placeBox()
@@ -202,8 +204,22 @@ feature('sidebar', () => {
     mo?.disconnect()
     ro?.disconnect()
     frameMo?.disconnect()
+    stateMo?.disconnect()
     col = $1('shell.sidebarCol')
-    if (!col) return
+    if (!col) {
+      if (!shellMo) {
+        shellMo = new MutationObserver(() => {
+          if (!$1('shell.sidebarCol')) return
+          shellMo.disconnect()
+          shellMo = null
+          schedule()
+        })
+        shellMo.observe(document.body, { childList: true, subtree: true })
+      }
+      return
+    }
+    shellMo?.disconnect()
+    shellMo = null
     ro = new ResizeObserver(place)
     ro.observe(col)
     const frame = $1('shell.frame')
@@ -216,7 +232,13 @@ feature('sidebar', () => {
       if (records.every((r) => r.target === sbx || sbx.contains(r.target) || (r.type === 'attributes' && r.attributeName.startsWith('data-rl')))) return
       schedule()
     })
-    mo.observe(col, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-expanded', 'class'] })
+    mo.observe(col, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-expanded'] })
+    placeBox()
+    const root = $1('sidebar.root', col)
+    if (root) {
+      stateMo = new MutationObserver(schedule)
+      stateMo.observe(root, { attributes: true, attributeFilter: ['class'] })
+    }
   }
 
   /* ── Pointer and scroll ── */
@@ -260,14 +282,14 @@ feature('sidebar', () => {
   document.addEventListener('pointermove', onMove, { passive: true })
   document.addEventListener('scroll', onScroll, { passive: true, capture: true })
   window.addEventListener('resize', schedule)
-  const heartbeat = setInterval(() => (!col?.isConnected || !sbx.isConnected || col !== $1('shell.sidebarCol')) && schedule(), 2000)
 
   return () => {
     mo?.disconnect()
     ro?.disconnect()
     frameMo?.disconnect()
+    stateMo?.disconnect()
+    shellMo?.disconnect()
     bodyMo.disconnect()
-    clearInterval(heartbeat)
     if (queued) cancelAnimationFrame(queued)
     clearTimeout(scrollTimer)
     clearTimeout(railTimer)

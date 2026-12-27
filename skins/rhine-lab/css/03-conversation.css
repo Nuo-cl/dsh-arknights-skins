@@ -86,7 +86,7 @@ $S @@conv.titleRow[data-rl-state="wait"]::after {
 $S @@conv.titleCluster { gap: 12px; min-height: 30px; }
 $S @@conv.crumb { padding: 0; border-radius: 0; max-width: 220px; font-size: 12.5px; color: var(--rl-ink-3); }
 $S button@@conv.crumb:hover { background: transparent; color: var(--rl-ink); text-decoration: underline 1px; text-underline-offset: 3px; }
-$S @@conv.crumbCurrent:not([class~="dcrjZG_switcherTitle"]) { max-width: none; font: 700 19px/26px var(--rl-f-body); color: var(--rl-ink); animation: rl-title-in .42s var(--rl-snap) both; }
+$S @@conv.crumbCurrent:not([class~="rl:ui-subagent/SubagentCatalog.switcherTitle"]) { max-width: none; font: 700 19px/26px var(--rl-f-body); color: var(--rl-ink); animation: rl-title-in .42s var(--rl-snap) both; }
 @keyframes rl-title-in { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 -4px 0 0) } }
 $S @@preset.label { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .08em; color: var(--rl-ink-3); }
 $S @@subagent.trigger {
@@ -175,12 +175,12 @@ $S @@conv.tabsRow { margin-top: 12px; padding-left: 0; gap: 16px 26px; }
 $S @@conv.tabs { gap: 26px; }
 $S @@conv.tab { padding: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--rl-ink-3); }
 $S @@conv.tab:hover { color: var(--rl-ink); }
-$S @@conv.tab [class~="an3WzG_tabLabel"] { max-width: none; overflow: visible; }
-$S @@conv.tab [class~="an3WzG_tabLabel"][data-rl-en]::after {
+$S @@conv.tab [class~="rl:ui-conversation/ConversationRoot.tabLabel"] { max-width: none; overflow: visible; }
+$S @@conv.tab [class~="rl:ui-conversation/ConversationRoot.tabLabel"][data-rl-en]::after {
   content: attr(data-rl-en); margin-left: 7px; font: 700 10px/1 var(--rl-f-ui); letter-spacing: .07em; color: var(--rl-ink-3);
 }
 $S @@conv.tabActive { color: var(--rl-ink); font-weight: 700; }
-$S @@conv.tabActive [class~="an3WzG_tabLabel"]::after { color: var(--rl-ink-2); }
+$S @@conv.tabActive [class~="rl:ui-conversation/ConversationRoot.tabLabel"]::after { color: var(--rl-ink-2); }
 $S @@conv.tab::after { height: 3px; bottom: -1px; border-radius: 0; transform-origin: 0 50%; }
 $S @@conv.tabActive::after { background: var(--rl-ink); animation: rl-bar-in .3s var(--rl-ease-io) both; }
 $S @@conv.tabActive::before { content: ''; position: absolute; right: -8px; bottom: -1px; width: 5px; height: 5px; background: var(--rl-lime); }
@@ -190,10 +190,10 @@ $S @@btn@@conv.viewsMore {
   width: 24px; min-width: 24px; height: 22px; padding: 0;
   color: var(--rl-ink-3);
 }
-$S @@btn@@conv.viewsMore:is([aria-expanded="true"], [class~="an3WzG_viewsMoreActive"]) {
+$S @@btn@@conv.viewsMore:is([aria-expanded="true"], [class~="rl:ui-conversation/ConversationRoot.viewsMoreActive"]) {
   background: var(--rl-ink); color: var(--rl-paper-2);
 }
-$S @@btn@@conv.viewsMore[class~="an3WzG_viewsMoreActive"] { box-shadow: inset 0 -3px var(--rl-lime); }
+$S @@btn@@conv.viewsMore[class~="rl:ui-conversation/ConversationRoot.viewsMoreActive"] { box-shadow: inset 0 -3px var(--rl-lime); }
 
 /* ═══ Transcript (04): user sheets with an INPUT tag; markdown with Swiss structure ═══ */
 $S @@chat.userBubble {
@@ -286,21 +286,21 @@ $S @@codeblock {
   --dsw-alias-file-diff-added-bg: #142619; --dsw-alias-file-diff-added-marker: #9BD86B;
   --dsw-alias-file-diff-deleted-bg: #301B19; --dsw-alias-file-diff-deleted-marker: #FF8F78;
 }
-$S @@codeblock [class~="AhNOcG_diffContext"] { color: #D6D4CF; }
-$S @@codeblock [class~="AhNOcG_diffHunk"] { color: #B8C6D5; }
-$S @@codeblock [class~="AhNOcG_diffMeta"] { color: #B8B7B2; }
-$S @@codeblock [class~="AhNOcG_bannerWrap"] { background: transparent; border-radius: 0; }
-$S @@codeblock [class~="AhNOcG_banner"] { border-bottom: 1px solid #262624; color: #CFCDC8; }
-$S @@codeblock [class~="AhNOcG_infostring"] {
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.diffContext"] { color: #D6D4CF; }
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.diffHunk"] { color: #B8C6D5; }
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.diffMeta"] { color: #B8B7B2; }
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.bannerWrap"] { background: transparent; border-radius: 0; }
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.banner"] { border-bottom: 1px solid #262624; color: #CFCDC8; }
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.infostring"] {
   flex: none; padding: 0 5px; box-shadow: inset 0 0 0 1px #D6D4CF; color: #F2F0EC;
   font: 700 8.5px/15px var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase;
 }
-$S @@codeblock [class~="AhNOcG_copyButton"] { color: #CFCDC8; font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; }
-$S @@codeblock [class~="AhNOcG_copyButton"]:hover { color: #FFFFFF; }
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.copyButton"] { color: #CFCDC8; font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; }
+$S @@codeblock [class~="rl:ui-primitives/CodeBlock.copyButton"]:hover { color: #FFFFFF; }
 $S @@codeblock pre { border-radius: 0 !important; font-size: 12px; line-height: 1.75; }
 /* Blocks without a language are not highlighted: DSH colours them with the primary label (ink here), which
    would vanish on the black tile. */
-$S @@codeblock pre[class~="AhNOcG_plain"] { color: #D6D4CF; }
+$S @@codeblock pre[class~="rl:ui-primitives/CodeBlock.plain"] { color: #D6D4CF; }
 
 /* ═══ Process (05): state point, verb code, title, summary ═══ */
 /* Group header: "已调用工具…" with the dotted leader down its members. */
@@ -349,7 +349,7 @@ $S @@chat.turnFooter::after {
 }
 $S @@chat.turnFooter::before { content: ''; width: 6px; height: 6px; margin-right: 8px; flex: none; background: var(--rl-ink); }
 $S @@chat.turnFooter:hover:not(:disabled) { color: var(--rl-ink); }
-$S @@chat.turnFooter [class~="hE4tRW_durationNumber"] { font: 600 10.5px/1 var(--rl-f-ui); letter-spacing: .04em; color: var(--rl-ink); }
+$S @@chat.turnFooter [class~="rl:ui-chat/TurnProcessNodeView.durationNumber"] { font: 600 10.5px/1 var(--rl-f-ui); letter-spacing: .04em; color: var(--rl-ink); }
 
 /* Running status: the whale gives way to a ring HUD; the shimmer becomes ink. */
 $S @@chat.runningDivider { background: linear-gradient(90deg, var(--rl-ink) 0 24px, transparent 24px); height: 1px; }
@@ -371,16 +371,16 @@ $S @@chat.turnError {
   grid-template-columns: 10px minmax(0, 1fr) fit-content(36%);
   box-shadow: inset 0 0 0 1px var(--rl-orange); animation: rl-warn-in .42s var(--rl-snap) both;
 }
-$S @@chat.turnError [class~="LOmM4q_turnErrorCode"] { min-width: 0; overflow-wrap: anywhere; }
+$S @@chat.turnError [class~="rl:ui-chat/MessageItem.turnErrorCode"] { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   $S @@chat.turnError { grid-template-columns: 10px minmax(0, 1fr); row-gap: 2px; }
-  $S @@chat.turnError [class~="LOmM4q_turnErrorCode"] { grid-column: 2; }
+  $S @@chat.turnError [class~="rl:ui-chat/MessageItem.turnErrorCode"] { grid-column: 2; }
 }
 $S @@chat.turnError::before, $S @@chat.turnError::after { content: ''; position: absolute; top: -1px; bottom: -1px; width: 5px; background: var(--rl-orange); }
 $S @@chat.turnError::before { left: -1px; }
 $S @@chat.turnError::after { right: -1px; }
 @keyframes rl-warn-in { from { clip-path: inset(0 50% 0 50%) } to { clip-path: inset(-20px) } }
-$S @@chat.turnError [class~="LOmM4q_turnErrorTitle"] { color: var(--rl-orange-ink); font-weight: 600; letter-spacing: .04em; }
+$S @@chat.turnError [class~="rl:ui-chat/MessageItem.turnErrorTitle"] { color: var(--rl-orange-ink); font-weight: 600; letter-spacing: .04em; }
 
 /* Turn navigator rail (right edge): short bars; the current one is long with a lime point. */
 /* Turn rail: DSH draws each mark as a ::before line on an absolutely placed 10px button; style that line
@@ -414,14 +414,14 @@ $S @@approval.command::before { content: ''; position: absolute; left: 0; top: 0
 $D @@approval.command { background: #0F0F0E; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
 $S @@approval.actions { padding: 10px 16px 14px 18px; flex-wrap: wrap; }
 /* The pager, validation text and actions share one line until their intrinsic widths no longer fit. */
-$S @@question.card [class~="wnLwla_footer"],
-$S @@plan.card [class~="Nksazq_footer"] { flex-wrap: wrap; gap: 6px; }
-$S @@question.card [class~="wnLwla_footerActions"],
-$S @@plan.card [class~="Nksazq_actions"] { flex-wrap: wrap; max-width: 100%; margin-left: auto; gap: 8px; justify-content: flex-end; }
-$S @@question.card [class~="wnLwla_feedback"]:empty,
-$S @@plan.card [class~="Nksazq_feedback"]:empty { display: none; }
-$S @@question.card [class~="wnLwla_feedback"],
-$S @@plan.card [class~="Nksazq_feedback"] { overflow-wrap: anywhere; flex-basis: 10em; }
+$S @@question.card [class~="rl:ui-user-questions/QuestionComposer.footer"],
+$S @@plan.card [class~="rl:ui-user-questions/PlanReviewPanel.footer"] { flex-wrap: wrap; gap: 6px; }
+$S @@question.card [class~="rl:ui-user-questions/QuestionComposer.footerActions"],
+$S @@plan.card [class~="rl:ui-user-questions/PlanReviewPanel.actions"] { flex-wrap: wrap; max-width: 100%; margin-left: auto; gap: 8px; justify-content: flex-end; }
+$S @@question.card [class~="rl:ui-user-questions/QuestionComposer.feedback"]:empty,
+$S @@plan.card [class~="rl:ui-user-questions/PlanReviewPanel.feedback"]:empty { display: none; }
+$S @@question.card [class~="rl:ui-user-questions/QuestionComposer.feedback"],
+$S @@plan.card [class~="rl:ui-user-questions/PlanReviewPanel.feedback"] { overflow-wrap: anywhere; flex-basis: 10em; }
 
 /* Question card: numbered options; the chosen one is an ink band with a lime number. */
 $S @@question.eyebrow { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--rl-ink-3); }
@@ -439,35 +439,35 @@ $S @@question.option[aria-checked="true"] @@question.number { background: var(--
 
 /* ═══ Tool bodies ═══ */
 /* Terminal (8z71b): the PV confidential file box — black, a thick white bar, a faint grid. */
-$S [class~="YktDMq_block"] {
+$S [class~="rl:ui-primitives/TerminalBlock.block"] {
   position: relative; border: 0; border-radius: 0; color: #CFCDC8;
   background: #0A0908 linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 18px 18px,
     linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 18px 18px;
   background-color: #0A0908;
 }
-$S [class~="YktDMq_block"]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; z-index: 1; background: #F2F0EC; }
-$D [class~="YktDMq_block"] { background-color: #0F0F0E; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-$S [class~="YktDMq_block"] [class~="YktDMq_header"] { background: transparent; color: #FFFFFF; }
-$S [class~="YktDMq_block"] [class~="YktDMq_cwd"] { color: #6E6D69; }
-$S [class~="YktDMq_block"] [class~="YktDMq_runState"] { border-radius: 0; }
+$S [class~="rl:ui-primitives/TerminalBlock.block"]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; z-index: 1; background: #F2F0EC; }
+$D [class~="rl:ui-primitives/TerminalBlock.block"] { background-color: #0F0F0E; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+$S [class~="rl:ui-primitives/TerminalBlock.block"] [class~="rl:ui-primitives/TerminalBlock.header"] { background: transparent; color: #FFFFFF; }
+$S [class~="rl:ui-primitives/TerminalBlock.block"] [class~="rl:ui-primitives/TerminalBlock.cwd"] { color: #6E6D69; }
+$S [class~="rl:ui-primitives/TerminalBlock.block"] [class~="rl:ui-primitives/TerminalBlock.runState"] { border-radius: 0; }
 /* Code / read / diff cards (1pq26): a sheet with an ink-ruled header and an ink language tag. */
-$S [class~="twcAya_card"] { border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: none; }
-$S [class~="twcAya_header"] { background: transparent; box-shadow: inset 0 -1px 0 var(--rl-ink); border-radius: 0; }
-$S [class~="twcAya_language"] {
+$S [class~="rl:ui-primitives/CodeCard.card"] { border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: none; }
+$S [class~="rl:ui-primitives/CodeCard.header"] { background: transparent; box-shadow: inset 0 -1px 0 var(--rl-ink); border-radius: 0; }
+$S [class~="rl:ui-primitives/CodeCard.language"] {
   padding: 0 7px; background: var(--rl-ink); color: var(--rl-paper-2); font: 700 8.5px/17px var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase;
 }
 /* The fence banner stays dark in both themes. Shared file/diff toolbars may sit on light paper. */
-$S @@codeblock [class~="twcAya_header"] { box-shadow: inset 0 -1px #323230; }
-$S @@codeblock [class~="twcAya_action"] { color: #CFCDC8; }
-$S @@codeblock [class~="twcAya_action"]:is(:hover, :focus-visible, [aria-pressed="true"]) {
+$S @@codeblock [class~="rl:ui-primitives/CodeCard.header"] { box-shadow: inset 0 -1px #323230; }
+$S @@codeblock [class~="rl:ui-primitives/CodeCard.action"] { color: #CFCDC8; }
+$S @@codeblock [class~="rl:ui-primitives/CodeCard.action"]:is(:hover, :focus-visible, [aria-pressed="true"]) {
   background: #393936; color: #FFF; outline-color: #F2F0EC;
 }
-$S [class~="VIGPSq_add"] { background: color-mix(in srgb, var(--rl-lime) 15%, transparent); box-shadow: inset 3px 0 0 var(--rl-lime); color: var(--rl-ink); }
-$S [class~="VIGPSq_del"] { background: color-mix(in srgb, var(--rl-orange) 9%, transparent); box-shadow: inset 3px 0 0 var(--rl-orange); color: var(--rl-ink-3); }
+$S [class~="rl:ui-primitives/DiffBlock.add"] { background: color-mix(in srgb, var(--rl-lime) 15%, transparent); box-shadow: inset 3px 0 0 var(--rl-lime); color: var(--rl-ink); }
+$S [class~="rl:ui-primitives/DiffBlock.del"] { background: color-mix(in srgb, var(--rl-orange) 9%, transparent); box-shadow: inset 3px 0 0 var(--rl-orange); color: var(--rl-ink-3); }
 /* Search results (1u3n2) */
-$S [class~="CZiK_q_block"] { border: 0; border-radius: 0; background: var(--rl-sheet); }
-$S [class~="CZiK_q_fileHeader"] { font-weight: 600; color: var(--rl-ink); }
-$S [class~="CZiK_q_fileCount"] { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .08em; color: var(--rl-ink-3); }
+$S [class~="rl:ui-primitives/SearchBlock.block"] { border: 0; border-radius: 0; background: var(--rl-sheet); }
+$S [class~="rl:ui-primitives/SearchBlock.fileHeader"] { font-weight: 600; color: var(--rl-ink); }
+$S [class~="rl:ui-primitives/SearchBlock.fileCount"] { font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .08em; color: var(--rl-ink-3); }
 /* Presented files at the turn tail (K5rwea): sheets with an ink file tile. */
-$S [class~="K5rwea_file"] { border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: none; }
-$S [class~="K5rwea_file"]:hover { box-shadow: inset 0 0 0 1px var(--rl-ink); }
+$S [class~="rl:ui-deliverables/Deliverables.file"] { border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: none; }
+$S [class~="rl:ui-deliverables/Deliverables.file"]:hover { box-shadow: inset 0 0 0 1px var(--rl-ink); }

@@ -67,24 +67,24 @@
 
 这款皮肤会改变整个 DSH 界面。多款全局主题同时启用时，颜色和布局可能互相覆盖，建议只启用一款。默认开机动画会接管 DSH 加载页，可能与其他开机动画叠加。按 Esc 可跳过本次动画，也可在「设置 → 主题皮肤 → 开机动画」中关闭。
 
-支持 DSH 0.3 系列（从 0.3.0-rc.2 起），另适配 0.4.0-alpha.1。Web 测试覆盖 Windows 上的 0.3.0-rc.2 至 rc.5 及 0.4.0-alpha.1。其他 0.4 预览版和桌面专属功能需分别验证。桌面应用使用 `desktop` 配置，Web 使用 `web`。只执行对应的一条命令。桌面版请先启动一次完成初始化，再完全退出应用后执行安装命令。
+支持 DSH 0.3 系列（从 0.3.0-rc.2 起）和 0.4 系列（从 0.4.0-alpha.1 起）。界面类名按当前运行的 DSH 构建实时解析，DSH 更换类名哈希时无需更新插件。Web 已在 Windows 上实测 0.4.0-alpha.3，桌面专属功能需单独验证。桌面应用使用 `desktop` 配置，Web 使用 `web`。只执行对应的一条命令。桌面版请先启动一次完成初始化，再完全退出应用后执行安装命令。
 
 已有同名插件时请先备份并核对安装来源，选择与原来源一致的方式。
 
 ### 从 npm 安装或更新
 
 ```sh
-dsh plugin --profile desktop add dsh-arknights-skins@0.3.5
-dsh plugin --profile web add dsh-arknights-skins@0.3.5
+dsh plugin --profile desktop add dsh-arknights-skins@0.4.0
+dsh plugin --profile web add dsh-arknights-skins@0.4.0
 ```
 
 ### 使用本地安装包
 
-下载 [`dsh-arknights-skins-0.3.5.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.3.5/dsh-arknights-skins-0.3.5.tgz)，在下载目录打开终端。源码使用者可先在仓库根目录用 Node.js 20 或更高版本执行 `npm pack`，生成同名安装包。
+下载 [`dsh-arknights-skins-0.4.0.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.4.0/dsh-arknights-skins-0.4.0.tgz)，在下载目录打开终端。源码使用者可先在仓库根目录用 Node.js 20 或更高版本执行 `npm pack`，生成同名安装包。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-arknights-skins-0.3.5.tgz
-dsh plugin --profile web add ./dsh-arknights-skins-0.3.5.tgz
+dsh plugin --profile desktop add ./dsh-arknights-skins-0.4.0.tgz
+dsh plugin --profile web add ./dsh-arknights-skins-0.4.0.tgz
 ```
 
 ### 安装后
@@ -112,15 +112,15 @@ dsh plugin --profile web add ./dsh-arknights-skins-0.3.5.tgz
 
 ## DSH 更新之后
 
-皮肤是通过 DSH 内部的样式类名找到各个界面元素的，DSH 更新时这些类名可能会变。
+皮肤通过 DSH 内部的样式类名找到各个界面元素。DSH 每次构建都会更换类名里的哈希，因此源码只写样式表文件名和部件名，由运行时解析成当前页面的真实类名。
 
-- **自动适配：** 优先按样式所属包和文件路径匹配，再核对部件。遇到同分候选时会暂停匹配。
-- **自检：** 「设置 → 主题皮肤 → 选择器自检」会列出仍然找不到的元素。未加载的可选模块单独列出。自检只反映已访问的界面和当前样式，仍需检查实际布局。
+- **自动适配：** 每次 DSH 加载或替换样式表，都会重新解析当前构建的类名。只更换哈希不需要更新插件；同名的不同样式表发生冲突时，该目标会暂停匹配并在自检中列出。
+- **自检：** 「设置 → 主题皮肤 → 选择器自检」会列出仍然找不到的元素、当前构建里缺失的部件和尚未加载的样式模块。自检只反映已访问的界面和当前样式，仍需检查实际布局。
 - **反馈：** 遇到这种情况，请提一个 [issue](https://github.com/Nuo-cl/dsh-arknights-skins/issues)，附上 DSH 版本号和自检结果的截图。
 
 ### 维护源码（源码仓库）
 
-先运行 `npm test` 和 `npm run build`。需要更新哈希时，在 DSH 中打开相关页面，在开发者工具中执行 `copy(__rhineStyles())`，把结果保存为 `styles.json`。运行 `node scripts/rehash.mjs styles.json` 预览。备份后加 `--write` 写回，再次预览、测试和构建。`__rhineClasses()` 导出的纯类名列表仅用于诊断。遇到未加载模块或部件删除时，先补齐样式或审查源码和指纹。`__rhineSelfCheck(true)` 可清空命中缓存并重新检查当前页面。
+先运行 `npm test` 和 `npm run build`。皮肤源码不写 DSH 的构建哈希：`core/selectors.mjs` 和 `skins/<id>/css` 只写 `rl:Sheet.part` 语义目标，运行时由 `core/resolve.js` 从当前 DSH 已加载的样式表读取真实类名，`scripts/build.mjs` 会拒绝硬编码哈希。界面结构变化导致部件缺失时，用「设置 → 主题皮肤 → 选择器自检」或 `__rhineSelfCheck(true)` 查看；离线可运行 `npm run check -- <DSH 包目录>` 查看 pending（安装包没有该模块）、stale（模块存在但部件缺失）或 ambiguous（多个候选类名）的语义目标，再调整。
 
 ## 动效与性能
 

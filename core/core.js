@@ -85,9 +85,9 @@ function useStore() {
 }
 
 /* ── DOM helpers over the selector table ─────────────────────────────── */
-const sel = (name) => SELECTORS[name].s
-const $1 = (name, root = document) => root.querySelector(SELECTORS[name].s)
-const $all = (name, root = document) => Array.from(root.querySelectorAll(SELECTORS[name].s))
+const sel = (name) => resolver.selector(name).text
+const $1 = (name, root = document) => root.querySelector(resolver.selector(name).text)
+const $all = (name, root = document) => Array.from(root.querySelectorAll(resolver.selector(name).text))
 const isDark = () => document.body.hasAttribute('data-ds-dark-theme')
 /* Reduced motion: the system preference, or the skin's own switch. */
 const isStill = () => store.get().still || window.matchMedia('(prefers-reduced-motion: reduce)').matches

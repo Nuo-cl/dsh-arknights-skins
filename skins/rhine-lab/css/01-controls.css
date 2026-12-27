@@ -18,7 +18,7 @@ $S @@btn:hover:not(:disabled) { color: var(--rl-paper-2); background: transparen
 $S @@btn:hover:not(:disabled)::before { transform: scaleX(1); }
 $S @@btn:active:not(:disabled) { transform: translateY(1px); }
 $S @@btn:disabled { opacity: 1; color: var(--rl-ink-4); }
-$S @@btn[class~="O0EOaW_md"] { height: 30px; padding: 0 14px; }
+$S @@btn[class~="rl:ui-primitives/Button.md"] { height: 30px; padding: 0 14px; }
 $S @@btn.sm { height: 24px; padding: 0 9px; font-size: 12px; gap: 6px; }
 $S @@btn.outline { border: 0; box-shadow: inset 0 0 0 1px var(--rl-ink); background: transparent; }
 $S @@btn.outline:disabled { box-shadow: inset 0 0 0 1px var(--rl-ink-5); }
@@ -134,8 +134,8 @@ $S @@form.save { border-radius: 0; background: var(--rl-ink); color: var(--rl-pa
     cursor: inherit; box-shadow: inset 0 0 0 1px var(--rl-ink); background: transparent; transition: background-color .12s linear;
   }
   $S @@checkbox input:is(:checked, :indeterminate) { background: var(--rl-ink); }
-  $S @@checkbox [class~="xfoxfW_mark"] { color: var(--rl-paper-2); }
-  $S @@checkbox [class~="xfoxfW_dash"] { background: var(--rl-paper-2); }
+  $S @@checkbox [class~="rl:ui-primitives/Checkbox.mark"] { color: var(--rl-paper-2); }
+  $S @@checkbox [class~="rl:ui-primitives/Checkbox.dash"] { background: var(--rl-paper-2); }
 }
 
 /* ── Tag ── PV tags: flat rectangles, uppercase-friendly. */
@@ -149,26 +149,26 @@ $S @@tag[data-tone="warning"], $S @@tag[data-tone="danger"] { background: transp
 
 /* ── Keycaps ── */
 $S @@kbd.key { font-family: var(--rl-f-ui); font-weight: 700; font-size: 9px; letter-spacing: .04em; }
-$S [class~="PbX5Va_tooltip"] @@kbd.key, $S [class~="PbX5Va_joined"] {
+$S [class~="rl:ui-primitives/ShortcutKeys.tooltip"] @@kbd.key, $S [class~="rl:ui-primitives/ShortcutKeys.joined"] {
   border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px currentColor; opacity: .85;
 }
-$S [class~="PbX5Va_joined"] @@kbd.key { box-shadow: none; }
+$S [class~="rl:ui-primitives/ShortcutKeys.joined"] @@kbd.key { box-shadow: none; }
 
 /* ── Menu ── glass case; rows wipe ink on hover; opens from the anchor, rows deal in. */
 /* The frost lives on the surface itself: DSH puts it on a child layer, and the surface's own
    clip-path animation would make the surface a backdrop root and cut the child off from the page. */
-$S @@menu.surface, $S [class~="i9XceG_submenu"] {
+$S @@menu.surface, $S [class~="rl:ui-primitives/Menu.submenu"] {
   border-radius: 0; padding: 4px; min-width: 184px;
   background: var(--rl-glass-fill); backdrop-filter: var(--rl-glass-blur);
   box-shadow: var(--rl-glass-rim), var(--rl-glass-shadow);
   animation: rl-drop-in .2s var(--rl-snap) backwards;
 }
-$S @@menu.surface[class~="i9XceG_sideTop"] { animation-name: rl-rise-in; }
+$S @@menu.surface[class~="rl:ui-primitives/Menu.sideTop"] { animation-name: rl-rise-in; }
 /* DSH marks the closing phase (data-menu-phase="dismiss", --dsh-menu-dismiss long) before removing the
    menu: fold the case up with its rows instead of leaving the glass behind. */
 $S @@menu.surface[data-menu-phase="dismiss"] { animation: rl-fold-up var(--dsh-menu-dismiss, 80ms) var(--rl-snap) both; }
 @keyframes rl-fold-up { to { clip-path: inset(0 0 100% 0); opacity: .4; } }
-$S [class~="i9XceG_submenu"] { animation-name: rl-wipe-in; }
+$S [class~="rl:ui-primitives/Menu.submenu"] { animation-name: rl-wipe-in; }
 $S @@menu.material { border-radius: 0; background: none; backdrop-filter: none; }
 $S @@menu.material::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; background-image: var(--rl-grain);
@@ -181,11 +181,11 @@ $S @@menu.item {
   font-size: 12.5px; color: var(--rl-ink); transition: color .16s var(--rl-ease);
   animation: rl-deal-in .2s var(--rl-ease) backwards;
 }
-$S [class~="i9XceG_itemWrap"]:nth-child(2) > @@menu.item { animation-delay: 82ms; }
-$S [class~="i9XceG_itemWrap"]:nth-child(3) > @@menu.item { animation-delay: 104ms; }
-$S [class~="i9XceG_itemWrap"]:nth-child(4) > @@menu.item { animation-delay: 126ms; }
-$S [class~="i9XceG_itemWrap"]:nth-child(5) > @@menu.item { animation-delay: 148ms; }
-$S [class~="i9XceG_itemWrap"]:nth-child(n+6) > @@menu.item { animation-delay: 170ms; }
+$S [class~="rl:ui-primitives/Menu.itemWrap"]:nth-child(2) > @@menu.item { animation-delay: 82ms; }
+$S [class~="rl:ui-primitives/Menu.itemWrap"]:nth-child(3) > @@menu.item { animation-delay: 104ms; }
+$S [class~="rl:ui-primitives/Menu.itemWrap"]:nth-child(4) > @@menu.item { animation-delay: 126ms; }
+$S [class~="rl:ui-primitives/Menu.itemWrap"]:nth-child(5) > @@menu.item { animation-delay: 148ms; }
+$S [class~="rl:ui-primitives/Menu.itemWrap"]:nth-child(n+6) > @@menu.item { animation-delay: 170ms; }
 $S @@menu.item::before {
   content: ''; position: absolute; inset: 0; z-index: -1; background: var(--rl-ink);
   transform: scaleX(0); transform-origin: 0 50%; transition: transform .16s var(--rl-ease);
@@ -193,7 +193,7 @@ $S @@menu.item::before {
 $S @@menu.item:hover:not(:disabled), $S @@menu.item:focus-visible:not(:disabled) { background: transparent; color: var(--rl-paper-2); }
 $S @@menu.item:hover:not(:disabled)::before, $S @@menu.item:focus-visible:not(:disabled)::before { transform: scaleX(1); }
 $S @@menu.item:hover @@menu.itemIcon, $S @@menu.item:focus-visible @@menu.itemIcon { color: inherit; }
-$S @@menu.item:hover [class~="i9XceG_shortcutKeys"] { color: var(--rl-ink-4); }
+$S @@menu.item:hover [class~="rl:ui-primitives/Menu.shortcutKeys"] { color: var(--rl-ink-4); }
 $S @@menu.selectedFill { background: transparent; }
 $S @@menu.selectedFill::after, $S @@menu.selected::after {
   content: ''; order: -1; width: 6px; height: 6px; flex: none; background: var(--rl-lime); margin-right: -2px;
@@ -202,21 +202,21 @@ $S @@menu.check { color: inherit; }
 
 /* PresetPicker owns both text colours. Switch the full row and its text together:
    a wipe behind several lines leaves half the copy on the wrong surface. */
-$S @@menu.surface:has([class~="_1k1NUG_item"]) {
+$S @@menu.surface:has([class~="rl:ui-agent-preset/PresetPicker.item"]) {
   background: var(--rl-glass-fill), color-mix(in srgb, var(--rl-sheet) 50%, transparent);
 }
-$D @@menu.item [class~="_1k1NUG_itemDesc"] { color: var(--rl-ink-2); }
-$S @@menu.item:has([class~="_1k1NUG_item"]) {
+$D @@menu.item [class~="rl:ui-agent-preset/PresetPicker.itemDesc"] { color: var(--rl-ink-2); }
+$S @@menu.item:has([class~="rl:ui-agent-preset/PresetPicker.item"]) {
   padding: 6px 10px 7px 21px; transition-property: none;
 }
-$S @@menu.item:has([class~="_1k1NUG_item"])::before { transition-property: none; }
-$S @@menu.item [class~="_1k1NUG_itemName"] { color: inherit; }
-$S @@menu.item:is(:hover, :focus-visible):not(:disabled) [class~="_1k1NUG_itemDesc"] {
+$S @@menu.item:has([class~="rl:ui-agent-preset/PresetPicker.item"])::before { transition-property: none; }
+$S @@menu.item [class~="rl:ui-agent-preset/PresetPicker.itemName"] { color: inherit; }
+$S @@menu.item:is(:hover, :focus-visible):not(:disabled) [class~="rl:ui-agent-preset/PresetPicker.itemDesc"] {
   color: color-mix(in srgb, currentColor 84%, var(--rl-ink));
 }
 /* Reserve the same gutter on every row. Only the saved choice gets the mark and check. */
-$S @@menu.selected:has([class~="_1k1NUG_item"])::after { position: absolute; left: 7px; top: 13px; }
-$S @@menu.item:has([class~="_1k1NUG_item"]) @@menu.check { align-self: flex-start; margin-top: 3px; }
+$S @@menu.selected:has([class~="rl:ui-agent-preset/PresetPicker.item"])::after { position: absolute; left: 7px; top: 13px; }
+$S @@menu.item:has([class~="rl:ui-agent-preset/PresetPicker.item"]) @@menu.check { align-self: flex-start; margin-top: 3px; }
 
 $S @@menu.danger, $S @@menu.danger @@menu.itemIcon { color: var(--rl-ink); }
 $S @@menu.danger::after { content: ''; order: -1; width: 6px; height: 6px; flex: none; background: var(--rl-orange); margin-right: -2px; }
@@ -227,7 +227,7 @@ $S @@menu.label, $S @@menu.groupHeading {
   font-size: 11px; font-weight: 700; color: var(--rl-ink-3);
 }
 $S @@menu.label::before, $S @@menu.groupHeading::before { content: ''; width: 10px; height: 2px; flex: none; background: var(--rl-ink); }
-$S [class~="i9XceG_footer"] { border-top: 1px solid var(--rl-ink); }
+$S [class~="rl:ui-primitives/Menu.footer"] { border-top: 1px solid var(--rl-ink); }
 
 /* ── Modal ── veil = grid + light frost; a glass case around a flat sheet; title on an ink band. */
 $S @@modal.mask::after { background: var(--rl-veil), var(--dsw-alias-bg-mask-1); }
@@ -271,7 +271,7 @@ $S @@risk.warning {
   box-shadow: inset 0 0 0 1px var(--rl-orange);
 }
 $S @@risk.warning::before { content: ''; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 5px; background: var(--rl-orange); }
-$S @@risk.box [class~="YND1Ca_warningIcon"] { color: var(--rl-orange); }
+$S @@risk.box [class~="rl:ui-primitives/Modal.warningIcon"] { color: var(--rl-orange); }
 $S @@risk.ack { align-items: center; gap: 9px; font-size: 12.5px; font-weight: 500; }
 
 /* ── Tooltip ── flat black tag with a leading bar; band-wipes in. */
@@ -298,13 +298,13 @@ $S @@toast.icon {
   align-self: stretch; display: grid; place-items: center; width: 36px; min-height: 36px; flex: none;
   background: var(--rl-orange); color: #0A0908;
 }
-$S @@toast.icon[class~="IeL-4W_success"] { background: var(--rl-ink); color: var(--rl-paper-2); }
+$S @@toast.icon[class~="rl:ui-primitives/Toast.success"] { background: var(--rl-ink); color: var(--rl-paper-2); }
 $S @@toast.icon svg { width: 13px; height: 13px; }
 $S @@toast.action { color: var(--rl-ink); font-weight: 600; text-decoration: underline 1px; text-underline-offset: 3px; }
 
 /* ── HoverCard ── short hints use ink. PanelDetails draws its own text, icons and
    status colours for a theme-following surface, so give it a frosted sheet. */
-$S @@hovercard:not([class~="KGxpjW_preview"], [class~="KGxpjW_media"], :has(> [data-session-panel-details])) {
+$S @@hovercard:not([class~="rl:ui-primitives/HoverCard.preview"], [class~="rl:ui-primitives/HoverCard.media"], :has(> [data-session-panel-details])) {
   border-radius: 0; background: var(--rl-ink); color: var(--rl-paper-2);
 }
 $S @@hovercard:has(> [data-session-panel-details]) {
@@ -320,24 +320,24 @@ $D @@hovercard:has(> [data-session-panel-details]) {
     var(--rl-glass-fill), color-mix(in srgb, var(--rl-sheet) 88%, transparent);
   --dsw-alias-label-tertiary: color-mix(in srgb, var(--rl-ink-2) 72%, var(--rl-ink-3));
 }
-$S @@hovercard[class~="KGxpjW_preview"], $S @@hovercard[class~="KGxpjW_media"] {
+$S @@hovercard[class~="rl:ui-primitives/HoverCard.preview"], $S @@hovercard[class~="rl:ui-primitives/HoverCard.media"] {
   border-radius: 0; box-shadow: var(--rl-glass-rim), var(--rl-glass-shadow);
 }
 
 /* ── Headless dialogs with their own header (shortcuts St8tea, sign-in J8V0KW): the same ink title band ── */
-$S :is([class~="St8tea_header"], [class~="J8V0KW_header"]) {
+$S :is([class~="rl:ui-shortcuts/Reference.header"], [class~="rl:ui-settings-account/SignInDialog.header"]) {
   position: relative; display: flex; align-items: center; gap: 10px; flex: none; margin: 0 16px; padding: 10px 8px 10px 12px;
   background: var(--rl-ink); color: var(--rl-paper-2); animation: rl-wipe-in var(--rl-t) var(--rl-snap) .18s backwards;
 }
-$S :is([class~="St8tea_title"], [class~="J8V0KW_title"]) { color: inherit; font-size: 15px; font-weight: 700; line-height: 1.3; }
-$S :is([class~="St8tea_close"], [class~="J8V0KW_close"]) { position: static; margin-left: auto; width: 24px; height: 24px; padding: 4px; border-radius: 0; color: inherit; }
-$S :is([class~="St8tea_close"], [class~="J8V0KW_close"]):hover { background: var(--rl-paper-2); color: var(--rl-ink); }
+$S :is([class~="rl:ui-shortcuts/Reference.title"], [class~="rl:ui-settings-account/SignInDialog.title"]) { color: inherit; font-size: 15px; font-weight: 700; line-height: 1.3; }
+$S :is([class~="rl:ui-shortcuts/Reference.close"], [class~="rl:ui-settings-account/SignInDialog.close"]) { position: static; margin-left: auto; width: 24px; height: 24px; padding: 4px; border-radius: 0; color: inherit; }
+$S :is([class~="rl:ui-shortcuts/Reference.close"], [class~="rl:ui-settings-account/SignInDialog.close"]):hover { background: var(--rl-paper-2); color: var(--rl-ink); }
 /* Shortcut list: outlined search with an ink cap; rows with keycaps as outlined squares. */
-$S [class~="St8tea_searchField"] {
+$S [class~="rl:ui-shortcuts/Reference.searchField"] {
   position: relative; border: 0; border-radius: 0; background: var(--rl-sheet); box-shadow: inset 0 0 0 1px var(--rl-ink); padding-left: 16px;
 }
-$S [class~="St8tea_searchField"]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--rl-ink); }
-$S [class~="St8tea_row"] { border-radius: 0; min-height: 34px; padding: 6px 8px; font-size: 12.5px; }
-$S [class~="St8tea_row"]:hover { background: rgba(10,9,8,.05) !important; }
-$S [class~="St8tea_keyBadge"] { height: 20px; padding: 0 6px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); }
-$S [class~="St8tea_keyBadge"] @@kbd.keys { font: 700 9px/1 var(--rl-f-ui); letter-spacing: .04em; color: var(--rl-ink); }
+$S [class~="rl:ui-shortcuts/Reference.searchField"]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--rl-ink); }
+$S [class~="rl:ui-shortcuts/Reference.row"] { border-radius: 0; min-height: 34px; padding: 6px 8px; font-size: 12.5px; }
+$S [class~="rl:ui-shortcuts/Reference.row"]:hover { background: rgba(10,9,8,.05) !important; }
+$S [class~="rl:ui-shortcuts/Reference.keyBadge"] { height: 20px; padding: 0 6px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); }
+$S [class~="rl:ui-shortcuts/Reference.keyBadge"] @@kbd.keys { font: 700 9px/1 var(--rl-f-ui); letter-spacing: .04em; color: var(--rl-ink); }

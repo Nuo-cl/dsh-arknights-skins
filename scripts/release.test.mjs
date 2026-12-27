@@ -11,6 +11,9 @@ test('the injected document uses a fixed operator and a valid boot script', () =
   apply({ on(event, cb) { assert.equal(event, 'webserver/index-inject'); cb(entries) } })
   assert.deepEqual(entries.map(x => x.kind), ['style', 'script'])
   assert.equal(entries[1].placement, 'body')
+  const bootCss = JSON.parse(entries[1].text.match(/\}\)\((\{.*\})\)\s*$/s)?.[1] || '{}').css || ''
+  assert.match(bootCss, /\.b \.lockup \.l2\s*\{[^}]*justify-content:\s*flex-start/)
+  assert.match(bootCss, /\.b \.lockup \.l3\s*\{[^}]*justify-content:\s*space-between/)
   assert.match(entries[1].text, /var operator = 'OPERATOR'/)
   assert.doesNotMatch(read('index.js'), /node:os|userInfo|process\.env/)
   new Script(entries[1].text)

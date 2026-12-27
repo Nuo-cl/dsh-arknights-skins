@@ -6,18 +6,24 @@
    R·H·I·N·E·L·A·B and the typed welcome. */
 
 /* Centre-line lookup table: M samples of the ∞ path, with a ±H depth wave so the loop crosses itself in 3D.
-   Built here (it needs an SVG path for getPointAtLength), drawn by the renderer below. */
+   INF_PATH is three straight runs and two ±166-radius arcs. Sampling that outline directly avoids 2400
+   SVG getPointAtLength calls (about a second on the boot path). */
 const MARK = { lut: null, len: 0, M: 2400, H: 50 }
 function markFields() {
   if (MARK.lut) return
-  const probe = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-  probe.setAttribute('d', INF_PATH)
-  MARK.len = probe.getTotalLength()
+  const R = 166, half = 121, dx = Math.sqrt(R * R - half * half)
+  const arc = R * (2 * Math.PI - 2 * Math.atan2(half, dx))
+  const line = (x0, y0, x1, y1) => ({ len: Math.hypot(x1 - x0, y1 - y0), at: (u) => [x0 + ((x1 - x0) * u) / Math.hypot(x1 - x0, y1 - y0), y0 + ((y1 - y0) * u) / Math.hypot(x1 - x0, y1 - y0)] })
+  const turn = (cx, start, dir) => ({ len: arc, at: (u) => { const a = start + (dir * u) / R; return [cx + R * Math.cos(a), 297 + R * Math.sin(a)] } })
+  const runs = [line(527.5, 297, 656.3, 176), turn(656.3 + dx, Math.atan2(-half, -dx), 1), line(656.3, 418, 398.7, 176), turn(398.7 - dx, Math.atan2(-half, dx), -1), line(398.7, 418, 527.5, 297)]
+  MARK.len = runs.reduce((n, run) => n + run.len, 0)
   MARK.lut = new Float32Array(MARK.M * 3)
+  let run = 0, from = 0
   for (let j = 0; j < MARK.M; j++) {
     const s = (j / MARK.M) * MARK.len
-    const p = probe.getPointAtLength(s)
-    MARK.lut.set([p.x - 527.5, -(p.y - 297), MARK.H * Math.cos((2 * Math.PI * s) / MARK.len)], j * 3)
+    while (run < runs.length - 1 && s >= from + runs[run].len) from += runs[run++].len
+    const p = runs[run].at(s - from)
+    MARK.lut.set([p[0] - 527.5, -(p[1] - 297), MARK.H * Math.cos((2 * Math.PI * s) / MARK.len)], j * 3)
   }
 }
 
@@ -26,23 +32,12 @@ function markFields() {
    starts on the first frame it may draw (after the boot overlay). Reduced motion draws until the point
    light settles, then waits for the next message. */
 function heroRenderer(self) {
-  const v3 = {
-    norm(v) {
-      const l = Math.hypot(v[0], v[1], v[2]) || 1
-      return [v[0] / l, v[1] / l, v[2] / l]
-    },
-    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
-    dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
-    rot(v, k, a) {
-      const c = Math.cos(a)
-      const s = Math.sin(a)
-      const kv = v3.cross(k, v)
-      const kd = v3.dot(k, v)
-      return [0, 1, 2].map((i) => v[i] * c + kv[i] * s + k[i] * kd * (1 - c))
-    },
+  const norm3 = (x, y, z) => {
+    const l = Math.hypot(x, y, z) || 1
+    return [x / l, y / l, z / l]
   }
-  const FACES = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]
-  const FILL_LIGHT = v3.norm([0.8, -0.15, 0.55])
+  const FACE_IDX = [0, 1, 3, 2, 4, 6, 7, 5, 0, 4, 5, 1, 2, 3, 7, 6, 0, 2, 6, 4, 1, 5, 7, 3]
+  const FILL_LIGHT = norm3(0.8, -0.15, 0.55)
   const N = 104
   const W = 80
   const D = 10.5
@@ -75,60 +70,116 @@ function heroRenderer(self) {
   let lightAz = -0.62
   let lightEl = 0.78
   const PL = { s: [0, 0], t: [0, 0], on: 0, onT: 0 }
-  let plV = [0, 0, PL_Z]
+  const plV = new Float64Array([0, 0, PL_Z])
+  const L1A = new Float64Array(3)
   const cp = Math.cos(PITCH)
   const sp = Math.sin(PITCH)
   const twistAt = (s) => 0.6 * Math.sin(((2 * Math.PI * s) / L) * 2)
-  const toView = (p) => [p[0], p[1] * cp - p[2] * sp, p[1] * sp + p[2] * cp]
-  const project = (v) => {
-    const k = FOCAL / (DIST - v[2])
-    return [Wc / 2 + v[0] * k * scale, Hc * 0.47 - v[1] * k * scale]
-  }
-  const at = (j) => [lut[j * 3], lut[j * 3 + 1], lut[j * 3 + 2]]
-  function markAt(s) {
+  const basisBuf = new Float64Array(12)
+  const vbuf = new Float64Array(24)
+  const pxs = new Float64Array(4)
+  const pys = new Float64Array(4)
+  const pzs = new Float64Array(4)
+  const FL0 = FILL_LIGHT[0]
+  const FL1 = FILL_LIGHT[1]
+  const FL2 = FILL_LIGHT[2]
+  let glOff = 0
+  function basisAt(s, out) {
     const u = ((((s / L) * M) % M) + M) % M
     const j = Math.floor(u)
     const f = u - j
-    const a = at(j)
-    const b = at((j + 1) % M)
-    const c = at((j + 3) % M)
-    const d = at((j - 2 + M) % M)
-    return { c: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f], t: v3.norm([c[0] - d[0], c[1] - d[1], c[2] - d[2]]) }
+    const ia = j * 3, ib = ((j + 1) % M) * 3, ic = ((j + 3) % M) * 3, id = ((j - 2 + M) % M) * 3
+    out[0] = lut[ia] + (lut[ib] - lut[ia]) * f
+    out[1] = lut[ia + 1] + (lut[ib + 1] - lut[ia + 1]) * f
+    out[2] = lut[ia + 2] + (lut[ib + 2] - lut[ia + 2]) * f
+    const dx = lut[ic] - lut[id], dy = lut[ic + 1] - lut[id + 1], dz = lut[ic + 2] - lut[id + 2]
+    const l = Math.hypot(dx, dy, dz) || 1
+    out[3] = dx / l
+    out[4] = dy / l
+    out[5] = dz / l
   }
-  /* A point light on a face: Lambert over the view-space normal, falling off with distance (radius R). */
-  function point(nV, fc, pos, R) {
-    const d = [pos[0] - fc[0], pos[1] - fc[1], pos[2] - fc[2]]
-    const len = Math.hypot(d[0], d[1], d[2]) || 1
-    return Math.max(0, (nV[0] * d[0] + nV[1] * d[1] + nV[2] * d[2]) / len) / (1 + (len / R) ** 2)
+  function rotInto(vx, vy, vz, kx, ky, kz, c, s, out, off) {
+    const kvx = ky * vz - kz * vy, kvy = kz * vx - kx * vz, kvz = kx * vy - ky * vx
+    const kd = kx * vx + ky * vy + kz * vz
+    out[off] = vx * c + kvx * s + kx * kd * (1 - c)
+    out[off + 1] = vy * c + kvy * s + ky * kd * (1 - c)
+    out[off + 2] = vz * c + kvz * s + kz * kd * (1 - c)
   }
-  function shade(nW, nV, fc, L1) {
-    const k = Math.max(0, v3.dot(nW, L1))
-    const f = Math.max(0, v3.dot(nW, FILL_LIGHT))
-    const q = point(nV, fc, FIX_P, FIX_R)
-    const p = PL.on > 0.01 ? point(nV, fc, plV, PL_R) * PL.on : 0
-    const dk = dark
-    /* Dark: light-grey plates on the charcoal paper (about #95 in shadow to #D7 lit; 2026-11-19, were ~#7E). */
-    const b = Math.min(1.08, (dk ? 0.72 : 0.86) + (dk ? 0.26 : 0.11) * k + (dk ? 0.05 : 0.03) * f + (dk ? 0.24 : 0.17) * q + (dk ? 0.34 : 0.24) * p)
-    return Math.min(255, (dk ? 0.78 : 0.885) * b * 255) | 0
-  }
-  function cuboid(c, ax, ay, az, hx, hy, hz, out, L1) {
-    const v = []
+  function cuboid(d, hx, hy, hz, out, L1) {
+    const c0 = d[0], c1 = d[1], c2 = d[2]
+    const ax0 = d[3], ax1 = d[4], ax2 = d[5]
+    const ay0 = d[6], ay1 = d[7], ay2 = d[8]
+    const az0 = d[9], az1 = d[10], az2 = d[11]
     for (let i = 0; i < 8; i++) {
       const sx = i & 4 ? 1 : -1
       const sy = i & 2 ? 1 : -1
       const sz = i & 1 ? 1 : -1
-      v.push(toView([0, 1, 2].map((q) => c[q] + ax[q] * hx * sx + ay[q] * hy * sy + az[q] * hz * sz)))
+      const wx = c0 + ax0 * hx * sx + ay0 * hy * sy + az0 * hz * sz
+      const wy = c1 + ax1 * hx * sx + ay1 * hy * sy + az1 * hz * sz
+      const wz = c2 + ax2 * hx * sx + ay2 * hy * sy + az2 * hz * sz
+      const b = i * 3
+      vbuf[b] = wx
+      vbuf[b + 1] = wy * cp - wz * sp
+      vbuf[b + 2] = wy * sp + wz * cp
     }
-    const normals = [ax, ax, ay, ay, az, az].map((n, i) => (i % 2 === 0 ? n.map((q) => -q) : n))
-    const faces = []
+    const faces = gl ? null : []
+    const dk = dark
     for (let f = 0; f < 6; f++) {
-      const q = FACES[f].map((i) => v[i])
-      const nV = toView(normals[f])
-      const fc = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2, (q[0][2] + q[2][2]) / 2]
-      if (v3.dot(nV, [-fc[0], -fc[1], DIST - fc[2]]) <= 0) continue
-      faces.push({ pts: q.map(project), z: q.map((p) => p[2]), c: shade(normals[f], nV, fc, L1) })
+      const wn0 = f < 2 ? (f & 1 ? ax0 : -ax0) : f < 4 ? (f & 1 ? ay0 : -ay0) : (f & 1 ? az0 : -az0)
+      const wn1 = f < 2 ? (f & 1 ? ax1 : -ax1) : f < 4 ? (f & 1 ? ay1 : -ay1) : (f & 1 ? az1 : -az1)
+      const wn2 = f < 2 ? (f & 1 ? ax2 : -ax2) : f < 4 ? (f & 1 ? ay2 : -ay2) : (f & 1 ? az2 : -az2)
+      const v0 = wn0
+      const v1 = wn1 * cp - wn2 * sp
+      const v2 = wn1 * sp + wn2 * cp
+      const fi = f * 4
+      const i0 = FACE_IDX[fi] * 3, i2 = FACE_IDX[fi + 2] * 3
+      const fc0 = (vbuf[i0] + vbuf[i2]) / 2, fc1 = (vbuf[i0 + 1] + vbuf[i2 + 1]) / 2, fc2 = (vbuf[i0 + 2] + vbuf[i2 + 2]) / 2
+      if (v0 * (-fc0) + v1 * (-fc1) + v2 * (DIST - fc2) <= 0) continue
+      const k = Math.max(0, wn0 * L1[0] + wn1 * L1[1] + wn2 * L1[2])
+      const fl = Math.max(0, wn0 * FL0 + wn1 * FL1 + wn2 * FL2)
+      const q0 = FIX_P[0] - fc0, q1 = FIX_P[1] - fc1, q2 = FIX_P[2] - fc2
+      const ql = Math.hypot(q0, q1, q2) || 1
+      const q = Math.max(0, (v0 * q0 + v1 * q1 + v2 * q2) / ql) / (1 + (ql / FIX_R) ** 2)
+      let p = 0
+      if (PL.on > 0.01) {
+        const d0 = plV[0] - fc0, d1 = plV[1] - fc1, d2 = plV[2] - fc2
+        const dl = Math.hypot(d0, d1, d2) || 1
+        p = (Math.max(0, (v0 * d0 + v1 * d1 + v2 * d2) / dl) / (1 + (dl / PL_R) ** 2)) * PL.on
+      }
+      const b = Math.min(1.08, (dk ? 0.72 : 0.86) + (dk ? 0.26 : 0.11) * k + (dk ? 0.05 : 0.03) * fl + (dk ? 0.24 : 0.17) * q + (dk ? 0.34 : 0.24) * p)
+      const colByte = Math.min(255, (dk ? 0.78 : 0.885) * b * 255) | 0
+      for (let j = 0; j < 4; j++) {
+        const vi = FACE_IDX[fi + j] * 3
+        const z = vbuf[vi + 2]
+        const kk = FOCAL / (DIST - z)
+        pxs[j] = Wc / 2 + vbuf[vi] * kk * scale
+        pys[j] = Hc * 0.47 - vbuf[vi + 1] * kk * scale
+        pzs[j] = z
+      }
+      if (gl) {
+        if (glOff + 36 > glData.length) glData = new Float32Array(Math.max(65536, glData.length * 2))
+        const col = colByte / 255
+        const sx = 2 / Wc, sy = 2 / Hc
+        let o = glOff
+        for (let t = 0; t < 6; t++) {
+          const ti = TRI[t]
+          glData[o++] = pxs[ti] * sx - 1
+          glData[o++] = 1 - pys[ti] * sy
+          glData[o++] = -pzs[ti] / 2000
+          glData[o++] = col
+          glData[o++] = UV[ti][0]
+          glData[o++] = UV[ti][1]
+        }
+        glOff = o
+      } else {
+        faces.push({
+          pts: [[pxs[0], pys[0]], [pxs[1], pys[1]], [pxs[2], pys[2]], [pxs[3], pys[3]]],
+          z: [pzs[0], pzs[1], pzs[2], pzs[3]],
+          c: colByte,
+        })
+      }
     }
-    out.push({ z: toView(c)[2], faces })
+    if (!gl) out.push({ z: c1 * sp + c2 * cp, faces })
   }
   const smooth = (e0, e1, x) => {
     const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)))
@@ -150,21 +201,34 @@ function heroRenderer(self) {
     PL.s[1] += (PL.t[1] - PL.s[1]) * ease(0.2)
     PL.on += (PL.onT - PL.on) * ease(0.08)
     const kp = (FOCAL / (DIST - PL_Z)) * scale
-    plV = [(PL.s[0] - Wc / 2) / kp, (Hc * 0.47 - PL.s[1]) / kp, PL_Z]
-    const L1 = v3.norm([Math.sin(lightAz) * Math.cos(lightEl), Math.sin(lightEl), Math.cos(lightAz) * Math.cos(lightEl)])
-    const list = []
+    plV[0] = (PL.s[0] - Wc / 2) / kp
+    plV[1] = (Hc * 0.47 - PL.s[1]) / kp
+    plV[2] = PL_Z
+    const l0 = Math.sin(lightAz) * Math.cos(lightEl), l1 = Math.sin(lightEl), l2 = Math.cos(lightAz) * Math.cos(lightEl)
+    const ll = Math.hypot(l0, l1, l2) || 1
+    L1A[0] = l0 / ll
+    L1A[1] = l1 / ll
+    L1A[2] = l2 / ll
+    const L1 = L1A
+    const list = gl ? null : []
+    glOff = 0
     for (let i = 0; i < N; i++) {
       const k = smooth(i / N - 0.04, i / N + 0.05, reveal)
       if (k < 0.02) continue
       const s = (i / N) * L + travel
-      const p = markAt(s)
-      const T = p.t
-      let A = v3.norm(v3.cross([0, 0, 1], T))
-      let B = v3.cross(T, A)
+      basisAt(s, basisBuf)
+      const tx = basisBuf[3], ty = basisBuf[4], tz = basisBuf[5]
       const tw = twistAt(((s % L) + L) % L)
-      A = v3.rot(A, T, tw)
-      B = v3.rot(B, T, tw)
-      cuboid(p.c, T, A, B, D / 2, (W / 2) * k, (W / 2) * k, list, L1)
+      let ax = 0 * tz - 1 * ty, ay = 1 * tx - 0 * tz, az = 0 * ty - 0 * tx
+      const al = Math.hypot(ax, ay, az) || 1
+      ax /= al
+      ay /= al
+      az /= al
+      const bx = ty * az - tz * ay, by = tz * ax - tx * az, bz = tx * ay - ty * ax
+      const cw = Math.cos(tw), sw = Math.sin(tw)
+      rotInto(ax, ay, az, tx, ty, tz, cw, sw, basisBuf, 6)
+      rotInto(bx, by, bz, tx, ty, tz, cw, sw, basisBuf, 9)
+      cuboid(basisBuf, D / 2, (W / 2) * k, (W / 2) * k, list, L1)
     }
     if (gl) drawGL(list)
     else draw2d(list)
@@ -245,33 +309,13 @@ void main() {
   }
   const UV = [[0, 0], [1, 0], [1, 1], [0, 1]]
   const TRI = [0, 1, 2, 0, 2, 3]
-  function drawGL(list) {
-    let n = 0
-    for (const it of list) n += it.faces.length
-    if (glData.length < n * 36) glData = new Float32Array(n * 54)
-    let o = 0
-    const sx = 2 / Wc
-    const sy = 2 / Hc
-    for (const it of list) {
-      for (const f of it.faces) {
-        const col = f.c / 255
-        for (const t of TRI) {
-          glData[o++] = f.pts[t][0] * sx - 1
-          glData[o++] = 1 - f.pts[t][1] * sy
-          /* Larger view z is nearer the camera: nearer is smaller depth. */
-          glData[o++] = -f.z[t] / 2000
-          glData[o++] = col
-          glData[o++] = UV[t][0]
-          glData[o++] = UV[t][1]
-        }
-      }
-    }
+  function drawGL() {
     gl.viewport(0, 0, gl.canvas.width, gl.canvas.height)
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.uniform4f(glEdge, 1, 1, 1, dark ? 0.2 : 0.3)
     gl.uniform1f(glLw, 0.35 * dpr)
-    gl.bufferData(gl.ARRAY_BUFFER, glData.subarray(0, o), gl.DYNAMIC_DRAW)
-    gl.drawArrays(gl.TRIANGLES, 0, o / 6)
+    gl.bufferData(gl.ARRAY_BUFFER, glData.subarray(0, glOff), gl.DYNAMIC_DRAW)
+    gl.drawArrays(gl.TRIANGLES, 0, glOff / 6)
   }
   function tick(now) {
     raf = 0

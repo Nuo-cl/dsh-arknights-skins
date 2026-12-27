@@ -120,7 +120,7 @@ $S @@sidebar.newSessionLabel::after {
 }
 $S @@sidebar.newSessionShortcut { opacity: 1 !important; margin-left: auto; }
 $S @@sidebar.newSessionShortcut @@kbd.keys { gap: 4px; font: 600 9px/1 var(--rl-f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--rl-ink-3); transition: color var(--rl-t) var(--rl-ease); }
-$S @@sidebar.newSessionShortcut [class~="PbX5Va_separator"] { display: none; }
+$S @@sidebar.newSessionShortcut [class~="rl:ui-primitives/ShortcutKeys.separator"] { display: none; }
 $S @@sidebar.newSession:hover :is(@@sidebar.newSessionLabel, @@kbd.keys) { color: var(--rl-paper-2); }
 $S @@sidebar.newSession:hover @@sidebar.newSessionLabel::after { color: var(--rl-paper-2); }
 $S @@sidebar.newSession:active { transform: translateY(1px); }
@@ -133,9 +133,9 @@ $S @@sidebar.panelRow {
 }
 $S @@sidebar.panelGlyph { width: 10px; height: 2px; flex: none; background: var(--rl-ink); transition: width var(--rl-t) var(--rl-ease); overflow: hidden; }
 $S @@sidebar.root:not(@@sidebar.collapsed) @@sidebar.panelRow:not([aria-current="page"]) @@sidebar.panelGlyph > [data-slot-factory="sidebar.panel.icon"] > * { display: none; }
-$S [class~="wtg9ga_panelEntry"] { border-radius: 0; }
-$S [class~="wtg9ga_panelEntryActive"] { background: transparent; }
-$S [class~="wtg9ga_panelTrailing"]:not(:has([data-slot-factory] > *)) { display: none; }
+$S [class~="rl:ui-sidebar/SidebarRoot.panelEntry"] { border-radius: 0; }
+$S [class~="rl:ui-sidebar/SidebarRoot.panelEntryActive"] { background: transparent; }
+$S [class~="rl:ui-sidebar/SidebarRoot.panelTrailing"]:not(:has([data-slot-factory] > *)) { display: none; }
 $S @@sidebar.panelRow:hover @@sidebar.panelGlyph { width: 18px; }
 /* Current page: the dash gives way to DSH's own icon at full size (16px in the 18px the hover dash takes). */
 $S @@sidebar.panelRow[aria-current="page"] @@sidebar.panelGlyph {
@@ -168,7 +168,7 @@ $S @@workspace.label::after {
 }
 /* While searching, the field takes the whole head (label and dash give way). */
 $S @@workspace.header:has(@@workspace.searchExpanded)::before { display: none; }
-$S @@workspace.label[class~="GAkraW_sectionLabelHidden"] { max-width: 0; margin: 0; overflow: hidden; }
+$S @@workspace.label[class~="rl:ui-workspace/WorkspaceBrowser.sectionLabelHidden"] { max-width: 0; margin: 0; overflow: hidden; }
 $S @@workspace.searchSlot:has(@@workspace.searchExpanded) { flex: 1; max-width: none; padding-left: 0; }
 $S @@workspace.searchExpanded { width: 100%; }
 /* Search field: an outlined box with an ink cap, like the PV "■ [ SEARCHING ]" tag. */
@@ -273,7 +273,7 @@ $S @@workspace.projectRow::after {
   transition: opacity var(--rl-t-fast) linear;
 }
 $D @@workspace.projectRow::after { filter: none; }
-$S @@workspace.projectRow:is(:hover, [class~="wnFoaW_menuOpen"])::after { display: none; }
+$S @@workspace.projectRow:is(:hover, [class~="rl:ui-workspace/Rows.menuOpen"])::after { display: none; }
 /* DSH spaces 16px buttons with a 15px gap and -4px margins; ours are 20px squares, so drop the side margins
    (they made the three hover buttons overlap) and keep a 2px gap. */
 $S @@workspace.rowActions { gap: 2px; }
@@ -311,7 +311,7 @@ $S @@workspace.sessionRow[aria-selected="true"] :is(@@workspace.time, @@workspac
 $S @@workspace.sessionRow[aria-selected="true"] @@workspace.rowButton { color: var(--rl-ink-5); }
 /* The selected row shows its file number (written by the script) where the time was. */
 $S @@workspace.sessionRow[aria-selected="true"][data-rl-fno]::after { content: attr(data-rl-fno); color: var(--rl-lime); flex: none; }
-$S @@workspace.sessionRow[aria-selected="true"]:is(:hover, [class~="wnFoaW_menuOpen"])::after { display: none; }
+$S @@workspace.sessionRow[aria-selected="true"]:is(:hover, [class~="rl:ui-workspace/Rows.menuOpen"])::after { display: none; }
 $D @@workspace.sessionRow[aria-selected="true"][data-rl-fno]::after { color: #3C6B00; }
 /* Crop marks around the hovered row, drawn on its hover-card anchor. */
 $S @@hover.anchor:has(> @@workspace.sessionRow) { position: relative; display: block; }
@@ -342,7 +342,7 @@ $S @@workspace.sessionRow @@statedot.spinner > * { display: none; }
 /* Search results: two-line rows on the pane. */
 $S @@workspace.searchResult { position: relative; border-radius: 0; margin: 0 2px 2px 6px; padding: 5px 8px 5px 12px; }
 $S @@workspace.searchResult::before { content: ''; position: absolute; left: 0; top: 13px; width: 6px; height: 1px; background: rgba(10,9,8,.5); }
-$S @@workspace.searchResult [class~="wnFoaW_searchResultMeta"] { font-size: 11px; color: var(--rl-ink-3); }
+$S @@workspace.searchResult [class~="rl:ui-workspace/Rows.searchResultMeta"] { font-size: 11px; color: var(--rl-ink-3); }
 $S @@workspace.searchResult:is(:hover, [aria-selected="true"]) { background: rgba(255,255,255,.62); }
 $S @@workspace.searchResult[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--rl-ink); }
 
@@ -383,8 +383,8 @@ $S @@account.trigger:not([data-signed-out="true"]) @@account.label::after { cont
 $S @@account.trigger:hover @@account.label { text-decoration: underline 1px; text-underline-offset: 3px; }
 /* Connection indicator: PV status tag. */
 $S @@connection { height: 20px; padding: 0 7px; border: 0; border-radius: 0; font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; text-transform: uppercase; }
-$S @@connection[class~="FJELTW_warning"] { background: transparent; color: var(--rl-orange-ink); box-shadow: inset 0 0 0 1px var(--rl-orange-ink); }
-$S @@connection[class~="FJELTW_success"] { background: var(--rl-lime); color: #0A0908; }
+$S @@connection[class~="rl:ui-primitives/ConnectionIndicator.warning"] { background: transparent; color: var(--rl-orange-ink); box-shadow: inset 0 0 0 1px var(--rl-orange-ink); }
+$S @@connection[class~="rl:ui-primitives/ConnectionIndicator.success"] { background: var(--rl-lime); color: #0A0908; }
 
 /* ── Overlay drawn by the script: scroll rail at the left edge, the divider line and its lime cursor. ── */
 $S .rl-sbx { position: absolute; z-index: 25; pointer-events: none; }
