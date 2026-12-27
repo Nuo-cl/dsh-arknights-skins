@@ -233,9 +233,14 @@ $S [class~="rl:ui-primitives/Menu.footer"] { border-top: 1px solid var(--rl-ink)
 $S @@modal.mask::after { background: var(--rl-veil), var(--dsw-alias-bg-mask-1); }
 $S @@modal.dialog {
   gap: 0; padding: 9px; border-radius: 0; overflow: visible;
+  background: transparent; box-shadow: var(--rl-glass-shadow);
+  animation: rl-dialog-in .46s var(--rl-ease-io) backwards;
+}
+/* Keep fixed-position descendants in viewport space, as in SettingsRoot. */
+$S @@modal.dialog::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--rl-glass-fill); backdrop-filter: var(--rl-glass-blur);
-  box-shadow: var(--rl-glass-rim), var(--rl-glass-shadow);
-  animation: rl-dialog-in .46s var(--rl-ease-io) both;
+  box-shadow: var(--rl-glass-rim);
 }
 @keyframes rl-dialog-in {
   0% { opacity: 0; transform: perspective(1200px) translateY(26px) rotateX(10deg) rotateY(-12deg) scale(.94); filter: blur(1px) }

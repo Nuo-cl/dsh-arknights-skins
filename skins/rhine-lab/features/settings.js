@@ -6,6 +6,7 @@
 
 const SECTION_META = {
   账号: ['AC', 'CT', 'ACCOUNT SECTION', '身份、余额与登录状态'],
+  账号与余额: ['AC', 'CT', 'ACCOUNT SECTION', '身份、余额与登录状态'],
   Account: ['AC', 'CT', 'ACCOUNT SECTION'],
   通用设置: ['GE', 'NR', 'GENERAL SECTION', '权限、外观、字号与会话行为'],
   General: ['GE', 'NR', 'GENERAL SECTION'],
@@ -13,6 +14,8 @@ const SECTION_META = {
   'Remote access': ['RE', 'MT', 'REMOTE ACCESS'],
   模型: ['MO', 'DL', 'MODELS SECTION'],
   Models: ['MO', 'DL', 'MODELS SECTION'],
+  网络代理: ['PR', 'XY', 'PROXY SECTION', '本地代理与连接状态'],
+  'Network proxy': ['PR', 'XY', 'PROXY SECTION'],
   'Agent 预设': ['AG', 'NT', 'AGENT PRESETS'],
   'Agent presets': ['AG', 'NT', 'AGENT PRESETS'],
   浏览器: ['BR', 'WS', 'BROWSER SECTION', '浏览器引擎、侧栏桥接与智能体权限'],

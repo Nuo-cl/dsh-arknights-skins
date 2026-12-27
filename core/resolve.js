@@ -86,5 +86,10 @@ const resolver = (() => {
   function dispose() {
     if (window.__rhineResolved === state) delete window.__rhineResolved
   }
-  return { dispose, run, selector: (name) => views.get(name), state, subscribe }
+  // A fresh mount needs the complete stylesheet even if no tokens changed.
+  function cssForMount() {
+    run()
+    return cssText
+  }
+  return { dispose, run, cssForMount, selector: (name) => views.get(name), state, subscribe }
 })()

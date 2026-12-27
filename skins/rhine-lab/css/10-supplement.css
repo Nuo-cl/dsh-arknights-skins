@@ -36,6 +36,7 @@ $S [class~="rl:ui-plugin-manager/PluginManagerPage.updateVersions"] { font-famil
   html:not([data-windows-titlebar]):not([data-platform="darwin"]) $S @@settings.navTitle { grid-area: 1 / 1; padding: 16px; }
   html:not([data-windows-titlebar]):not([data-platform="darwin"]) $S @@settings.navList { flex-direction: row; overflow-x: auto; padding: 8px; }
   html:not([data-windows-titlebar]):not([data-platform="darwin"]) $S @@settings.navCell { flex: none; width: auto; }
+  html:not([data-windows-titlebar]):not([data-platform="darwin"]) $S @@settings.panel::before,
   html:not([data-windows-titlebar]):not([data-platform="darwin"]) $S @@settings.panel::after,
   html:not([data-windows-titlebar]):not([data-platform="darwin"]) $S @@settings.panel :is(.rl-xfoot, .rl-scard) { display: none; }
   $S @@settings.header[data-rl-fno]::before, $S @@settings.navTitle::after { display: none; }

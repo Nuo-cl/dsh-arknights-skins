@@ -39,7 +39,7 @@ function* attach(ctx) {
   /* Tokens, stylesheet and the body marker. */
   yield whileActive(() => {
     /* Resolve semantic class targets (core/resolve.js): now, and again when DSH adds stylesheets. */
-    const initialCss = resolver.run().css
+    const initialCss = resolver.cssForMount()
     /* Gated blocks (splitGates, core.js): each in its own sheet, media "not all" unless its condition holds. */
     const GATES = {
       booting: () => document.documentElement.classList.contains('rl-booting'),
@@ -87,19 +87,21 @@ function* attach(ctx) {
     const skin = activeSkin()
     const offTokens = theme.overrideTokens(PKG, SKIN_DEFS[skin].tokens)
     document.body.dataset.dshSkin = skin
-    const syncStill = () => {
+    const syncPreferences = () => {
       if (store.get().still) document.body.dataset.rlStill = ''
       else delete document.body.dataset.rlStill
+      document.body.toggleAttribute('data-rl-keep-rail', store.get().keepRail)
       syncGates()
     }
-    syncStill()
-    const offStill = store.subscribe(syncStill)
+    syncPreferences()
+    const offPreferences = store.subscribe(syncPreferences)
     return () => {
       sheets.disconnect()
       htmlMo.disconnect()
       clearTimeout(pending)
-      offStill()
+      offPreferences()
       delete document.body.dataset.rlStill
+      document.body.removeAttribute('data-rl-keep-rail')
       offTokens()
       offCss()
       delete document.body.dataset.dshSkin

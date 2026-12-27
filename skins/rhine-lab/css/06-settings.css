@@ -6,29 +6,36 @@
 /* ── Veil + case ── */
 $S @@settings.mask { background: var(--rl-veil), var(--dsw-alias-bg-mask-1); backdrop-filter: blur(1.5px); }
 /* DSH lays the panel out as a 2×2 grid (title | header / nav | options) with no wrapper around the
-   right side, so the paper sheet and the 1px ink rule are background layers of the case itself:
+   right side, so the paper sheet and the 1px ink rule share the case's decorative layer:
    rule at x 208 (the lime cursor rides on it), sheet from x 215. */
 $S @@settings.panel {
   --rl-sheet-fill: rgba(255, 255, 255, .93);
   position: relative; padding: 12px; gap: 0; column-gap: 13px; border-radius: 0; overflow: visible;
   grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: 50px minmax(0, 1fr);
+  background: transparent; box-shadow: var(--rl-glass-shadow);
+  animation: rl-case-in .58s var(--rl-ease-io) backwards;
+}
+/* DSH places non-portaled shortcut tips in viewport coordinates. A backdrop
+   filter on the panel or a retained transform makes them relative to the
+   panel. Keep the frost and screws on a sibling of the content instead. */
+$S @@settings.panel::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  --sw: radial-gradient(circle at 35% 35%, #fffc, #b8b8b8bf 60%, #8c8c8cbf);
   background:
+    var(--sw) left 4px top 4px / 4px 4px no-repeat,
+    var(--sw) right 4px top 4px / 4px 4px no-repeat,
+    var(--sw) left 4px bottom 4px / 4px 4px no-repeat,
+    var(--sw) right 4px bottom 4px / 4px 4px no-repeat,
     linear-gradient(var(--rl-ink), var(--rl-ink)) 208px 12px / 1px calc(100% - 24px) no-repeat,
     linear-gradient(var(--rl-sheet-fill), var(--rl-sheet-fill)) 215px 12px / calc(100% - 227px) calc(100% - 24px) no-repeat,
     var(--rl-glass-fill);
-  backdrop-filter: var(--rl-glass-blur); box-shadow: var(--rl-glass-rim), var(--rl-glass-shadow);
-  animation: rl-case-in .58s var(--rl-ease-io) both;
+  backdrop-filter: var(--rl-glass-blur); box-shadow: var(--rl-glass-rim);
 }
 $D @@settings.panel { --rl-sheet-fill: rgba(31, 31, 30, .92); }
 @keyframes rl-case-in {
   0% { opacity: 0; transform: perspective(1500px) translateY(34px) rotateX(11deg) rotateY(-16deg) scale(.92); filter: blur(1.5px) }
   45% { opacity: 1; filter: none }
   100% { opacity: 1; transform: none }
-}
-/* Four screws in the corners. */
-$S @@settings.panel::before {
-  content: ''; position: absolute; inset: 4px; z-index: 3; pointer-events: none; opacity: .75; --sw: radial-gradient(circle at 35% 35%, #fff, #b8b8b8 60%, #8c8c8c);
-  background: var(--sw) 0 0 / 4px 4px no-repeat, var(--sw) 100% 0 / 4px 4px no-repeat, var(--sw) 0 100% / 4px 4px no-repeat, var(--sw) 100% 100% / 4px 4px no-repeat;
 }
 /* The lime cursor on the rule between the index and the sheet, at the current section (script: --rl-nav-y).
    Not inherited (a change would restyle the whole panel), and moved with a transform so the glide runs on
@@ -171,9 +178,18 @@ $S @@settings.row [class$="_title"], $S @@settings.row [class$="_settingTitle"] 
 $S @@settings.row :is([class$="_desc"], [class$="_description"], [class$="_settingDescription"]) { font-size: 12px; line-height: 1.5; color: var(--rl-ink-3); }
 /* The version line has no control: no leader. */
 $S @@settings.row:not(:has(> :nth-child(2)))::after { display: none; }
-/* The shortcuts row button and the version text */
-$S @@settings.row [class~="rl:ui-shortcuts/Reference.button"] { height: 24px; padding: 0 9px; border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--rl-ink); font-size: 12px; font-weight: 600; }
-$S @@settings.row [class~="rl:ui-shortcuts/Reference.button"]:hover { background: var(--rl-ink); color: var(--rl-paper-2); }
+/* Both actions use the same row geometry. The info glyph must not inherit
+   the shared small button's 9px padding on each side of its 20px box. */
+$S @@settings.row :is([class~="rl:ui-shortcuts/Reference.button"],[class~="rl:deepseek-chat-import/ImportSessions.rowAction"]) {
+  height: 24px; padding: 0 9px; border-radius: 0; background: transparent; color: var(--rl-ink);
+  box-shadow: inset 0 0 0 1px var(--rl-ink); font: 600 12px/1 var(--rl-f-body);
+}
+$S @@settings.row :is([class~="rl:ui-shortcuts/Reference.button"],[class~="rl:deepseek-chat-import/ImportSessions.rowAction"]):is(:hover,:focus-visible) { background: var(--rl-ink); color: var(--rl-paper-2); }
+$S @@settings.row [class~="rl:deepseek-chat-import/ImportSessions.rowTitle"] { font: 500 14px/1.5 var(--rl-f-body); }
+$S @@settings.row [class~="rl:deepseek-chat-import/ImportSessions.rowDescription"] { font: 400 12px/1.5 var(--rl-f-body); color: var(--rl-ink-3); }
+$S @@settings.row @@btn[class~="rl:ui-action-cards/SettingsRow.infoButton"] { width: 22px; height: 22px; padding: 0; color: var(--rl-ink-2); }
+$S @@settings.row @@btn[class~="rl:ui-action-cards/SettingsRow.infoButton"] svg { width: 13px; height: 13px; flex: none; }
+$S @@settings.row @@btn[class~="rl:ui-action-cards/SettingsRow.infoButton"]:is(:hover,:focus-visible) { color: var(--rl-paper-2); background: var(--rl-ink); }
 /* Font size: the group wraps one row; the row inside carries the leader. */
 $S @@settings.row:has(> [class~="rl:ui-theme/FontSizeRow.row"]) { display: block; padding-right: 0; }
 $S @@settings.row > [class~="rl:ui-theme/FontSizeRow.row"]:first-child { max-width: none; }

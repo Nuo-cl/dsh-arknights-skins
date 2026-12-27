@@ -326,6 +326,8 @@ $S @@hover.anchor:has(> @@workspace.sessionRow):hover::after {
 }
 @keyframes rl-crop-in { from { opacity: 0; transform: scale(1.06) } }
 $S @@workspace.pin { color: var(--rl-ink-3); }
+/* Preserve tooltip dimensions for the host's ResizeObserver when the portal is reused. */
+$S > [role="tooltip"][data-rl-orphan-pin] { visibility: hidden !important; }
 $S @@workspace.overflow { padding-left: 34px; font: 700 8.5px/1 var(--rl-f-ui); letter-spacing: .1em; color: var(--rl-ink-3); }
 
 /* Status dots are squares: running = lime blink, waiting = orange, unread = ink. */
@@ -406,27 +408,49 @@ $S .rl-sbx-cursor.moving::after { transform: none; }
 $S @@shell.frame[data-sidebar-collapsed] > .rl-sbx,
 $S .rl-sbx.off { display: none; }
 
-/* ── Collapsed rail (web; on the Windows desktop the rail is replaced by two caption buttons) ──
-   The rail keeps DSH's own geometry; only the RHINE treatment of each control stays. */
+/* Collapsed rail. All seats share one centre line, including the separate
+   workspace search wrapper. Keep each native button and its tooltip. */
+$S @@sidebar.collapsed { --rl-seat: 36px; --rl-step: 12px; }
 $S @@sidebar.collapsed @@sidebar.logoRow { height: 36px; padding: 0; margin: 18px 0 12px; justify-content: center; }
-$S @@sidebar.collapsed @@sidebar.newSession { width: 36px; height: 36px; margin: 0 auto 12px; padding: 0; justify-content: center; }
+$S @@sidebar.collapsed [class~="rl:ui-sidebar/SidebarRoot.newSessionRow"] { margin: 0 0 var(--rl-step); align-items: center; }
+$S @@sidebar.collapsed @@sidebar.newSession {
+  width: var(--rl-seat); height: var(--rl-seat); margin: 0 auto; padding: 0; justify-content: center; box-shadow: none;
+}
 $S @@sidebar.collapsed @@sidebar.newSession::before { clip-path: inset(0 100% 0 0); }
 $S @@sidebar.collapsed @@sidebar.newSession:hover::before { clip-path: inset(0); }
 $S @@sidebar.collapsed @@sidebar.newSessionContent > svg { position: static; color: var(--rl-ink); }
 $S @@sidebar.collapsed @@sidebar.newSession:hover @@sidebar.newSessionContent > svg { color: var(--rl-paper-2); }
 $S @@sidebar.collapsed @@sidebar.newSessionShortcut { display: none; }
-$S @@sidebar.collapsed @@sidebar.panelList { padding: 0; align-items: center; gap: 12px; }
-$S @@sidebar.collapsed @@sidebar.panelRow { width: 36px; height: 36px; justify-content: center; }
+$S @@sidebar.collapsed [class~="rl:ui-sidebar/SidebarRoot.scrollArea"] {
+  overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain;
+}
+$S @@sidebar.collapsed @@sidebar.panelList { padding: 0; margin: 0 0 var(--rl-step); align-items: center; gap: var(--rl-step); }
+$S @@sidebar.collapsed @@sidebar.panelRow { width: var(--rl-seat); height: var(--rl-seat); gap: 0; justify-content: center; }
 $S @@sidebar.collapsed @@sidebar.panelRow::after { display: none; }
-$S @@sidebar.collapsed @@sidebar.panelGlyph { width: 16px; height: 16px; background: none; }
-$S @@sidebar.collapsed @@sidebar.panelRow[aria-current="page"] { box-shadow: inset 3px 0 0 var(--rl-ink); }
-$S @@sidebar.collapsed @@workspace.header { padding: 0; justify-content: center; }
+$S @@sidebar.collapsed @@sidebar.panelRow @@sidebar.panelGlyph {
+  display: grid; place-items: center; width: 18px; height: 18px; margin: 0; background: none; color: inherit;
+}
+$S @@sidebar.collapsed @@sidebar.panelRow[aria-current="page"] { box-shadow: inset 3px 0 0 var(--rl-lime); background: var(--rl-ink) !important; color: var(--rl-paper-2); }
+$S @@sidebar.collapsed @@sidebar.panelRow:is(:hover,[aria-expanded="true"]) { background: var(--rl-ink) !important; color: var(--rl-paper-2); }
+$S @@sidebar.collapsed @@sidebar.regionArea { flex: none; }
+$S @@sidebar.collapsed @@workspace.rail { width: var(--rl-seat); align-self: center; }
+$S @@sidebar.collapsed @@workspace.header { padding: 0; gap: 0; margin: 0 0 var(--rl-step); justify-content: center; }
 $S @@sidebar.collapsed @@workspace.header::before { display: none; }
-$S @@sidebar.collapsed :is(@@sidebar.iconButton, @@workspace.iconButton, @@workspace.searchButton) { width: 36px; height: 36px; }
+$S @@sidebar.collapsed @@workspace.search {
+  width: var(--rl-seat); height: var(--rl-seat); margin: 0 auto; padding: 0; border: none; border-radius: 0; justify-content: center;
+}
+$S @@sidebar.collapsed :is(@@sidebar.iconButton, @@workspace.iconButton, @@workspace.searchButton) {
+  width: var(--rl-seat); height: var(--rl-seat); padding: 0; justify-content: center;
+}
+$S @@sidebar.collapsed :is(@@workspace.iconButton, @@workspace.searchButton) svg { width: 16px; height: 16px; }
+$S @@sidebar.collapsed :is(@@sidebar.panelRow, @@sidebar.newSession, @@workspace.iconButton, @@workspace.searchButton):focus-visible {
+  outline: 2px solid currentColor; outline-offset: -3px;
+}
 $S @@sidebar.collapsed @@sidebar.footer { padding: 6px 10px; }
 $S @@sidebar.collapsed @@sidebar.footer::before { left: 10px; right: 10px; }
-$S @@sidebar.collapsed @@sidebar.panelRow[aria-current="page"] @@sidebar.panelGlyph { width: 16px; height: 16px; margin: 0; background: none; }
+$S @@sidebar.collapsed @@account.trigger { justify-content: center; padding: 4px; gap: 0; }
 $S @@sidebar.collapsed :is(@@sidebar.newSessionMask, @@sidebar.newSessionContent) { width: 100%; justify-content: center; }
+@media (max-height: 530px) { $S @@sidebar.collapsed { --rl-step: 6px; } }
 
 /* ── Windows desktop: DSH paints a 40px caption strip above the frame with --dsw-specific-sidebar-fill
    (paper here). The collapse toggle lives in the strip (fixed, left 12) and the app menu starts at 48;
@@ -442,9 +466,42 @@ html[data-windows-titlebar] $S @@sidebar.root:not(@@sidebar.collapsed) @@sidebar
 html[data-windows-titlebar] $S @@sidebar.root:not(@@sidebar.collapsed) @@sidebar.brand { padding-left: 0; }
 html[data-windows-titlebar] $S @@sidebar.root:not(@@sidebar.collapsed) @@sidebar.newSession { margin: 4px 14px 14px 20px; }
 html[data-windows-titlebar] $S @@sidebar.toggle { position: fixed; left: 12px; top: 8px; z-index: 30; }
-/* Collapsed: two 28px outlined caption buttons in the strip (design .rls-caps). */
+/* Without the rail DSH keeps both controls in the title bar. */
 html[data-windows-titlebar] $S @@sidebar.collapsed :is(@@sidebar.toggle, @@sidebar.newSession) {
-  width: 28px; height: 28px; top: 6px; margin: 0; padding: 0; box-shadow: inset 0 0 0 1px var(--rl-ink); color: var(--rl-ink);
+  width: 28px; height: 28px; top: 6px; margin: 0; padding: 0; box-shadow: none; color: var(--rl-ink);
 }
-html[data-windows-titlebar] $S @@sidebar.collapsed @@sidebar.newSession::before { clip-path: inset(0 100% 0 0); }
-html[data-windows-titlebar] $S @@sidebar.collapsed @@sidebar.newSession:hover::before { clip-path: inset(0); }
+html[data-windows-titlebar] $S @@sidebar.collapsed @@sidebar.newSession { position: fixed; left: 48px; }
+html[data-windows-titlebar] $S @@sidebar.collapsed @@sidebar.logoRow { height: 0; margin: 0; }
+/* A translated ancestor would temporarily move the fixed caption control. */
+html[data-windows-titlebar] $S @@sidebar.root @@sidebar.logoRow { animation: none; }
+
+/* On Windows the host keeps the native rail mounted inside a zero-width
+   grid track. Give its column a minimum width and reserve the same space
+   inside the centre track. The right-hand track and drag handle stay native. */
+html[data-windows-titlebar]:has(> $S[data-rl-keep-rail]) { --dsh-windows-menu-start: 48px; }
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@shell.frame[data-sidebar-collapsed]:not([data-sidebar-drawer]):has(@@sidebar.collapsed) {
+  --rl-rail-width: 56px;
+}
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@shell.sidebarCol { min-width: var(--rl-rail-width, 0px); }
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@shell.centerCol { margin-inline-start: var(--rl-rail-width, 0px); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-windows-titlebar] $S[data-rl-keep-rail]:not([data-rl-still]) @@shell.frame[data-animating]:not([data-dragging],[data-rightbar-instant],[data-rightbar-fullscreen]) > @@shell.centerCol {
+    transition: margin-inline-start var(--ds-transition-duration-slow) var(--ds-ease-in-out);
+  }
+}
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@sidebar.collapsed { width: var(--rl-rail-width); padding-block-start: 12px; }
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@sidebar.collapsed @@sidebar.toggle { left: 14px; }
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@sidebar.collapsed :is(@@sidebar.panelList, @@sidebar.regionArea, @@sidebar.footer) { display: flex; }
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@sidebar.collapsed @@sidebar.newSession {
+  position: relative; inset: auto; width: var(--rl-seat); height: var(--rl-seat); margin: 0 auto; z-index: 0;
+  anchor-name: --rl-rail-new;
+}
+html[data-windows-titlebar] $S[data-rl-keep-rail] @@sidebar.collapsed @@sidebar.newSessionContent > svg { width: 18px; height: 18px; }
+/* Windows still requests a bottom caption tip for this button. Follow
+   its new seat so the bubble never covers the first navigation icon. */
+@supports (top: anchor(center)) {
+  html[data-windows-titlebar] $S[data-rl-keep-rail] @@sidebar.collapsed @@sidebar.newSession + [role="tooltip"] {
+    position-anchor: --rl-rail-new; left: calc(anchor(right) + 10px) !important;
+    top: anchor(center) !important; transform: translateY(-50%);
+  }
+}

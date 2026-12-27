@@ -71,6 +71,11 @@ $S @@plugins.workspace [data-mine-group] [class$="_entryRow"] [class$="_label"] 
   white-space: normal; text-wrap: balance; overflow-wrap: anywhere; line-height: 1.45;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
 }
+/* Prefer a break between the product name and subtitle in Chinese titles. */
+$S @@plugins.workspace [data-mine-group="installed"] [class$="_entryRow"] [class$="_label"]:lang(zh),
+$S @@plugins.info > [class$="_hero"] [class$="_headingRow"] h3:lang(zh) {
+  word-break: keep-all; overflow-wrap: anywhere;
+}
 $S @@plugins.workspace [data-mine-group] [class$="_entryRow"] > button {
   transition: box-shadow var(--rl-t-fast) var(--rl-ease), background-color var(--rl-t-fast) var(--rl-ease);
 }
@@ -80,7 +85,7 @@ $S @@plugins.workspace [data-mine-group] [class$="_entryRow"] > button {
   }
 }
 $S @@plugins.workspace [data-mine-group] [data-selected] > button[aria-current="page"] {
-  color: var(--rl-paper-2); background: var(--rl-ink); box-shadow: inset 3px 0 var(--rl-lime); font-weight: 600;
+  color: var(--rl-paper-2); background: var(--rl-ink); box-shadow: none; font-weight: 600;
 }
 $S @@plugins.workspace [data-mine-group] [data-selected] button[aria-current] [class$="_label"],
 $S @@plugins.workspace [data-mine-group] [data-selected] button[aria-current] > svg { color: inherit; }
@@ -130,7 +135,7 @@ $S @@plugins.info > [class$="_hero"] {
   padding: 22px 24px; border-block-start: 3px solid var(--rl-ink); box-shadow: 0 1px 0 var(--rl-ink-5), 0 8px 16px -12px rgba(0,0,0,.29);
 }
 $S @@plugins.info > [class$="_hero"]::before {
-  content: ''; position: absolute; top: -3px; right: 0; width: 52px; height: 3px; background: var(--rl-lime);
+  content: ''; position: absolute; top: -3px; right: 0; width: 52px; height: 3px; background: var(--rl-ink-4);
 }
 $S @@plugins.info > [class$="_hero"] > [class$="_identity"] {
   display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 16px; align-items: center;
@@ -171,7 +176,7 @@ $S @@plugins.info [data-plugin-rows] h4::before { content: ''; width: 12px; heig
 $S @@plugins.info [data-plugin-rows] ul { box-shadow: 0 -1px var(--rl-ink-5); }
 $S @@plugins.info [class$="_versionTag"] { color: var(--rl-ink-2); background: var(--rl-paper); font-size: 10px; }
 $S @@plugins.info [data-plugin-versions] dt { color: var(--rl-ink-3); font-weight: 500; }
-$S @@plugins.info [data-plugin-row] [class$="_rowState"] { font: 600 12px/1.4 var(--rl-f-body); }
+$S @@plugins.info [data-plugin-row] [class$="_rowState"] { font: 500 12px/1.5 var(--rl-f-body); color: var(--rl-ink-2); }
 $S @@plugins.info [data-plugin-row] [class$="_rowId"] { font-weight: 600; }
 $S @@plugins.info [data-plugin-row] [class$="_rowMain"] { gap: 4px; }
 $S @@plugins.info [data-plugin-row] { padding: 12px; background: var(--rl-sheet); border-block-end: 1px solid var(--rl-ink-5); }
@@ -202,8 +207,21 @@ $S section[class$="_auxiliary"] [class$="_auxiliaryRow"] button[class$="_prefere
 /* Leave a full line for each directory name on phone layouts. */
 @media (max-width: 480px) {
   $S [data-project-folder] { flex-wrap: wrap; padding-block: 6px; gap: 6px 8px; }
-  $S [data-project-folder] [class$="_folder"] { flex: 1 1 calc(100% - 42px); }
+  $S [data-project-folder] [class$="_folder"] { flex: 1 1 calc(100% - 42px); flex-direction: column; }
+  $S [data-project-folder] [class$="_folder"] > span { flex: none; max-width: 100%; }
+  $S [data-project-folder] [class$="_folderParent"] { font-size: 11px; line-height: 16px; }
+  $S [data-project-folder] [class$="_folderParent"]::before { content: none; }
+  $S [data-project-folder]:only-child [class$="_folder"] { flex-basis: 0; }
   $S [data-project-folder] [class$="_removeFolder"] { margin-inline-start: auto; }
+}
+/* The sliding highlight uses equal-width cells. Balance the three auth
+   options even when a translated label would set a larger min-content size. */
+@media (max-width: 420px) {
+  $S @@modal.dialog @@segment[class$="_segments"] { max-width: 100%; grid-auto-columns: minmax(0, 1fr); }
+  $S @@modal.dialog @@segment[class$="_segments"] @@segment.tab {
+    min-width: 0; padding-inline: 4px; font-size: 12px; white-space: normal;
+    height: auto; min-height: 28px; line-height: 1.25; overflow-wrap: anywhere;
+  }
 }
 $S [data-project-folder] [class$="_mainTag"] { color: var(--rl-paper-2); background: var(--rl-ink); font-weight: 600; padding-inline: 5px; white-space: nowrap; }
 $S [data-project-folder] [class$="_folderName"] { font-weight: 600; }

@@ -1,0 +1,148 @@
+/* DSH 0.4 plugin manager. Selection belongs to the entry, enablement to
+   the package, and the phase to each component. No extra click targets. */
+$S @@plugins.workspace [data-mine-group] [data-plugin-status][data-enabled] [class$="_entryTitle"] {
+  justify-content: space-between; gap: 4px;
+}
+$S @@plugins.workspace [data-mine-group] [data-plugin-status][data-enabled="false"]:not([data-selected]) [class$="_label"] { color: var(--rl-ink-2); }
+$S @@plugins.workspace [data-mine-group] [data-plugin-status][data-selected] [data-muted="true"] { opacity: .87; }
+/* Move the native update notification to the icon corner. It keeps its
+   accessible name but takes no space from the right-aligned state. */
+$S @@plugins.workspace [data-mine-group] [data-plugin-status] > button:has(> [class$="_updateDot"]) { position: relative; }
+$S @@plugins.workspace [data-mine-group] [data-plugin-status] > button > [class$="_updateDot"] {
+  position: absolute; inset-inline-start: calc(1px + var(--mine-entry-icon-size, 24px));
+  top: calc(50% - var(--mine-entry-icon-size, 24px) / 2 - 1px);
+  width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+  color: var(--rl-ink); box-shadow: 0 0 0 1.5px var(--rl-sheet); pointer-events: none;
+}
+$S @@plugins.workspace [data-mine-group] [data-plugin-status] > button[aria-current] > [class$="_updateDot"] {
+  color: var(--rl-paper-2); box-shadow: 0 0 0 1.5px var(--rl-ink);
+}
+$S @@plugins.workspace [data-mine-group] [data-plugin-status][data-enabled] [class$="_entryTitle"]::after {
+  content: 'OFF' / ''; flex: none; box-sizing: border-box; width: 36px; height: 14px;
+  margin-inline-end: 2px; padding-inline-end: 13px; text-align: end;
+  font: 700 9px/14px var(--rl-f-ui); letter-spacing: .06em; color: var(--rl-ink-3);
+  background: linear-gradient(currentColor 0 0) right center / 7px 1px no-repeat;
+}
+$S @@plugins.workspace [data-mine-group] [data-plugin-status][data-enabled="true"] [class$="_entryTitle"]::after {
+  content: 'ON' / ''; color: inherit;
+  background: linear-gradient(var(--rl-lime) 0 0) right 1px center / 6px 6px no-repeat,
+    linear-gradient(#171814 0 0) right center / 8px 8px no-repeat;
+}
+$S @@plugins.workspace [data-mine-group] [data-plugin-status][data-selected] [class$="_entryTitle"]::after { color: inherit; }
+$S @@plugins.workspace [data-mine-group] [data-enabled]:is([data-plugin-status="problem"],[data-plugin-status="not-running"]) [class$="_entryTitle"]::after {
+  content: '!' / ''; width: 15px; height: 15px; padding: 0; color: #141311; background: var(--rl-orange);
+  font: 800 11px/15px var(--rl-f-ui); text-align: center;
+}
+
+/* The only package switch sits immediately after DSH's live announcement.
+   Keep the host button, its aria-label, checked state, disabled reason and
+   event handlers. Other locales keep the host's translated action. */
+$S [data-plugin-panel] [data-plugin-detail] {
+  --rl-master-label: 'Plugin'; --rl-master-on: 'Enabled'; --rl-master-off: 'Disabled';
+  --rl-master-busy: 'Applying'; --rl-master-indent: 55px; --rl-master-width: 104px;
+  --rl-on-bed: var(--rl-ink); --rl-on-text: var(--rl-paper-2); --rl-on-edge: var(--rl-ink);
+}
+$D [data-plugin-panel] [data-plugin-detail] {
+  --rl-on-bed: #111210; --rl-on-text: #f4f3ee; --rl-on-edge: #94978d;
+}
+$S [data-plugin-panel] [data-plugin-detail]:lang(zh) {
+  --rl-master-label: '插件总开关'; --rl-master-on: '已启用'; --rl-master-off: '未启用';
+  --rl-master-busy: '应用中'; --rl-master-indent: 77px; --rl-master-width: 94px;
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"]:is(:lang(zh),:lang(en)) {
+  position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center;
+  overflow: visible; width: var(--rl-master-width); height: 36px; padding: 0; gap: 0;
+  margin-inline-start: var(--rl-master-indent); border: 0; font-size: 0;
+  --rl-bed: var(--rl-sheet); --rl-text: var(--rl-ink-2); --rl-edge: var(--rl-ink-3);
+  --rl-slider: var(--rl-ink-3); --rl-pos: 7px;
+  color: var(--rl-text);
+  background: linear-gradient(var(--rl-slider) 0 0) var(--rl-pos) center / 20px 20px no-repeat var(--rl-bed);
+  box-shadow: inset 0 0 0 1px var(--rl-edge);
+  transition: background-position var(--rl-t-fast) var(--rl-snap);
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"][aria-checked="true"] {
+  --rl-bed: var(--rl-on-bed); --rl-text: var(--rl-on-text); --rl-edge: var(--rl-on-edge);
+  --rl-pos: calc(100% - 7px); --rl-slider: var(--rl-package-signal, var(--rl-lime));
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"]:is(:lang(zh),:lang(en))::before {
+  content: var(--rl-master-label) / ''; position: absolute; inset: 0 auto 0 calc(-1 * var(--rl-master-indent));
+  display: flex; align-items: center; font: 600 13px/1.3 var(--rl-f-body); white-space: nowrap; pointer-events: none;
+  z-index: auto; color: var(--rl-ink); background: none; transform: none;
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"]:is(:lang(zh),:lang(en))::after {
+  content: var(--rl-master-off) / ''; display: grid; place-items: center; position: absolute;
+  inset: 0 0 0 27px; width: auto; height: auto; border: 0; margin: 0; opacity: 1; transform: none;
+  white-space: nowrap; color: inherit; font: 600 13px/1 var(--rl-f-body);
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"][aria-checked="true"]:is(:lang(zh),:lang(en))::after {
+  content: var(--rl-master-on) / ''; inset: 0 27px 0 0;
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"]:is(:lang(zh),:lang(en)) > [class$="_icon"] { display: none; }
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"]:is(:lang(zh),:lang(en)):disabled {
+  --rl-slider: var(--rl-ink-4); --rl-text: var(--rl-ink-3); --rl-bed: var(--rl-paper-2); --rl-edge: var(--rl-ink-4);
+  cursor: not-allowed;
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"][aria-busy="true"]:is(:lang(zh),:lang(en)) {
+  --rl-slider: transparent; --rl-text: var(--rl-ink-2); cursor: progress;
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > [class$="_progressAnnouncement"] + button[role="switch"][aria-busy="true"]:is(:lang(zh),:lang(en))::after {
+  content: var(--rl-master-busy) / ''; inset: 0;
+}
+$S @@plugins.info[data-plugin-detail] [class$="_actions"] > button[role="switch"]:is(:focus-visible,:enabled:hover),
+$S @@plugins.info [data-plugin-row] @@switch:is(:focus-visible,:enabled:hover) {
+  outline: 1px solid var(--rl-ink); outline-offset: 2px;
+}
+@container (width < 240px) {
+  $S @@plugins.info[data-plugin-detail] [class$="_actions"] { --rl-master-indent: 0px; --rl-master-label: ''; }
+}
+
+/* Component controls retain native phase text, waiting and loading marks.
+   The visible slider is smaller than its pointer target. */
+$S @@plugins.info [data-plugin-row] @@switch {
+  position: relative; flex: none; width: 36px; height: 20px; box-shadow: inset 0 0 0 1px var(--rl-ink-3);
+}
+$S @@plugins.info [data-plugin-row] @@switch:enabled[aria-checked="true"] {
+  background: var(--rl-on-bed, var(--rl-ink)); box-shadow: inset 0 0 0 1px var(--rl-on-edge, var(--rl-ink));
+}
+$S @@plugins.info [data-plugin-row] @@switch::before { content: none; }
+$S @@plugins.info [data-plugin-row] @@switch::after { content: ''; position: absolute; inset: -6px -3px; }
+$S @@plugins.info [data-plugin-row] @@switch @@switch.thumb { width: 12px; height: 12px; }
+$S @@plugins.info [data-plugin-row] @@switch[aria-checked="true"] @@switch.thumb { transform: translateX(16px); }
+$S @@plugins.info [data-plugin-row] @@switch:enabled[aria-checked="false"] @@switch.thumb { background: var(--rl-ink-3); }
+$S @@plugins.info [data-plugin-row] @@switch:disabled { opacity: .65; cursor: not-allowed; }
+$S @@plugins.info [data-plugin-row] [class$="_rowState"] [data-state="done"],
+$S @@plugins.info [data-plugin-row][data-state="off"] [class$="_rowState"] [data-state="idle"] { display: none; }
+$S @@plugins.info [data-plugin-row][data-state="off"] [class$="_rowState"] { color: var(--rl-ink-3); }
+@container (width >= 520px) {
+  $S @@plugins.info [data-plugin-row] [class$="_rowLine"]:not(:has(> [role="switch"])) [class$="_rowState"] { margin-inline-end: 52px; }
+}
+
+/* Enabled and healthy are independent. Keep DSH's original diagnosis and
+   the actual switch position even if this package is not running. */
+$S @@plugins.info[data-plugin-detail] > [class$="_hero"]:has(:where([class$="_actions"] > button[role="switch"][aria-checked="true"]:not([aria-busy="true"]))) {
+  --rl-package-signal: var(--rl-lime);
+}
+$S @@plugins.info[data-plugin-detail]:has([data-plugin-row][data-state="failed"],[data-plugin-runtime-error],[class$="_statusTag"][data-tone="danger"],[data-package-error]) > [class$="_hero"] {
+  --rl-package-signal: var(--rl-orange); --rl-package-stripe: 76px;
+}
+$S @@plugins.info[data-plugin-detail] > [class$="_hero"]::before {
+  background: var(--rl-package-signal, var(--rl-ink-4)); width: var(--rl-package-stripe, 52px);
+}
+$S @@plugins.info[data-plugin-detail] [class$="_headingRow"] [class$="_statusTag"][data-tone="danger"] {
+  color: #19140c; background: var(--rl-orange); font-weight: 700; box-shadow: none; padding-inline: 6px;
+}
+$S @@plugins.info [data-plugin-row][data-state="failed"] {
+  background: color-mix(in srgb, var(--rl-orange) 7%, var(--rl-sheet)); box-shadow: inset 3px 0 var(--rl-orange);
+}
+$S @@plugins.info [data-plugin-row][data-state="failed"] @@switch:enabled[aria-checked="true"] @@switch.thumb { background: var(--rl-orange); }
+$S @@plugins.info [data-plugin-row][data-state="failed"] [class$="_rowState"],
+$S @@plugins.info [data-plugin-row] [data-plugin-runtime-error] { color: var(--rl-orange-ink); }
+$S @@plugins.info [data-plugin-row] [data-plugin-runtime-error] {
+  margin-block: 8px 0; padding: 6px 10px; background: var(--rl-white); font: 500 12px/1.6 var(--rl-f-body);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+@media (forced-colors: active) {
+  $S @@plugins.info [data-plugin-row] @@switch { outline: 1px solid ButtonText; }
+  $S @@plugins.info [data-plugin-row] @@switch @@switch.thumb { background: ButtonText; forced-color-adjust: none; }
+  $S @@plugins.info[data-plugin-detail] [class$="_actions"] > button[role="switch"] { outline: 1px solid ButtonText; }
+}

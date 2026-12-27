@@ -23,7 +23,7 @@ let CURRENT_SKIN = null
 const defineSkin = (patch) => Object.assign(SKIN_DEFS[CURRENT_SKIN], patch)
 
 /* ── Persisted state ─────────────────────────────────────────────────────
-   { active: 'rhine-lab' | null, decor, boot: 'on' | 'off', lap: idle ms per ∞ lap, still }.
+   { active: 'rhine-lab' | null, decor, boot: 'on' | 'off', lap: idle ms per ∞ lap, still, keepRail }.
    The host half's boot script reads the same key, so keep the shape flat. */
 function readJSON(key) {
   try {
@@ -42,7 +42,7 @@ function writeJSON(key, value) {
 }
 
 const LAPS = [16000, 12000, 8000]
-const DEFAULT_STATE = { active: SKIN_ID, decor: true, boot: 'on', lap: 12000, still: false }
+const DEFAULT_STATE = { active: SKIN_ID, decor: true, boot: 'on', lap: 12000, still: false, keepRail: true }
 function readState() {
   const raw = readJSON(STATE_KEY)
   const s = { ...DEFAULT_STATE }
@@ -53,6 +53,7 @@ function readState() {
     s.boot = raw.boot === 'off' ? 'off' : 'on'
     s.lap = LAPS.includes(raw.lap) ? raw.lap : DEFAULT_STATE.lap
     s.still = raw.still === true
+    s.keepRail = raw.keepRail !== false
   }
   return s
 }

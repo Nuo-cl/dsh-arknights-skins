@@ -49,7 +49,54 @@ function Lockup({ size = 19 }) {
 }
 slot('sidebar.brand.name', { priority: -10 }, () => h(Lockup, { size: 19 }))
 
-feature('sidebar', () => {
+/* A delayed workspace tooltip can outlive its hidden action strip. DSH may
+   reuse that portal on the next hover. Leave its node and positioning alone. */
+function watchPinTips(t) {
+  const portal = '[role="tooltip"][data-portal][data-align="end"]:not([data-pinned]):not([data-has-shortcut])'
+  const mark = 'data-rl-orphan-pin'
+  const tracked = new Map()
+  function check(tip) {
+    const text = tip.textContent.trim()
+    const name = text === t('actions.pin') ? 'menu.pinSession' : text === t('actions.unpin') ? 'menu.unpinSession' : null
+    if (!name || !tip.matches(portal)) {
+      tip.removeAttribute(mark)
+      return
+    }
+    const label = t(name)
+    const buttons = document.querySelectorAll(sel('workspace.sessionRow') + ' ' + sel('workspace.rowActions') + ' button:is(:hover,:focus-visible)')
+    const anchor = Array.from(buttons).find(b => b.getAttribute('aria-label') === label && b.getClientRects().length)
+    tip.toggleAttribute(mark, !anchor)
+    const observer = tracked.get(tip)
+    if (observer.anchor !== anchor) {
+      observer.size.disconnect()
+      observer.anchor = anchor
+      if (anchor) observer.size.observe(anchor)
+    }
+  }
+  function remove(tip) {
+    const record = tracked.get(tip)
+    record?.position.disconnect()
+    record?.size.disconnect()
+    tracked.delete(tip)
+    tip.removeAttribute(mark)
+  }
+  function sync() {
+    for (const tip of tracked.keys()) if (tip.parentElement !== document.body) remove(tip)
+    for (const tip of document.body.querySelectorAll(':scope > ' + portal)) {
+      if (tracked.has(tip)) continue
+      const text = tip.textContent.trim()
+      if (!text || (text !== t('actions.pin') && text !== t('actions.unpin'))) continue
+      const refresh = () => { if (tracked.has(tip)) check(tip) }
+      const position = new MutationObserver(refresh)
+      position.observe(tip, { attributes: true, attributeFilter: ['style', 'data-pinned', 'data-align'], childList: true, characterData: true, subtree: true })
+      tracked.set(tip, { position, size: new ResizeObserver(refresh) })
+      check(tip)
+    }
+  }
+  return { sync, dispose() { for (const tip of tracked.keys()) remove(tip) } }
+}
+
+feature('sidebar', ({ ctx }) => {
   let col = null
   let mo = null
   /* One overlay only: drop any left behind by an earlier copy of this module (a live reload). */
@@ -269,13 +316,16 @@ feature('sidebar', () => {
   }
 
   /* ── Hover card: tag it with the hovered session's file number. ── */
+  const pinTips = watchPinTips(ctx.locale.bind('workspace'))
   const bodyMo = new MutationObserver(() => {
+    pinTips.sync()
     const content = document.querySelector(sel('hover.content') + ':not([data-rl-fno])')
     if (!content || !col) return
     const row = col.querySelector(sel('workspace.sessionRow') + ':hover')
     content.dataset.rlFno = row?.dataset.rlFno ? ' · ' + row.dataset.rlFno : ''
   })
   bodyMo.observe(document.body, { childList: true })
+  pinTips.sync()
 
   attach()
   update()
@@ -290,6 +340,7 @@ feature('sidebar', () => {
     stateMo?.disconnect()
     shellMo?.disconnect()
     bodyMo.disconnect()
+    pinTips.dispose()
     if (queued) cancelAnimationFrame(queued)
     clearTimeout(scrollTimer)
     clearTimeout(railTimer)

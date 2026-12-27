@@ -16,6 +16,8 @@ const ZH = {
   bootPreview: '预览',
   decor: '装饰构件',
   decorDesc: '侧栏字标、首页标志与右下角落款',
+  keepRail: '收起侧栏时保留图标',
+  keepRailDesc: '在左侧保留新会话、插件、搜索等入口，关闭后恢复完全隐藏',
   still: '减弱动效',
   stillDesc: '默认跟随系统；开启后背景静止、转场改为直接切换',
   check: '选择器自检',
@@ -46,6 +48,8 @@ const EN = {
   bootPreview: 'Preview',
   decor: 'Decoration',
   decorDesc: 'Sidebar wordmark, home emblem and the corner signature',
+  keepRail: 'Keep icons when the sidebar is collapsed',
+  keepRailDesc: 'Keep New session, Plugins and Search on the left. Turn off to hide the sidebar completely.',
   still: 'Reduce motion',
   stillDesc: 'Follows the system by default; on = still background, direct transitions',
   check: 'Selector self-check',
@@ -133,6 +137,8 @@ function SettingsPage({ t, api }) {
       h(Switch, { on: s.boot !== 'off', label: t('boot'), onToggle: () => api.set({ boot: s.boot === 'off' ? 'on' : 'off' }) }),
     ),
     h(Row, { n: ++n, title: t('decor'), desc: t('decorDesc') }, h(Switch, { on: s.decor, label: t('decor'), onToggle: () => api.set({ decor: !s.decor }) })),
+    document.documentElement.hasAttribute('data-windows-titlebar') &&
+      h(Row, { n: ++n, title: t('keepRail'), desc: t('keepRailDesc') }, h(Switch, { on: s.keepRail, label: t('keepRail'), onToggle: () => api.set({ keepRail: !s.keepRail }) })),
     h(Row, { n: ++n, title: t('still'), desc: t('stillDesc') }, h(Switch, { on: s.still, label: t('still'), onToggle: () => api.set({ still: !s.still }) })),
     h(
       Row,

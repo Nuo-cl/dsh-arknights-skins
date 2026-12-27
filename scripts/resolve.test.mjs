@@ -232,3 +232,12 @@ test('build-time expansion splits subject lists and restores semantic placeholde
     'body[data-dsh-skin="x"] [class~="rl:a/B.root"]::after, body[data-dsh-skin="x"] [class~="rl:a/C.root"]::after { color: red }',
   )
 })
+
+test('reactivation restores the stylesheet even when the CSS module tokens are unchanged', () => {
+  const { resolver } = mount([modal('YND1Ca'), button('D8qCfW')])
+  const initial = resolver.cssForMount()
+  assert.match(initial, /\.YND1Ca_root/)
+  assert.equal(resolver.run().css, null)
+  assert.equal(resolver.cssForMount(), initial)
+  assert.equal(resolver.run().css, null)
+})

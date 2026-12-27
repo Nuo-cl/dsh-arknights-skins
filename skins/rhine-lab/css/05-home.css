@@ -48,8 +48,13 @@ $S @@hero.titleGroup {
 $S @@hero.badge { display: none; }
 
 /* Workspace + preset: centred, the canonical select with EN micro labels. */
-$S @@hero.workspaceRow { justify-content: center; gap: 12px; margin-top: 22px; padding: 0; animation: rl-rise .4s var(--rl-ease) .75s both; }
-$S @@hero.workspaceRow > [class~="rl:ui-conversation/ConversationRoot.heroOptions"] { position: absolute; right: 16px; margin: 0; }
+/* Release the transform when the entrance ends. DSH positions the worktree
+   help bubble in viewport coordinates inside this row. */
+$S @@hero.workspaceRow { justify-content: center; gap: 12px; margin-top: 22px; padding: 0; animation: rl-rise .4s var(--rl-ease) .75s backwards; }
+$S @@hero.workspaceRow > [class~="rl:ui-conversation/ConversationRoot.heroOptions"] { margin: 0; }
+/* Only reserve room for an option that actually renders. An empty slot
+   still has display:contents wrappers in the plugin host. */
+$S @@hero.workspaceRow > [class~="rl:ui-conversation/ConversationRoot.heroOptions"]:not(:has([data-slot-item] > *)) { position: absolute; right: 16px; }
 @keyframes rl-rise { from { opacity: 0; transform: translateY(6px) } }
 $S :is(@@hero.workspace, @@preset.seat) {
   position: relative; isolation: isolate; overflow: clip; height: 28px; gap: 8px; padding: 0 9px 0 0; border: 0; border-radius: 0;
@@ -71,13 +76,130 @@ $S [class~="rl:ui-conversation/HeroShell.workspaceLabel"]::before { content: 'WO
 $S [class~="rl:ui-agent-preset/AgentPresetSeat.seatLabel"]::before { content: 'PRESET'; }
 $S :is(@@hero.workspace, @@preset.seat):is(:hover, [aria-expanded="true"]) :is([class~="rl:ui-conversation/HeroShell.workspaceLabel"], [class~="rl:ui-agent-preset/AgentPresetSeat.seatLabel"])::before { color: var(--rl-ink-4); }
 
-/* This stack has an explicit width. Query the column, not the window, so a split view works too. */
+/* One Git option. Reserve space for the two selectors, then let the option
+   size to its contents. An empty slot wrapper may still be a flex item. */
+$S @@hero.workspaceRow:has([data-forge-worktree]) {
+  --rl-ws: 204px; --rl-choice: 170px; --rl-gap: 8px;
+  --rl-pair: calc(var(--rl-ws) + var(--rl-gap) + var(--rl-choice));
+  flex-wrap: wrap; gap: var(--rl-gap) 0; padding-inline: var(--dsh-composer-side-clearance, 16px);
+}
+$S @@hero.workspaceRow:has([data-forge-worktree]) @@hero.workspace {
+  box-sizing: border-box; width: var(--rl-ws); max-width: calc(100% - var(--rl-choice) - var(--rl-gap)); margin-inline-end: var(--rl-gap);
+}
+$S @@hero.workspaceRow:has([data-forge-worktree]) @@preset.seat { box-sizing: border-box; width: var(--rl-choice); }
+$S @@hero.workspaceRow > [class~="rl:ui-conversation/ConversationRoot.heroOptions"]:has([data-forge-worktree]) {
+  position: static; flex: 0 1 auto; max-width: calc(100% - var(--rl-pair) - var(--rl-gap));
+  margin-inline-start: var(--rl-gap); justify-content: center;
+}
+$S @@hero.workspaceRow [data-forge-worktree] {
+  display: inline-flex; flex-flow: row nowrap; flex: 0 1 auto; width: fit-content; max-width: 100%;
+  align-items: center; gap: 0;
+}
+/* CurrentBranchButton is a readout. Collapse it only alongside the native
+   toggle. A requested, blocked base is still useful even without a menu. */
+$S [data-forge-worktree] > [data-forge-current-branch]:has(~ label > input[type="checkbox"]) { display: none; }
+$S [data-forge-worktree] > :has(> [data-forge-base-branch]) { min-width: 0; flex: 0 1 auto; }
+$S [data-forge-worktree] :is([data-forge-base-branch],label) {
+  position: relative; isolation: isolate; overflow: clip; box-sizing: border-box;
+  max-width: 100%; min-width: 0; height: 28px; gap: 8px; padding: 0 9px 0 8px;
+  border: 0; border-radius: 0; background: transparent; color: var(--rl-ink);
+  box-shadow: inset 0 0 0 1px var(--rl-ink); font: 500 12.5px/1.35 var(--rl-f-body);
+  white-space: nowrap; transition: color var(--rl-t) var(--rl-ease);
+}
+$S [data-forge-worktree] [data-forge-base-branch] { --rl-cap: 8px; padding-inline-start: 16px; }
+$S [data-forge-worktree] :is([data-forge-base-branch],label)::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--rl-ink);
+  transform: translateX(calc(var(--rl-cap, 0px) - 100%)); transition: transform var(--rl-t) var(--rl-ease);
+}
+$S [data-forge-worktree] :is([data-forge-base-branch]:enabled:is(:hover,[aria-expanded="true"]),label:not([data-disabled]):hover) {
+  background: transparent; color: var(--rl-paper-2);
+}
+$S [data-forge-worktree] :is([data-forge-base-branch]:enabled:is(:hover,[aria-expanded="true"]),label:not([data-disabled]):hover)::after { transform: none; }
+$S [data-forge-base-branch] > svg { flex: none; width: 13px; height: 13px; color: inherit; }
+$S [data-forge-worktree] [data-forge-base-branch][aria-haspopup]::before {
+  content: ''; width: 13px; height: 13px; flex: none; background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.25'%3E%3Ccircle cx='4' cy='3' r='1.85'/%3E%3Ccircle cx='12' cy='3' r='1.85'/%3E%3Ccircle cx='4' cy='13' r='1.85'/%3E%3Cpath d='M4 5v6m0 0c0-5 8-1 8-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+$S [data-forge-worktree] > label:lang(zh):has(input:not(:checked))::before,
+$S [data-forge-base-branch] > span:first-of-type::before {
+  content: 'WORKTREE' / ''; font: 700 8px/1 var(--rl-f-ui); letter-spacing: .08em; color: inherit; opacity: .7;
+}
+$S [data-forge-base-branch] > span:first-of-type::before { margin-inline-end: 8px; }
+/* Keep the micro label out of the name's share. Short refs give their
+   unused space to the other, including when the base is the longer one. */
+$S [data-forge-base-branch][aria-haspopup]:has(> span + span) {
+  display: grid; grid-template-columns: 13px minmax(var(--rl-ref-key, 62px), auto) minmax(0, auto) 13px; text-align: start;
+}
+$S [data-forge-base-branch] > span {
+  flex: 0 1 auto; color: inherit; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+}
+$S [data-forge-base-branch] > span + span {
+  display: block; margin-inline-start: -3px; font-size: 11px; opacity: .8;
+}
+/* A self scroll timeline is inactive when the entire string fits. Both
+   frames are identical: no movement, just a soft edge on clipped names. */
+@supports (animation-timeline: scroll(self inline)) {
+  $S [data-forge-base-branch] > span {
+    animation: rl-ref-edge 1s linear both; animation-timeline: scroll(self inline);
+  }
+  @keyframes rl-ref-edge {
+    from, to { text-overflow: clip; mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); }
+  }
+}
+
+/* The native checkbox is always the action. Once requested it becomes
+   a flush cancel target, retaining the accessible label and Space key. */
+$S [data-forge-worktree] > label input[type="checkbox"] {
+  appearance: none; flex: none; order: -1; margin: 0; padding: 0; width: 13px; height: 13px;
+  display: grid; place-items: center; color: inherit; border: 1px solid currentColor; border-radius: 0; background: transparent;
+}
+$S [data-forge-worktree] > label input[type="checkbox"]::before {
+  content: ''; width: 7px; height: 7px; background: currentColor;
+  clip-path: polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);
+}
+$S [data-forge-worktree] > label:has(input:checked) {
+  flex: 0 0 28px; justify-content: center; padding: 0; gap: 0; font-size: 0;
+  box-shadow: inset -1px 0 var(--rl-ink), inset 0 1px var(--rl-ink), inset 0 -1px var(--rl-ink);
+}
+$S [data-forge-worktree] > label input[type="checkbox"]:checked { border: 0; }
+$S [data-forge-worktree] > label input[type="checkbox"]:checked::before {
+  width: 12px; height: 12px; transform: rotate(45deg);
+  clip-path: polygon(44% 0,56% 0,56% 44%,100% 44%,100% 56%,56% 56%,56% 100%,44% 100%,44% 56%,0 56%,0 44%,44% 44%);
+}
+$S [data-forge-worktree]:has([aria-haspopup]) > label:has(input:checked:enabled) + [role="tooltip"]:is(:lang(zh),:lang(en)) > span {
+  display: none;
+}
+$S [data-forge-worktree]:has([aria-haspopup]) > label:has(input:checked:enabled) + [role="tooltip"]:is(:lang(zh),:lang(en))::after {
+  content: var(--rl-cancel-tree, "Cancel worktree request");
+}
+$S [data-forge-worktree]:lang(zh) { --rl-cancel-tree: "取消新建工作树"; }
+$S [data-forge-worktree] :is([data-forge-base-branch]:focus-visible,label:has(input:focus-visible)) {
+  outline: 2px solid var(--rl-ink); outline-offset: 2px;
+}
+$S [data-forge-worktree] :is([data-forge-base-branch]:disabled,label[data-disabled]) { opacity: .58; }
+@media (forced-colors: active) {
+  $S [data-forge-worktree] > label input[type="checkbox"] { appearance: auto; }
+  $S [data-forge-worktree] > label input[type="checkbox"]::before { content: none; }
+  $S [data-forge-worktree] :is([data-forge-base-branch],label) { outline: 1px solid ButtonText; outline-offset: -1px; }
+}
+
+/* Query the composer column, including when a side panel is open. */
 $S [class~="rl:ui-conversation/ConversationRoot.composerHero"] { container: rl-home / inline-size; }
+@container rl-home (width <= 480px) or (640px < width < 790px) {
+  $S [data-forge-base-branch] { --rl-ref-key: 0px; }
+  $S [data-forge-base-branch]:has(> span + span) > span:first-of-type::before { display: none; }
+}
+@container rl-home (max-width: 640px) {
+  $S @@hero.workspaceRow > [class~="rl:ui-conversation/ConversationRoot.heroOptions"]:has([data-forge-worktree]) { flex-basis: 100%; max-width: 100%; margin-inline-start: 0; }
+}
 @container rl-home (max-width: 480px) {
   $S @@hero.workspaceRow { gap: 8px; padding-inline: var(--dsh-composer-side-clearance, 16px); }
   $S @@hero.workspaceRow :is([class~="rl:ui-conversation/HeroShell.workspaceLabel"], [class~="rl:ui-agent-preset/AgentPresetSeat.seatLabel"])::before { display: none; }
   $S @@hero.workspace { min-width: 0; max-width: 50%; }
   $S @@preset.seat { min-width: 0; }
+  $S @@hero.workspaceRow:has([data-forge-worktree]) { --rl-ws: 158px; --rl-choice: 124px; }
+  $S [data-forge-base-branch] > span:first-of-type::before,
+  $S [data-forge-worktree] > label:lang(zh)::before { display: none; }
 }
 
 /* The home composer: a step greyer than the session one, and it opens after the title. */
