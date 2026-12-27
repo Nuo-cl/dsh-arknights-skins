@@ -5,16 +5,34 @@
   </picture>
 </p>
 
-<p align="center">
-  Arknights faction skins for the DeepSeek Harness (DSH) desktop app and web UI.<br>
-  Included so far: <b>Rhine Lab · RHINE OS</b>
-</p>
+<h1 align="center">Arknights Skins for DeepSeek Harness</h1>
 
 <p align="center">
-  <a href="README.md">中文</a> | English
+  Current theme　<b>Rhine Lab · RHINE OS</b><br>
+  <a href="README.md">中文</a>　·　English　·　<a href="#preview">Preview</a>　·　<a href="#install">Install and update</a>　·　<a href="https://www.npmjs.com/package/dsh-arknights-skins">npm</a>
 </p>
+
+Arknights Skins brings faction-inspired themes to the **DeepSeek Harness (DSH) desktop app and web client**. RHINE OS uses warm grey paper, drafting grids, black panels and lime accents throughout the interface. Each page has its own layout, controls and motion designed around the task at hand.
+
+Send your first message and the tiled 3D ∞ settles into the conversation background. Frosted cards group workspaces in the sidebar, while file numbers and numbered messages help you navigate long conversations. Tool calls, approval cards, the right panel, automations, plugin management and settings each have their own typography and status cues. The theme follows DSH's light and dark modes, preserves familiar controls and supports reduced motion.
 
 > Unofficial, non-commercial Arknights fan work. No affiliation with Hypergryph or DeepSeek. Original code is MIT-licensed. Fonts use SIL OFL 1.1. Game names, marks and fan material are excluded from the MIT grant. See [NOTICE.md](NOTICE.md).
+
+## What's new in 0.4.0
+
+- **DSH 0.4 compatibility.** The theme now loads on `0.4.0-rc.1` and keeps the earlier 0.3 layouts. Runtime component matching can usually handle changes to CSS class hashes without a skin update.
+- **A compact Windows sidebar.** Collapsing the sidebar leaves a 56 px icon rail for New session, Search and Plugins. To hide it completely, turn off **Settings → Theme Skins → Keep icons when the sidebar is collapsed**.
+- **Clearer plugin controls.** The list shows ON or OFF. The detail page separates the main switch from individual component switches. Orange indicators flag errors and plugins that failed to start, with the original DSH diagnostics intact.
+- **New sessions and settings.** The worktree control shows the base branch once selected and fades long names at the edge. This release also fixes misplaced shortcut and pin tooltips and restores styles when you re-enable the skin.
+
+Thanks to [@ADkun](https://github.com/ADkun) for the selector refactor, self-checks and performance improvements ([#1](https://github.com/Nuo-cl/dsh-arknights-skins/pull/1)), and to [@ScottishKnives](https://github.com/ScottishKnives) for the rc.1 compatibility fix and macOS desktop loading checks ([#2](https://github.com/Nuo-cl/dsh-arknights-skins/pull/2)). [Full changelog](CHANGELOG.md)
+
+## Roadmap
+
+- **DSH compatibility.** Keep pace with new releases and check light and dark modes, split views and common interactions.
+- **Built-in pages.** Refine form layout, status feedback and narrow-window behavior in the plugin manager and configuration pages.
+- **Third-party plugins.** Explore detecting common forms, lists and switches on plugin and settings pages so the theme can style them while preserving their behavior. Custom interfaces still need individual checks.
+- **PRTS.** Design and develop a second theme over the longer term. Visual research and prototyping are underway. This release includes Rhine Lab only.
 
 ## Preview
 
@@ -36,38 +54,40 @@ The video shows an earlier build. The toolbar and settings have since changed.
   <img src="docs/screenshots/conversation-dark.jpg" alt="Conversation (dark)" width="49%">
 </p>
 
-**Plugins**
+**Plugins** · navigation, package details and component switches
 
 <p>
   <img src="docs/screenshots/plugins-light.jpg" alt="Plugins (light)" width="49%">
   <img src="docs/screenshots/plugins-dark.jpg" alt="Plugins (dark)" width="49%">
 </p>
 
-**Settings → Skin**
+**Settings → Theme Skins**
 
 <p>
   <img src="docs/screenshots/settings-light.jpg" alt="Settings · Skin (light)" width="49%">
   <img src="docs/screenshots/settings-dark.jpg" alt="Settings · Skin (dark)" width="49%">
 </p>
 
-Light on the left, dark on the right. The examples use demo data. Home and settings show version 0.3.2. The conversation and plugins screenshots show an earlier build.
+Light on the left, dark on the right. The examples use demo data. Home, Plugins and Settings show the 0.4.0 skin in the web client. Conversation screenshots are from an earlier version.
 
 ## Rhine Lab · RHINE OS
 
-The whole interface is redrawn in the visual language of the Rhine Lab film: warm grey paper, ink blocks and a drafting grid, with lime marking whatever is current.
-
-- **Boot screen:** replaces DSH's loading page with an "access authorisation" sequence; Esc skips it. If plugins fail to load, a WARNING page lists the failed entries.
-- **Home:** a 3D ∞ built from square plates, lit by a light that follows the pointer and a fixed light above it. When you send the first message, it shrinks and settles into the conversation's background ∞.
-- **Conversation:** a fixed background ∞ with a gap flowing around the loop, faster while a reply is generating. The header carries a file number, user messages are numbered, and code blocks, tool calls and approval cards are restyled to match.
-- **Sidebar:** frosted glass. Workspaces are glass cards that lift one after another under the pointer. The current session is an ink band with a lime cursor.
-- **Transitions:** session titles fly into the header, and pages switch with an ink wipe. The settings dialog, sidebar and right panel animate as they open and close.
-- **Light and dark:** follows DSH's theme setting.
+| Where | Design |
+|---|---|
+| Startup and new sessions | An access sequence opens the app. Press Esc to skip it. A moving light follows the pointer across the tiled 3D ∞. |
+| Workspaces and sessions | Frosted project cards lift on hover. An ink band and lime cursor mark the current session. |
+| Conversations and code | File numbers, message numbers, tables and code blocks each have a distinct layout. The gap in the background ∞ speeds up while a reply is generating. |
+| Tools and approvals | Tool calls, approval cards and the right panel use different visual layers to highlight actions that need attention. |
+| Plugins and settings | The plugin index keeps search and grouping. Detail pages distinguish package enablement from component status. Settings use numbered sections, bilingual labels and square switches. |
+| Motion and color | Session titles move into the header and an ink wipe marks page changes. Light and dark modes follow DSH. Reduced motion keeps the layout still. |
 
 ## Install
 
 This skin applies to the entire DSH interface. Enable one global theme at a time to avoid conflicting colors and layouts. By default, the intro replaces the DSH loading screen and may overlap with other startup animations. Press Esc to skip it or turn it off in Settings → Theme Skins → Boot sequence.
 
-Targets DSH 0.3 starting at 0.3.0-rc.2 and DSH 0.4 starting at 0.4.0-alpha.1. Interface classes are resolved at runtime against the running DSH build, so a DSH hash change needs no plugin update. Web was verified on Windows with 0.4.0-alpha.3; desktop-specific features require separate verification. Use only the command for your profile. For desktop, launch the app once to initialize it and quit it completely before installing.
+The declared DSH range is `^0.3.0-rc.2 || ^0.4.0-alpha.1`. Testing focused on DSH 0.4.0-rc.1 on Windows desktop and web, with web regression checks on 0.3.0-rc.5. Layouts may vary on other builds.
+
+Use the command for `desktop` or `web` as appropriate. For desktop, launch the app once to initialize it and quit it completely before installing.
 
 Back up any existing installation and use the same source when updating.
 
@@ -91,6 +111,8 @@ dsh plugin --profile web add ./dsh-arknights-skins-0.4.0.tgz
 
 Restart the target application and check the plugin is enabled. Keep the archive if you installed from a local file.
 
+For npm installations on DSH 0.4, select the theme in the plugin library and look for version information in the detail panel or its own tab in narrow windows. On 0.3.0-rc.5, open the installed theme under Plugins and scroll down to Versions. Local links and local archives do not get this npm check. Before switching sources, back up the entire linked directory to a separate location. The package manager may clear its contents when replacing the link.
+
 ### Permissions and data
 
 The host reads bundled fonts, scripts and styles to inject the boot animation. The client uses page elements, including session titles and workspace names, for layout and transitions. Preferences stay in local storage. The plugin needs no API key, sends no conversation data to external services and runs no shell commands.
@@ -105,10 +127,13 @@ Under **Settings → Theme Skins** in DSH:
 | Background ∞ lap | 16 / 12 / 8 seconds per lap while idle; 4 seconds while a reply is generating |
 | Boot sequence | Turns the boot screen on or off; it can also be previewed at any time |
 | Decoration | The sidebar wordmark, the home emblem and the corner signature |
+| Keep icons when the sidebar is collapsed | On by default on Windows desktop, including after an upgrade. Keeps New session, Plugins and Search on the left. Turn off to hide the collapsed sidebar completely |
 | Reduce motion | Follows the system setting by default. On: still background and direct transitions |
 | Selector self-check | Lists interface elements the skin can't find in this DSH version; see below |
 
-The intro uses the fixed name `OPERATOR`. Skin and motion preferences are kept in local storage. DSH controls the theme preference. The authorization sequence is decorative.
+The web client keeps DSH's native icon rail and narrow-screen drawer. The worktree control on the new session page requires the official experimental Forge bundle and an eligible Git workspace. The skin only styles the control.
+
+The intro uses the fixed name `OPERATOR`. Skin, sidebar and motion preferences are kept in local storage. DSH controls the theme preference. The authorization sequence is decorative.
 
 ## After a DSH update
 
@@ -120,7 +145,7 @@ The skin finds each part of the interface through DSH's internal class names. Ev
 
 ### Source maintenance
 
-Run `npm test` and `npm run build`. Skin sources never contain a DSH build hash: `core/selectors.mjs` and `skins/<id>/css` name semantic targets as `rl:Sheet.part`, `core/resolve.js` reads the real classes from the DSH stylesheets loaded in the page, and `scripts/build.mjs` rejects hard-coded hashes. When a DSH structural change removes a part, use **Settings → Theme Skins → Selector self-check** or `__rhineSelfCheck(true)`; offline, run `npm run check -- <DSH packages directory>` to list semantic targets that are pending (module absent), stale (part absent) or ambiguous (multiple candidate tokens), then adjust.
+Run `npm run build` followed by `npm test`. Skin sources never contain a DSH build hash: `core/selectors.mjs` and `skins/<id>/css` name semantic targets as `rl:package/Sheet.part`, `core/resolve.js` reads the real classes from the DSH stylesheets loaded in the page, and `scripts/build.mjs` rejects hard-coded hashes. When a DSH structural change removes a part, use **Settings → Theme Skins → Selector self-check** or `__rhineSelfCheck(true)`; offline, run `npm run check -- <DSH packages directory>` to list semantic targets that are pending (module absent), stale (part absent) or ambiguous (multiple candidate tokens), then adjust.
 
 ## Motion and performance
 

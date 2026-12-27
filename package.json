@@ -1,7 +1,7 @@
 {
   "name": "dsh-arknights-skins",
   "version": "0.4.0",
-  "description": "Arknights faction skins for DeepSeek Harness (DSH). Unofficial fan work. Included so far: Rhine Lab · RHINE OS.",
+  "description": "Rhine Lab · RHINE OS, an unofficial Arknights theme for DeepSeek Harness. Custom layouts for workspaces, conversations, tools, plugins and settings on desktop and web.",
   "keywords": [
     "dsh-plugin",
     "dsh",
@@ -76,8 +76,8 @@
     "catalog": {
       "category": "theme",
       "summary": {
-        "en": "RHINE OS is a non-commercial Arknights fan theme. Use one global theme at a time. The default intro can overlap other intros. Press Esc to skip or disable it in Settings → Theme Skins.",
-        "zh": "莱茵生命 RHINE OS，非官方、非商业的《明日方舟》同人全局皮肤。立体 ∞ 从首页过渡到档案式对话背景，支持明暗模式和减弱动效。建议只启用一款全局皮肤。默认开机动画接管 DSH 加载页，可能与其他开机动画叠加。按 Esc 跳过，或在「设置 → 主题皮肤」中关闭。"
+        "en": "RHINE OS is an unofficial, non-commercial Arknights fan theme for the whole DSH interface, from workspaces and conversations to tools, plugins and settings. Use one global theme at a time. The default intro may overlap other intros. Press Esc to skip or disable it in Settings → Theme Skins.",
+        "zh": "莱茵生命 RHINE OS 是非官方、非商业的《明日方舟》同人全局皮肤，分别设计了工作区、对话、工具面板、插件管理和设置等界面，支持明暗模式和减弱动效。建议只启用一款全局皮肤。默认开机动画接管 DSH 加载页，可能与其他开机动画叠加。按 Esc 可跳过，也可在「设置 → 主题皮肤」中关闭。"
       },
       "capabilities": [
         "webserver/index-inject",
