@@ -18,12 +18,12 @@
 
 > 非官方、非商业的《明日方舟》同人作品，与鹰角网络和 DeepSeek 无关联。原创代码采用 MIT 许可，字体采用 SIL OFL 1.1。游戏相关名称、标志与同人内容不在 MIT 授权范围内。详见 [NOTICE.md](NOTICE.md)。
 
-## 0.4.0 更新亮点
+## 0.4.1 更新亮点
 
-- **适配 DSH 0.4。** 支持 `0.4.0-rc.1`，保留 0.3 系列布局。主题在运行时识别界面部件，DSH 更新后若只有样式类名的哈希变化，通常无需等待皮肤更新。
-- **收起侧栏仍能操作。** Windows 桌面端默认保留 56 像素宽的图标栏，可直接新建会话、搜索或打开插件。想完全隐藏侧栏，可关闭「设置 → 主题皮肤 → 收起侧栏时保留图标」。
-- **插件的启停和运行状态分开显示。** 列表显示 ON / OFF，详情页区分插件总开关和组件开关。异常或未运行时显示橙色提示，保留 DSH 的诊断信息。
-- **新会话与设置页细节。** 工作树入口在选中后显示基准分支，长名称渐隐。修复快捷键和置顶提示错位，以及关闭再启用皮肤时样式未恢复的问题。
+- **浮窗搜索，按需开启。** 在「设置 → 主题皮肤」打开「浮窗搜索（实验）」，点击侧栏放大镜即可搜索会话、预览历史命中片段，也可以新建会话或添加工作区。宽屏并排显示结果和预览，窄屏可单独展开预览。默认仍用侧栏搜索。
+- **Windows 标题栏。** DSH 0.4.0-rc.1 和 rc.2 收起侧栏后，保留图标栏时「应用」「编辑」紧邻侧栏按钮，完全隐藏时给新建会话按钮留位。可在主题设置中切换这两种布局。
+- **深色模式与开机动画。** 调整玻璃面板和菜单的边缘，浅底开关的绿色滑块增加 1 像素黑色描边。修正开屏字标第二行的右对齐，感谢 [@ADkun](https://github.com/ADkun) 反馈 [#3](https://github.com/Nuo-cl/dsh-arknights-skins/issues/3)。
+- **跟随宿主显示预设。** rc.1 和 rc.2 继续使用「Agent 预设」。在 DSH 0.4.1-alpha.1 中，主题为「会话模式」、高级设置和可展开的错误详情提供对应样式。主题不改变可用模式和默认选择。
 
 感谢 [@ADkun](https://github.com/ADkun) 贡献选择器重构、自检与性能优化（[#1](https://github.com/Nuo-cl/dsh-arknights-skins/pull/1)），感谢 [@ScottishKnives](https://github.com/ScottishKnives) 修正 rc.1 兼容声明并在 macOS 桌面端验证加载（[#2](https://github.com/Nuo-cl/dsh-arknights-skins/pull/2)）。[查看完整更新记录](CHANGELOG.md)
 
@@ -54,6 +54,13 @@
   <img src="docs/screenshots/conversation-dark.jpg" alt="对话页（深色）" width="49%">
 </p>
 
+**浮窗搜索（实验）** · 搜索结果与命中片段
+
+<p>
+  <img src="docs/screenshots/search-light.jpg" alt="浮窗搜索（浅色）" width="49%">
+  <img src="docs/screenshots/search-dark.jpg" alt="浮窗搜索（深色）" width="49%">
+</p>
+
 **插件管理** · 插件目录、详情和组件开关
 
 <p>
@@ -68,7 +75,7 @@
   <img src="docs/screenshots/settings-dark.jpg" alt="设置 · 主题皮肤（深色）" width="49%">
 </p>
 
-左侧为浅色，右侧为深色。首页、插件管理和设置截图来自 0.4.0 的 Web 端，对话截图沿用早期版本。会话与工作区均使用演示数据。
+左侧为浅色，右侧为深色。首页、浮窗搜索、插件管理和设置展示皮肤 0.4.1 在 DSH 0.4.0-rc.2 Web 端的效果，对话截图沿用早期版本。会话与工作区均使用演示数据。
 
 ## 莱茵生命 · RHINE OS
 
@@ -85,7 +92,7 @@
 
 这款皮肤会改变整个 DSH 界面。多款全局主题同时启用时，颜色和布局可能互相覆盖，建议只启用一款。默认开机动画会接管 DSH 加载页，可能与其他开机动画叠加。按 Esc 可跳过本次动画，也可在「设置 → 主题皮肤 → 开机动画」中关闭。
 
-兼容声明为 `^0.3.0-rc.2 || ^0.4.0-alpha.1`。本版重点验证了 Windows 桌面端和 Web 端的 DSH 0.4.0-rc.1，并在 Web 端回归检查了 0.3.0-rc.5。其他版本的页面结构可能有差异。
+兼容声明为 `^0.3.0-rc.2 || ^0.4.0-alpha.1`。本版优先适配 DSH 0.4.0-rc.1 和 rc.2，在隔离 Web 环境测试，并模拟 Windows 标题栏验证两种收起布局。另对 0.3.0-rc.5 和 0.4.1-alpha.1 做了兼容检查。
 
 桌面应用使用 `desktop` 配置，Web 使用 `web`。只执行对应的一条命令。桌面版请先启动一次完成初始化，再完全退出应用后执行安装命令。
 
@@ -94,17 +101,17 @@
 ### 从 npm 安装或更新
 
 ```sh
-dsh plugin --profile desktop add dsh-arknights-skins@0.4.0
-dsh plugin --profile web add dsh-arknights-skins@0.4.0
+dsh plugin --profile desktop add dsh-arknights-skins@0.4.1
+dsh plugin --profile web add dsh-arknights-skins@0.4.1
 ```
 
 ### 使用本地安装包
 
-下载 [`dsh-arknights-skins-0.4.0.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.4.0/dsh-arknights-skins-0.4.0.tgz)，在下载目录打开终端。源码使用者可先在仓库根目录用 Node.js 20 或更高版本执行 `npm pack`，生成同名安装包。
+下载 [`dsh-arknights-skins-0.4.1.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.4.1/dsh-arknights-skins-0.4.1.tgz)，在下载目录打开终端。源码使用者可先在仓库根目录用 Node.js 20 或更高版本执行 `npm pack`，生成同名安装包。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-arknights-skins-0.4.0.tgz
-dsh plugin --profile web add ./dsh-arknights-skins-0.4.0.tgz
+dsh plugin --profile desktop add ./dsh-arknights-skins-0.4.1.tgz
+dsh plugin --profile web add ./dsh-arknights-skins-0.4.1.tgz
 ```
 
 ### 安装后
@@ -117,6 +124,8 @@ dsh plugin --profile web add ./dsh-arknights-skins-0.4.0.tgz
 
 宿主读取插件自带的字体、脚本和样式，向 DSH 页面注入开机动画。客户端访问页面元素，包括会话标题和工作区名称，用于排版和转场。皮肤偏好保存在本地。插件无需 API 密钥，不向外部服务发送会话内容，也不执行终端命令。
 
+「浮窗搜索（实验）」默认关闭。启用后，打开搜索时读取当前 DSH 的会话列表和工作区，输入关键词时向当前连接的 DSH 宿主查询历史。预览显示宿主返回的命中片段，可能包括工具调用等内容。插件不另建索引，不保存搜索词或结果，也不调用模型。
+
 ## 设置
 
 在 DSH 的「设置 → 主题皮肤」里可以调整：
@@ -128,6 +137,7 @@ dsh plugin --profile web add ./dsh-arknights-skins-0.4.0.tgz
 | 开机动画 | 开关开机画面，也可以随时预览 |
 | 装饰构件 | 侧栏字标、首页标志和右下角落款 |
 | 收起侧栏时保留图标 | Windows 桌面端默认开启，升级后也默认保留。收起侧栏后可用左侧图标新建会话、打开插件或搜索。关闭即恢复完全隐藏 |
+| 浮窗搜索（实验） | 打开后，从侧栏放大镜或 DSH 的「搜索会话」快捷键进入。↑ ↓ 选择，Enter 打开，Esc 返回。窄屏可点右侧箭头预览。需要 DSH 0.4 的流式搜索接口，旧版及显示归档的视图沿用侧栏。 |
 | 减弱动效 | 默认跟随系统设置。开启后背景静止，转场改为直接切换 |
 | 选择器自检 | 列出当前 DSH 版本里找不到的界面元素，见下文 |
 
@@ -146,6 +156,8 @@ Web 端沿用 DSH 自带的图标栏和窄屏抽屉。新会话页的工作树�
 ### 维护源码（源码仓库）
 
 先运行 `npm run build`，再运行 `npm test`。皮肤源码不写 DSH 的构建哈希：`core/selectors.mjs` 和 `skins/<id>/css` 只写 `rl:package/Sheet.part` 语义目标，运行时由 `core/resolve.js` 从当前 DSH 已加载的样式表读取真实类名，`scripts/build.mjs` 会拒绝硬编码哈希。界面结构变化导致部件缺失时，用「设置 → 主题皮肤 → 选择器自检」或 `__rhineSelfCheck(true)` 查看；离线可运行 `npm run check -- <DSH 包目录>` 查看 pending（安装包没有该模块）、stale（模块存在但部件缺失）或 ambiguous（多个候选类名）的语义目标，再调整。
+
+维护开机动画时，可在装有 Python Playwright 和 Chrome 的环境运行 `python scripts/check-boot.py --channel chrome`。脚本离线测量开屏字标的三行文字，覆盖深浅色和四档像素密度，右边界偏差超过 1 个 CSS 像素时会报错。
 
 ## 动效与性能
 

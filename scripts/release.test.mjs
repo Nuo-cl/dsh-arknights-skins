@@ -29,6 +29,19 @@ test('plugin controls stay scoped to native package and component switches', () 
   assert.match(css, /@@switch:enabled\[aria-checked="true"\] @@switch.thumb \{ background: var\(--rl-orange\)/)
 })
 
+test('dark switches outline the enabled lime thumb without resizing it or changing plugin rows', () => {
+  const controls = read('skins/rhine-lab/css/01-controls.css')
+  const browser = read('skins/rhine-lab/css/11-browser.css')
+  for (const [css, selector] of [
+    [controls, '$D @@switch:enabled[aria-checked="true"]:not([data-plugin-row] *) @@switch.thumb'],
+    [controls, '$D .rlk-switch:enabled[aria-checked="true"] i'],
+    [browser, '$D .dsh-bb-settings .dsh-bb-switch:enabled:checked::after'],
+  ]) {
+    const rule = css.split(selector)[1]?.split('}')[0].split('{')[1]
+    assert.equal(rule?.trim(), 'box-shadow: 0 0 0 1px #000;', selector)
+  }
+})
+
 test('upgrading keeps the Windows rail by default and remembers a deliberate opt-out', () => {
   const core = read('core/core.js')
   const start = core.indexOf('function readJSON(')
@@ -47,9 +60,18 @@ test('upgrading keeps the Windows rail by default and remembers a deliberate opt
   for (const value of [null, 'bad data', '{}', '{"keepRail":null}']) assert.equal(load(value).store.get().keepRail, true)
   const legacy = { active: 'rhine-lab', boot: 'off', lap: 8000, decor: false, still: true }
   const instance = load(JSON.stringify(legacy))
-  assert.deepEqual({ ...instance.store.get() }, { ...legacy, keepRail: true })
-  instance.store.set({ keepRail: false })
-  assert.deepEqual({ ...load(instance.saved()).store.get() }, { ...legacy, keepRail: false })
+  assert.deepEqual({ ...instance.store.get() }, { ...legacy, keepRail: true, finder: false })
+  instance.store.set({ keepRail: false, finder: true })
+  assert.deepEqual({ ...load(instance.saved()).store.get() }, { ...legacy, keepRail: false, finder: true })
+  assert.equal(load('{"finder":"false"}').store.get().finder, false)
+})
+
+test('only the Windows rail overrides the caption menu offset on the menu host', () => {
+  const css = read('skins/rhine-lab/css/02-sidebar.css')
+  const offsets = css.match(/[^{}]*\{[^{}]*--dsh-windows-menu-start:[^{}]*\}/g) || []
+  assert.equal(offsets.length, 1)
+  assert.match(offsets[0], /html\[data-windows-titlebar\] \$S\[data-rl-keep-rail\] \[data-windows-menu\]\s*\{\s*--dsh-windows-menu-start:\s*48px;\s*\}/)
+  assert.doesNotMatch(css, /--dsh-windows-menu-start:\s*84px/)
 })
 
 test('Windows rail leaves host grid and drawer geometry alone and clears its marker on disposal', () => {
@@ -108,14 +130,33 @@ test('worktree text fades only on overflow and leaves the menu and cancel icons 
   assert.match(css, /@keyframes rl-ref-edge\s*\{\s*from, to\s*\{[^}]*mask-image:\s*linear-gradient/)
 })
 
+test('both preset names keep their section identity in Chinese and English', () => {
+  const src = read('skins/rhine-lab/features/settings.js')
+  const section = new Script(src.slice(src.indexOf('const SECTION_META'), src.indexOf('const MINI_INF')) + '\nSECTION_META').runInNewContext()
+  for (const [zh, en, code] of [['Agent 预设', 'Agent presets', 'AGNT'], ['会话模式', 'Session modes', 'MODE']]) {
+    assert.equal(section[zh].slice(0, 2).join(''), code)
+    assert.deepEqual(section[zh], section[en])
+  }
+})
+
+test('turn errors fit legacy codes without overriding the native diagnostic disclosure', () => {
+  const css = read('skins/rhine-lab/css/03-conversation.css')
+  assert.doesNotMatch(css, /MessageItem\.turnErrorCode/)
+  assert.match(css, /@@chat\.turnError:has\(> code\)\s*\{[^}]*fit-content\(36%\)/)
+  assert.match(css, /@@chat\.turnError > code\s*\{[^}]*grid-column: 2/)
+  assert.match(css, /button\[aria-expanded\]\[aria-controls\] \+ div\[id\]:not\(\[hidden\]\)\s*\{[^}]*overflow-wrap: anywhere/)
+})
+
 test('the injected document uses a fixed operator and a valid boot script', () => {
   const entries = []
   apply({ on(event, cb) { assert.equal(event, 'webserver/index-inject'); cb(entries) } })
   assert.deepEqual(entries.map(x => x.kind), ['style', 'script'])
   assert.equal(entries[1].placement, 'body')
   const bootCss = JSON.parse(entries[1].text.match(/\}\)\((\{.*\})\)\s*$/s)?.[1] || '{}').css || ''
-  assert.match(bootCss, /\.b \.lockup \.l2\s*\{[^}]*justify-content:\s*flex-start/)
-  assert.match(bootCss, /\.b \.lockup \.l3\s*\{[^}]*justify-content:\s*space-between/)
+  for (const line of ['l2', 'l3']) {
+    const row = bootCss.split('.b .lockup .' + line + ' {')[1]?.split('}')[0]
+    assert.match(row, /justify-content:\s*space-between/)
+  }
   assert.match(entries[1].text, /var operator = 'OPERATOR'/)
   assert.doesNotMatch(read('index.js'), /node:os|userInfo|process\.env/)
   new Script(entries[1].text)

@@ -18,6 +18,8 @@ const SECTION_META = {
   'Network proxy': ['PR', 'XY', 'PROXY SECTION'],
   'Agent 预设': ['AG', 'NT', 'AGENT PRESETS'],
   'Agent presets': ['AG', 'NT', 'AGENT PRESETS'],
+  会话模式: ['MO', 'DE', 'SESSION MODES'],
+  'Session modes': ['MO', 'DE', 'SESSION MODES'],
   浏览器: ['BR', 'WS', 'BROWSER SECTION', '浏览器引擎、侧栏桥接与智能体权限'],
   Browser: ['BR', 'WS', 'BROWSER SECTION', 'Browser engine, sidebar bridge and agent permissions'],
   主题皮肤: ['SK', 'IN', 'SKIN SECTION', '明日方舟阵营皮肤 · 本插件'],

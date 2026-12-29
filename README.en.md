@@ -18,12 +18,12 @@ Send your first message and the tiled 3D ∞ settles into the conversation backg
 
 > Unofficial, non-commercial Arknights fan work. No affiliation with Hypergryph or DeepSeek. Original code is MIT-licensed. Fonts use SIL OFL 1.1. Game names, marks and fan material are excluded from the MIT grant. See [NOTICE.md](NOTICE.md).
 
-## What's new in 0.4.0
+## What's new in 0.4.1
 
-- **DSH 0.4 compatibility.** The theme now loads on `0.4.0-rc.1` and keeps the earlier 0.3 layouts. Runtime component matching can usually handle changes to CSS class hashes without a skin update.
-- **A compact Windows sidebar.** Collapsing the sidebar leaves a 56 px icon rail for New session, Search and Plugins. To hide it completely, turn off **Settings → Theme Skins → Keep icons when the sidebar is collapsed**.
-- **Clearer plugin controls.** The list shows ON or OFF. The detail page separates the main switch from individual component switches. Orange indicators flag errors and plugins that failed to start, with the original DSH diagnostics intact.
-- **New sessions and settings.** The worktree control shows the base branch once selected and fades long names at the edge. This release also fixes misplaced shortcut and pin tooltips and restores styles when you re-enable the skin.
+- **Optional floating search.** Turn on **Settings → Theme Skins → Floating search (experimental)** and click the sidebar magnifier. Search sessions, preview matching excerpts, start a session or add a workspace. Results and previews sit side by side on wide screens. Open a preview separately on narrow screens. Sidebar search remains the default.
+- **Windows title bar.** On DSH 0.4.0-rc.1 and rc.2, the application menu stays next to the sidebar toggle when the icon rail is visible. Hiding the rail leaves room for New session in the title bar. Choose either layout in Theme Skins.
+- **Dark mode and startup.** Refined the edges of glass panels and menus, added a one-pixel black outline to the green switch thumb on light tracks, and aligned the right edge of the intro wordmark. Thanks to [@ADkun](https://github.com/ADkun) for reporting [#3](https://github.com/Nuo-cl/dsh-arknights-skins/issues/3).
+- **Presets follow DSH.** The theme keeps Agent presets on rc.1 and rc.2 and styles Session modes, advanced settings and expandable error details on DSH 0.4.1-alpha.1. DSH controls the available modes and defaults.
 
 Thanks to [@ADkun](https://github.com/ADkun) for the selector refactor, self-checks and performance improvements ([#1](https://github.com/Nuo-cl/dsh-arknights-skins/pull/1)), and to [@ScottishKnives](https://github.com/ScottishKnives) for the rc.1 compatibility fix and macOS desktop loading checks ([#2](https://github.com/Nuo-cl/dsh-arknights-skins/pull/2)). [Full changelog](CHANGELOG.md)
 
@@ -54,6 +54,13 @@ The video shows an earlier build. The toolbar and settings have since changed.
   <img src="docs/screenshots/conversation-dark.jpg" alt="Conversation (dark)" width="49%">
 </p>
 
+**Floating search (experimental)** · results and matching excerpts
+
+<p>
+  <img src="docs/screenshots/search-light.jpg" alt="Floating search (light)" width="49%">
+  <img src="docs/screenshots/search-dark.jpg" alt="Floating search (dark)" width="49%">
+</p>
+
 **Plugins** · navigation, package details and component switches
 
 <p>
@@ -68,7 +75,7 @@ The video shows an earlier build. The toolbar and settings have since changed.
   <img src="docs/screenshots/settings-dark.jpg" alt="Settings · Skin (dark)" width="49%">
 </p>
 
-Light on the left, dark on the right. The examples use demo data. Home, Plugins and Settings show the 0.4.0 skin in the web client. Conversation screenshots are from an earlier version.
+Light on the left, dark on the right. The examples use demo data. Home, floating search, Plugins and Settings show skin 0.4.1 on DSH 0.4.0-rc.2 web. Conversation screenshots are from an earlier version.
 
 ## Rhine Lab · RHINE OS
 
@@ -85,7 +92,7 @@ Light on the left, dark on the right. The examples use demo data. Home, Plugins 
 
 This skin applies to the entire DSH interface. Enable one global theme at a time to avoid conflicting colors and layouts. By default, the intro replaces the DSH loading screen and may overlap with other startup animations. Press Esc to skip it or turn it off in Settings → Theme Skins → Boot sequence.
 
-The declared DSH range is `^0.3.0-rc.2 || ^0.4.0-alpha.1`. Testing focused on DSH 0.4.0-rc.1 on Windows desktop and web, with web regression checks on 0.3.0-rc.5. Layouts may vary on other builds.
+The declared DSH range is `^0.3.0-rc.2 || ^0.4.0-alpha.1`. We tested DSH 0.4.0-rc.1 and rc.2 in isolated web clients, including both sidebar layouts with a simulated Windows title bar. Additional compatibility checks covered 0.3.0-rc.5 and 0.4.1-alpha.1.
 
 Use the command for `desktop` or `web` as appropriate. For desktop, launch the app once to initialize it and quit it completely before installing.
 
@@ -94,17 +101,17 @@ Back up any existing installation and use the same source when updating.
 ### Install or update from npm
 
 ```sh
-dsh plugin --profile desktop add dsh-arknights-skins@0.4.0
-dsh plugin --profile web add dsh-arknights-skins@0.4.0
+dsh plugin --profile desktop add dsh-arknights-skins@0.4.1
+dsh plugin --profile web add dsh-arknights-skins@0.4.1
 ```
 
 ### Install from a local archive
 
-Download [`dsh-arknights-skins-0.4.0.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.4.0/dsh-arknights-skins-0.4.0.tgz). To build the archive from source, run `npm pack` in the repository root with Node.js 20 or later. Run the matching command from the download directory.
+Download [`dsh-arknights-skins-0.4.1.tgz`](https://github.com/Nuo-cl/dsh-arknights-skins/releases/download/v0.4.1/dsh-arknights-skins-0.4.1.tgz). To build the archive from source, run `npm pack` in the repository root with Node.js 20 or later. Run the matching command from the download directory.
 
 ```sh
-dsh plugin --profile desktop add ./dsh-arknights-skins-0.4.0.tgz
-dsh plugin --profile web add ./dsh-arknights-skins-0.4.0.tgz
+dsh plugin --profile desktop add ./dsh-arknights-skins-0.4.1.tgz
+dsh plugin --profile web add ./dsh-arknights-skins-0.4.1.tgz
 ```
 
 ### After installation
@@ -117,6 +124,8 @@ For npm installations on DSH 0.4, select the theme in the plugin library and loo
 
 The host reads bundled fonts, scripts and styles to inject the boot animation. The client uses page elements, including session titles and workspace names, for layout and transitions. Preferences stay in local storage. The plugin needs no API key, sends no conversation data to external services and runs no shell commands.
 
+Floating search is off by default. Opening it reads the current DSH session and workspace catalogs. A query goes to your connected DSH host. Result previews contain the excerpts that host returns, which can include tool calls. The theme keeps no separate index, saves no searches or results and makes no model calls.
+
 ## Settings
 
 Under **Settings → Theme Skins** in DSH:
@@ -128,6 +137,7 @@ Under **Settings → Theme Skins** in DSH:
 | Boot sequence | Turns the boot screen on or off; it can also be previewed at any time |
 | Decoration | The sidebar wordmark, the home emblem and the corner signature |
 | Keep icons when the sidebar is collapsed | On by default on Windows desktop, including after an upgrade. Keeps New session, Plugins and Search on the left. Turn off to hide the collapsed sidebar completely |
+| Floating search (experimental) | Use the sidebar magnifier or your DSH search shortcut. Select with ↑ ↓, open with Enter and go back with Esc. On narrow screens, click a row’s arrow for a preview. Requires DSH 0.4 streaming search. Older clients and views showing archived sessions keep sidebar search. |
 | Reduce motion | Follows the system setting by default. On: still background and direct transitions |
 | Selector self-check | Lists interface elements the skin can't find in this DSH version; see below |
 
@@ -146,6 +156,8 @@ The skin finds each part of the interface through DSH's internal class names. Ev
 ### Source maintenance
 
 Run `npm run build` followed by `npm test`. Skin sources never contain a DSH build hash: `core/selectors.mjs` and `skins/<id>/css` name semantic targets as `rl:package/Sheet.part`, `core/resolve.js` reads the real classes from the DSH stylesheets loaded in the page, and `scripts/build.mjs` rejects hard-coded hashes. When a DSH structural change removes a part, use **Settings → Theme Skins → Selector self-check** or `__rhineSelfCheck(true)`; offline, run `npm run check -- <DSH packages directory>` to list semantic targets that are pending (module absent), stale (part absent) or ambiguous (multiple candidate tokens), then adjust.
+
+To check the intro with Python Playwright and Chrome installed, run `python scripts/check-boot.py --channel chrome`. This offline test measures the three lines of the wordmark in both color schemes at four pixel densities. It fails if their right edges differ by more than one CSS pixel.
 
 ## Motion and performance
 

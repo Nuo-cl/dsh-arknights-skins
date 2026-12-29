@@ -30,7 +30,7 @@ $S @@panel.root::before {
 }
 $D @@panel.root::before {
   background: var(--rl-grain-soft), linear-gradient(180deg, rgba(36,36,35,.74), rgba(30,30,29,.70));
-  box-shadow: inset 1px 0 0 rgba(255,255,255,.10), -18px 0 40px -20px rgba(0,0,0,.5);
+  box-shadow: -18px 0 40px -20px rgba(0,0,0,.5);
 }
 $S @@panel.body, $S @@dock.surface, $S @@dock.pane, $S [class~="rl:ui-dockkit/dockkit.tabHostBody"], $S [class~="rl:ui-dockkit/dockkit.tabHostHeader"] { background: transparent; border-radius: 0; }
 $S @@dock.pane { border: 0; box-shadow: none; }

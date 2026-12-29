@@ -35,9 +35,10 @@
 .b.win .lock { top: 56px; }
 .b .lockup { display: inline-flex; flex-direction: column; width: max-content; font-family: var(--ui); line-height: 1; --s: 30px; }
 .b .lockup .l1 { font-size: var(--s); font-weight: 700; letter-spacing: .03em; }
-.b .lockup .l2 { font-size: calc(var(--s) * .392); font-weight: 500; letter-spacing: .013px; margin-right: -.013px; margin-top: calc(var(--s) * .1); display: flex; justify-content: flex-start; gap: .32em; }
+/* As in the sidebar, let the gap absorb the remaining width after the font loads. */
+.b .lockup .l2 { font-size: calc(var(--s) * .392); font-weight: 500; letter-spacing: normal; margin-top: calc(var(--s) * .1); display: flex; justify-content: space-between; gap: .32em; }
 .b .lockup .l3 { font-size: calc(var(--s) * .84); font-weight: 300; letter-spacing: .045em; margin-top: calc(var(--s) * .06); display: flex; justify-content: space-between; gap: .32em; }
-/* Fitted to the embedded RL Montserrat so lines 2 and 3 end on line 1 without measuring the page at boot. */
+/* Track AGENT to the embedded RL Montserrat without measuring the page at boot. */
 .b .lockup .l3 > span { letter-spacing: 9.2px; margin-right: -9.2px; }
 .b .lockup .l3 b { font-weight: 800; letter-spacing: .02em; }
 /* Sequence timings scale with --k (boot.js: 1 / SPEED). */

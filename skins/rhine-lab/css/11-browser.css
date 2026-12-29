@@ -100,6 +100,7 @@ $S .dsh-bb-settings .dsh-bb-dd-opt:is(:hover, [data-active="true"]) { background
   $S .dsh-bb-settings .dsh-bb-switch:checked { background: var(--rl-ink); color: var(--rl-paper-2); }
   $S .dsh-bb-settings .dsh-bb-switch:checked::before { content: 'ON'; left: 7px; right: auto; }
   $S .dsh-bb-settings .dsh-bb-switch:checked::after { transform: translateX(28px); background: var(--rl-lime); }
+  $D .dsh-bb-settings .dsh-bb-switch:enabled:checked::after { box-shadow: 0 0 0 1px #000; }
 }
 @container (width < 430px) {
   $S .dsh-bb-settings .dsh-bb-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }

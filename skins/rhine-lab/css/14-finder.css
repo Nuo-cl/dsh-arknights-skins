@@ -1,0 +1,172 @@
+/* Floating session search · the native dialog manages focus and modality. */
+$S dialog.rl-find {
+  --rf-top: clamp(12px, calc(31.8dvh - 168px), 18dvh);
+  --rf-space: calc(100dvh - var(--rf-top) - 22px);
+  --rf-input: 60px;
+  --rf-read: var(--dsh-content-font-size, 14px);
+  --rf-mute: #434540;
+  --rf-edge: rgba(11,13,9,.13);
+  --rf-tile: var(--rl-tile-rim);
+  --rf-cap: linear-gradient(100deg,#ffffff9e,#ffffff1c 78%,#ffffff9e);
+  --rf-frost: linear-gradient(180deg,#ffffffbd,#ffffffa6 45%,#ffffffb3);
+  --rf-glint: linear-gradient(111deg,#ffffff54,transparent 32%,#ffffff14 58%,transparent 77%);
+  --rf-lift: linear-gradient(180deg,#ffffffec,#ffffffab 78%,#ffffffc7);
+  --rf-active: linear-gradient(174deg,#fffe,#ffffffba 83%,#ffffffd9);
+  --rf-sheet: #fbfaf8;
+  --rf-badge: #1b1c19;
+  --rf-tag: #fafaf7;
+  --rf-etch: rgba(56,58,50,.143);
+  --rf-highlight: #e3f4b2;
+  --rf-match: #1f2b04;
+  --rf-ink: #0a0908;
+  position:fixed; inset:var(--rf-top) 0 auto; margin:0 auto; padding:0;
+  width:min(944px,92vw); max-width:none; max-height:var(--rf-space); overflow:hidden;
+  background:var(--rl-grain-soft),var(--rf-glint),var(--rf-frost);
+  backdrop-filter:blur(21px) saturate(.8) brightness(1.03);
+  box-shadow:var(--rl-glass-rim),var(--rl-glass-shadow);
+  border:none; border-radius:3px; text-align:left; color:var(--rf-ink);
+  font:400 var(--rf-read)/1.5 var(--rl-f-body); font-variant-numeric:tabular-nums;
+  -webkit-app-region:no-drag;
+}
+$D dialog.rl-find {
+  --rf-mute:#c6c7c0;
+  --rf-edge:rgba(240,242,232,.14);
+  --rf-tile:0 2px 5px #0005,0 6px 12px -6px #0005;
+  --rf-cap:linear-gradient(100deg,#0e0f0e87,#10110f69 75%,#0a0b0a8f);
+  --rf-frost:var(--rl-glass-fill);
+  --rf-glint:linear-gradient(111deg,#ffffff0b,transparent 44%,#ffffff06 56%,transparent 87%);
+  --rf-lift:linear-gradient(170deg,#ffffff2b,#ffffff0f 84%,#ffffff13);
+  --rf-active:linear-gradient(169deg,#ffffff28,#ffffff0e 79%,#ffffff13);
+  --rf-sheet:#242522;
+  --rf-badge:#eeefe9;
+  --rf-tag:#171715;
+  --rf-etch:rgba(240,242,229,.14);
+  --rf-highlight:#4a5e23;
+  --rf-match:#ebffc4;
+  --rf-ink:#eeede8;
+}
+$S dialog.rl-find[open] { display:flex; flex-direction:column; animation:rl-find-in .14s var(--rl-ease); }
+@keyframes rl-find-in { from { transform:translateY(-4px) } to { transform:none } }
+$S dialog.rl-find::backdrop { background:rgba(44,43,39,.19); backdrop-filter:blur(1.35px) saturate(.83); }
+$D dialog.rl-find::backdrop { background:rgba(6,6,6,.43); }
+$S dialog.rl-find, $S .rl-find * { box-sizing:border-box; }
+$S .rl-find [hidden] { display:none !important; }
+$S .rl-find button, $S .rl-find input {
+  border:0; padding:0; margin:0; font:inherit; color:inherit; background:transparent; border-radius:0; box-shadow:none;
+}
+$S .rl-find button { display:inline-flex; align-items:center; justify-content:center; gap:7px; height:40px; cursor:pointer; flex:none; }
+$S .rl-find button:hover { background:var(--rl-ghost); }
+$S .rl-find :is(button,.rf-summary):focus-visible { outline:2px solid currentColor; outline-offset:-3px; }
+$S .rl-find svg { display:block; width:18px; height:18px; flex:none; stroke:currentColor; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.6; pointer-events:none; }
+$S .rl-find .rf-query {
+  display:flex; align-items:center; isolation:isolate; position:relative; overflow:hidden; flex:none; margin:1px 1px 0;
+  height:var(--rf-input); padding:0 17px 0 22px; gap:14px; border-bottom:1px solid var(--rf-edge); background:var(--rf-cap);
+}
+$S .rl-find .rf-query:focus-within { border-color:color-mix(in srgb,var(--rf-ink) 35%,transparent); }
+$S .rl-find svg.rf-ribbon {
+  position:absolute; width:clamp(212px,29%,270px); height:auto; right:74px; top:50%; transform:translateY(-50%) rotate(-10deg);
+  z-index:-1; fill:var(--rf-etch); stroke:none; mask-image:linear-gradient(90deg,transparent,#000 35%,#000 77%,transparent);
+}
+$S .rl-find .rf-long svg.rf-ribbon { opacity:.22; }
+$S .rl-find .rf-lens { position:relative; display:grid; place-items:center; width:31px; height:34px; }
+$S .rl-find svg.rf-search { width:22px; height:22px; }
+$S .rl-find .rf-lens::after { content:''; position:absolute; top:5px; right:3px; width:5px; height:5px; background:var(--rl-lime); }
+$S .rl-find input.rf-input { flex:1; min-width:0; width:0; height:44px; padding-left:1px; outline:none; caret-color:currentColor; font-size:calc(var(--rf-read) + 2px); }
+$S .rl-find input.rf-input::placeholder { font:inherit; color:var(--rf-mute); opacity:.93; }
+$S .rl-find .rf-query button { width:40px; }
+$S .rl-find .rf-esc { margin-left:-10px; }
+$S .rl-find .rf-esc kbd { padding:5px 8px; font:600 10px/1 var(--rl-f-ui); background:var(--rf-lift); box-shadow:var(--rf-tile); border:none; border-radius:1.5px; }
+$S .rl-find .rf-spread {
+  display:grid; grid-template-columns:minmax(0,1.36fr) minmax(0,1fr); gap:14px; padding:13px 14px 13px 12px;
+  flex:0 1 auto; height:min(var(--rf-mid,388px),calc(var(--rf-space) - var(--rf-input) - 52px)); min-height:0; overflow:hidden;
+}
+$S .rl-find .rf-spread:has(.rf-group ~ .rf-group) { --rf-mid:446px; }
+$S .rl-find .rf-spread:has(.rf-status:not([hidden])) { --rf-mid:430px; }
+$S .rl-find .rf-spread:has(.rf-preview[hidden]) { grid-template-columns:1fr; height:auto; }
+$S .rl-find .rf-list, $S .rl-find .rf-summary { min-height:0; min-width:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; }
+$S .rl-find .rf-list { padding:0 5px 7px 6px; }
+$S .rl-find .rf-group {
+  height:35px; display:flex; align-items:center; gap:9px; padding:0 10px 3px 8px;
+  color:var(--rf-mute); font:600 12px/1.3 var(--rl-f-body);
+}
+$S .rl-find .rf-group i { flex:1; height:1px; background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px); opacity:.36; }
+$S .rl-find .rf-group b { font:700 9px/1 var(--rl-f-ui); letter-spacing:.09em; }
+$S .rl-find .rf-group span { font:650 10px/1 var(--rl-f-ui); }
+$S .rl-find .rf-row {
+  display:flex; align-items:center; gap:13px; min-height:49px; margin:2px 0; padding:8px 12px;
+  position:relative; isolation:isolate; cursor:pointer; user-select:none;
+}
+$S .rl-find .rf-items:has(.rf-group ~ .rf-group) .rf-row { min-height:46px; }
+$S .rl-find .rf-lead { display:grid; place-items:center; width:24px; flex:none; color:var(--rf-mute); }
+$S .rl-find .rf-seq { display:grid; place-items:center; width:24px; height:20px; font:650 11px/1 var(--rl-f-ui); }
+$S .rl-find .rf-col { flex:1; min-width:0; }
+$S .rl-find .rf-col strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; font:400 var(--rf-read)/1.5 var(--rl-f-body); overflow:hidden; overflow-wrap:anywhere; text-wrap:balance; }
+$S .rl-find .rf-col small, $S .rl-find .rf-ws { font-size:12px; color:var(--rf-mute); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+$S .rl-find .rf-ws { max-width:26%; flex:none; }
+$S .rl-find .rf-ws.rf-hot { font:600 10.5px/1 var(--rl-f-ui); }
+$S .rl-find .rf-row mark { background:none; color:inherit; box-shadow:inset 0 -.51em 0 #b7e94394; }
+$D .rl-find .rf-row mark { box-shadow:none; color:#c3f653; }
+$S .rl-find .rf-row[aria-selected=true] { box-shadow:var(--rf-tile); background:var(--rf-active); border-radius:2px; animation:rl-find-lift .14s var(--rl-ease) both; }
+@keyframes rl-find-lift { from { transform:translateY(1px); box-shadow:none } to { transform:none; box-shadow:var(--rf-tile) } }
+$S .rl-find .rf-row[aria-selected=true]::before { content:''; position:absolute; left:-4px; top:calc(50% - 4px); width:8px; height:8px; background:var(--rl-lime); }
+$S .rl-find .rf-row[aria-selected=true] .rf-seq { background:var(--rf-badge); color:var(--rf-tag); }
+$S .rl-find .rf-row[aria-selected=true] strong { font-weight:500; }
+$S .rl-find .rf-row[aria-selected=true] :is(.rf-lead,.rf-ws) { color:var(--rf-ink); }
+$S .rl-find .rf-row small, $S .rl-find button:is(.rf-back,.rf-read,.rf-inspect) { display:none; }
+$S .rl-find .rf-preview { display:flex; flex-direction:column; gap:8px; min-height:0; overflow:hidden; background:var(--rf-sheet); border:1px solid var(--rf-edge); }
+$S .rl-find .rf-summary { flex:1; padding:23px 24px 0; user-select:text; overflow-wrap:anywhere; }
+$S .rl-find .rf-serial { display:flex; align-items:center; gap:7px; font:700 10px/1.3 var(--rl-f-ui); color:var(--rf-mute); letter-spacing:.075em; }
+$S .rl-find .rf-serial::before { content:''; width:13px; height:14px; background:linear-gradient(currentColor 0 0) 0 0/4px 4px no-repeat,linear-gradient(currentColor 0 0) 7px 4px/6px 6px no-repeat,linear-gradient(currentColor 0 0) 0 100%/4px 4px no-repeat; }
+$S .rl-find .rf-summary h3 { margin:17px 0 7px; font:600 calc(var(--rf-read) + 2px)/1.5 var(--rl-f-body); text-wrap:pretty; }
+$S .rl-find .rf-project { display:flex; align-items:center; gap:7px; color:var(--rf-mute); font-size:12px; }
+$S .rl-find .rf-project svg { width:15px; height:15px; }
+$S .rl-find .rf-summary p { margin:18px 0 4px; font:400 var(--rf-read)/calc(var(--rf-read) + 10px) var(--rl-f-body); white-space:pre-wrap; }
+$S .rl-find .rf-summary .rf-date { color:var(--rf-mute); font-size:12px; }
+$S .rl-find .rf-summary mark { background:var(--rf-highlight); color:var(--rf-match); }
+$S .rl-find .rf-actions { display:flex; justify-content:flex-end; padding:6px 21px 19px; gap:8px; }
+$S .rl-find button.rf-go { background:var(--rf-ink); color:var(--rf-sheet); gap:18px; padding:0 15px; font-size:12.5px; font-weight:600; }
+$S .rl-find button.rf-go:hover { background:var(--rl-lime); color:#111; }
+$S .rl-find .rf-foot { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:50px; flex:none; padding:0 22px 0 17px; border-top:1px solid var(--rf-edge); }
+$S .rl-find .rf-tabs { display:flex; align-items:center; gap:4px; }
+$S .rl-find .rf-tab { padding:0 15px; font-size:12.5px; color:var(--rf-mute); height:44px; position:relative; isolation:isolate; }
+$S .rl-find .rf-tab[aria-pressed=true] { color:var(--rf-ink); font-weight:600; }
+$S .rl-find .rf-tab[aria-pressed=true]::after { content:''; position:absolute; inset:7px 1px; z-index:-1; background:var(--rf-lift); box-shadow:var(--rf-tile); border-radius:1px; }
+$S .rl-find .rf-keys { display:flex; align-items:center; margin-left:auto; font:500 12px/18px var(--rl-f-body); white-space:nowrap; user-select:none; }
+$S .rl-find .rf-keys kbd, $S .rl-find svg.rf-key { width:20px; height:20px; padding:0; border:0; background:none; box-shadow:none; fill:currentColor; stroke:none; }
+$S .rl-find .rf-keys span { margin-left:7px; }
+$S .rl-find .rf-keys i { width:1px; height:13px; margin-inline:14px; background:color-mix(in srgb,currentColor 31%,transparent); }
+$S .rl-find .rf-empty { display:grid; justify-items:center; gap:8px; padding:28px 4px; color:var(--rf-mute); }
+$S .rl-find .rf-status { padding:10px; text-align:center; font-size:12px; color:var(--rf-mute); }
+$S .rl-find :is(.rf-reset,.rf-retry,.rf-moreRows) { display:flex; padding:0 12px; margin:0 auto; text-decoration:underline; text-underline-offset:4px; font-size:13px; }
+$S dialog.rl-find.rf-compact { --rf-input:56px; width:min(682px,calc(100vw - 24px)); }
+$S .rl-find.rf-compact .rf-query { padding:0 12px 0 17px; gap:10px; }
+$S .rl-find.rf-compact .rf-ribbon { width:clamp(148px,32%,215px); right:62px; }
+$S .rl-find.rf-compact .rf-spread { display:flex; flex-direction:column; padding:7px 10px 6px; gap:0; height:auto; }
+$S .rl-find.rf-compact .rf-list { padding:0 5px 6px; }
+$S .rl-find.rf-compact .rf-row { min-height:46px; gap:11px; padding:8px 8px 8px 12px; }
+$S .rl-find.rf-compact .rf-col strong { display:block; white-space:nowrap; text-overflow:ellipsis; }
+$S .rl-find.rf-compact .rf-col small { display:block; margin-top:3px; line-height:20px; }
+$S .rl-find.rf-compact .rf-inspect { display:grid; place-items:center; flex:none; width:40px; margin:-4px 0 -4px -6px; color:var(--rf-mute); }
+$S .rl-find.rf-compact .rf-foot { padding:0 12px; }
+$S .rl-find.rf-compact .rf-read { display:flex; padding:0 10px; height:40px; font-size:12px; }
+$S .rl-find.rf-compact .rf-keys { margin-right:10px; }
+$S .rl-find.rf-compact:not(.rf-reading) .rf-preview, $S .rl-find.rf-reading :is(.rf-list,.rf-foot) { display:none; }
+$S .rl-find.rf-reading .rf-summary { flex:auto; }
+$S .rl-find.rf-compact .rf-actions { justify-content:space-between; padding:8px 17px 16px; }
+$S .rl-find.rf-compact .rf-back { display:flex; gap:8px; font-size:13px; }
+@media (max-width:545px) {
+  $S dialog.rl-find.rf-compact { --rf-input:52px; }
+  $S .rl-find.rf-compact .rf-query { padding:0 6px 0 12px; gap:6px; }
+  $S .rl-find.rf-compact .rf-keys { display:none; }
+  $S .rl-find.rf-compact .rf-tab { padding:0 8px; }
+  $S .rl-find.rf-compact .rf-foot { padding:0 6px; min-height:46px; }
+  $S .rl-find.rf-compact .rf-spread { padding:4px 6px; }
+  $S .rl-find.rf-compact .rf-row { display:grid; grid-template-columns:23px minmax(0,1fr) 31px; gap:3px 9px; align-items:start; padding:8px 6px 8px 9px; }
+  $S .rl-find.rf-compact .rf-lead { grid-row:1/3; }
+  $S .rl-find.rf-compact .rf-ws { grid-area:2/2; max-width:100%; font-size:11px; }
+  $S .rl-find.rf-compact .rf-inspect { grid-area:1/3/3/4; align-self:center; width:34px; margin:-2px 0; }
+  $S .rl-find.rf-compact .rf-summary { padding:18px 17px 0; }
+}
+@supports not (backdrop-filter:blur(1px)) {
+  $S dialog.rl-find { background:var(--rl-sheet); }
+}

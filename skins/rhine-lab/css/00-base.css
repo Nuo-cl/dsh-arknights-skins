@@ -87,10 +87,11 @@ $D {
   --rl-grid: rgba(255, 255, 255, .045);
   --rl-ghost: rgba(255, 255, 255, .045);
   --rl-glass-fill: linear-gradient(180deg, rgba(42,42,41,.74), rgba(34,34,33,.70));
-  --rl-glass-rim: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.14);
+  /* Some consumers append a second shadow, so this neutral layer must be a valid shadow. */
+  --rl-glass-rim: 0 0 0 transparent;
   --rl-glass-shadow: 0 0 0 .5px rgba(0,0,0,.45), 0 24px 48px -20px rgba(0,0,0,.6);
   --rl-tile-fill: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
-  --rl-tile-rim: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 1px 0 rgba(255,255,255,.16), 0 2px 6px rgba(0,0,0,.45);
+  --rl-tile-rim: 0 2px 6px rgba(0,0,0,.45);
 }
 
 /* One ::selection on the body: highlight pseudos inherit (Chromium 134+), so it reaches every descendant without

@@ -1,6 +1,6 @@
 {
   "name": "dsh-arknights-skins",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Rhine Lab · RHINE OS, an unofficial Arknights theme for DeepSeek Harness. Custom layouts for workspaces, conversations, tools, plugins and settings on desktop and web.",
   "keywords": [
     "dsh-plugin",
@@ -30,7 +30,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test scripts/semantic.test.mjs scripts/resolve.test.mjs scripts/selfcheck.test.mjs scripts/check.test.mjs scripts/build.test.mjs scripts/release.test.mjs",
+    "test": "node --test scripts/semantic.test.mjs scripts/resolve.test.mjs scripts/selfcheck.test.mjs scripts/check.test.mjs scripts/build.test.mjs scripts/release.test.mjs scripts/finder.test.mjs",
     "prepack": "node scripts/build.mjs && npm test"
   },
   "exports": {

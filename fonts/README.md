@@ -1,10 +1,14 @@
 # Embedded fonts
 
-`scripts/build.mjs` inlines all three files into `client.js` as base64 `@font-face` rules (the DSH module
-loader only loads `client.js`, so assets have to travel inside it). `index.js` also sends the Montserrat
-subset to the boot screen.
+The source repository contains all three WOFF2 files listed below. During the build,
+`scripts/build.mjs` embeds each one in `client.js` as a base64 `@font-face` rule.
 
-| Family in CSS   | File                          | Use                                   | License |
+In the npm package and the GitHub release tarball, both Inter weights are embedded only
+in `client.js`. Montserrat also ships as `fonts/Montserrat-RL-subset.woff2` because
+`index.js` reads it for the boot screen before the client loads. Both license files
+ship in `fonts/`. No separate font installation or download is required.
+
+| Family in CSS   | Source file                   | Use                                   | License |
 |-----------------|-------------------------------|---------------------------------------|---------|
 | `RL Inter`      | `Inter-400-latin.woff2`       | Latin UI and body text, weight 400    | SIL OFL 1.1, `OFL.txt` |
 | `RL Inter`      | `Inter-600-latin.woff2`       | Latin UI and body text, weights 500–900 | SIL OFL 1.1, `OFL.txt` |

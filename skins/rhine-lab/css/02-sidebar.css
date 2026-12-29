@@ -56,7 +56,7 @@ $S @@sidebar.root {
   box-shadow: inset -1px 0 0 rgba(255,255,255,.95), inset -10px 0 14px -12px rgba(255,255,255,.95), 18px 0 40px -24px rgba(28,28,28,.30);
   --dsh-sidebar-inline-padding: 0px;
 }
-$D @@sidebar.root { box-shadow: inset -1px 0 0 rgba(255,255,255,.10), 18px 0 40px -20px rgba(0,0,0,.5); }
+$D @@sidebar.root { box-shadow: 18px 0 40px -20px rgba(0,0,0,.5); }
 $S @@sidebar.root::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--rl-grain-soft), linear-gradient(180deg, rgba(255,255,255,.60), rgba(255,255,255,.50) 45%, rgba(255,255,255,.56));
@@ -203,13 +203,11 @@ $S @@workspace.group {
   transform: translateY(calc(var(--rl-lift) * -.34px));
   transition: --rl-lift .32s var(--rl-ease);
 }
-/* Dark cards: a flat, faintly lighter fill with a hairline (2026-11-19). The white gradient over the grain read as
-   muddy grey; lifting now brightens the fill a little and deepens a soft shadow. */
+/* Dark cards lift through fill and shadow only. */
 $D @@workspace.group {
   /* An image, not a colour: the open state's rule swaps the image (dotted leader + fill) and must not stack on it. */
   background: linear-gradient(rgba(255,255,255,calc(.035 + var(--rl-lift) * .0025)), rgba(255,255,255,calc(.035 + var(--rl-lift) * .0025)));
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,calc(.06 + var(--rl-lift) * .004)),
-    0 calc(1px + var(--rl-lift) * .6px) calc(2px + var(--rl-lift) * 1.6px) rgba(0,0,0,calc(.22 + var(--rl-lift) * .01));
+  box-shadow: 0 calc(1px + var(--rl-lift) * .6px) calc(2px + var(--rl-lift) * 1.6px) rgba(0,0,0,calc(.22 + var(--rl-lift) * .01));
 }
 /* The bright top edge thickens as the card lifts. */
 $S @@workspace.group::before {
@@ -217,7 +215,7 @@ $S @@workspace.group::before {
   content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(1.5px + var(--rl-lift) * .16px);
   background: rgba(255,255,255,.9); pointer-events: none;
 }
-$D @@workspace.group::before { background: rgba(255,255,255,.10); }
+$D @@workspace.group::before { content: none; }
 /* Screws at the head's right edge. */
 $S @@workspace.group::after {
   content: ''; position: absolute; right: 3px; top: 3px; width: 3px; height: 30px; pointer-events: none; opacity: .7;
@@ -475,10 +473,14 @@ html[data-windows-titlebar] $S @@sidebar.collapsed @@sidebar.logoRow { height: 0
 /* A translated ancestor would temporarily move the fixed caption control. */
 html[data-windows-titlebar] $S @@sidebar.root @@sidebar.logoRow { animation: none; }
 
+/* rc.1 sets the menu offset on html. rc.2 sets it on the caption menu itself.
+   Keep the menu next to the toggle when New session moves to the rail.
+   With the rail off, DSH reserves its own space for both caption buttons. */
+html[data-windows-titlebar] $S[data-rl-keep-rail] [data-windows-menu] { --dsh-windows-menu-start: 48px; }
+
 /* On Windows the host keeps the native rail mounted inside a zero-width
    grid track. Give its column a minimum width and reserve the same space
    inside the centre track. The right-hand track and drag handle stay native. */
-html[data-windows-titlebar]:has(> $S[data-rl-keep-rail]) { --dsh-windows-menu-start: 48px; }
 html[data-windows-titlebar] $S[data-rl-keep-rail] @@shell.frame[data-sidebar-collapsed]:not([data-sidebar-drawer]):has(@@sidebar.collapsed) {
   --rl-rail-width: 56px;
 }
