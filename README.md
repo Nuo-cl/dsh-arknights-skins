@@ -7,6 +7,12 @@
 
 <h1 align="center">明日方舟主题皮肤 · DeepSeek Harness</h1>
 
+<div align="center">
+
+[![npm 最新版本](https://img.shields.io/npm/v/dsh-arknights-skins?style=flat-square&label=npm&labelColor=171716&color=A6DB24)](https://www.npmjs.com/package/dsh-arknights-skins?activeTab=versions) [![npm 累计下载量](https://img.shields.io/npm/dt/dsh-arknights-skins?style=flat-square&label=npm%20downloads&labelColor=171716&color=DFDDD8)](https://www.npmjs.com/package/dsh-arknights-skins) [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/nuo-cl/dsh-arknights-skins) [![代码许可 MIT](https://img.shields.io/badge/license-MIT-DFDDD8?style=flat-square&labelColor=171716)](LICENSE)
+
+</div>
+
 <p align="center">
   当前主题　<b>莱茵生命 · RHINE OS</b><br>
   中文　·　<a href="README.en.md">English</a>　·　<a href="#预览">界面预览</a>　·　<a href="#安装">安装与更新</a>　·　<a href="https://www.npmjs.com/package/dsh-arknights-skins">npm</a>

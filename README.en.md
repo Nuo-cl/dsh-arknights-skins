@@ -7,6 +7,12 @@
 
 <h1 align="center">Arknights Skins for DeepSeek Harness</h1>
 
+<div align="center">
+
+[![Latest npm version](https://img.shields.io/npm/v/dsh-arknights-skins?style=flat-square&label=npm&labelColor=171716&color=A6DB24)](https://www.npmjs.com/package/dsh-arknights-skins?activeTab=versions) [![Total npm downloads](https://img.shields.io/npm/dt/dsh-arknights-skins?style=flat-square&label=npm%20downloads&labelColor=171716&color=DFDDD8)](https://www.npmjs.com/package/dsh-arknights-skins) [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/nuo-cl/dsh-arknights-skins) [![Code license: MIT](https://img.shields.io/badge/license-MIT-DFDDD8?style=flat-square&labelColor=171716)](LICENSE)
+
+</div>
+
 <p align="center">
   Current theme　<b>Rhine Lab · RHINE OS</b><br>
   <a href="README.md">中文</a>　·　English　·　<a href="#preview">Preview</a>　·　<a href="#install">Install and update</a>　·　<a href="https://www.npmjs.com/package/dsh-arknights-skins">npm</a>
